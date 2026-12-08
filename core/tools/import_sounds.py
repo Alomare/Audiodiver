@@ -172,7 +172,7 @@ PLACED = {
     "bots_fighter": ("enemies/automatons", "Autonomous Strafer"), "cyborg_dog": ("enemies/automatons", "Cyborg Hound"),
     "obj_cy_shoot_down_mothership": ("planets/objectives", "Automatons: Take Down Fleet Carriers"),
     "wep_laser_rifle_sting": ("weapons", "CE-96 Lasgun"), "wep_melee_crysknife": ("weapons", "CQC-63 Crysknife"),
-    "wep_shield_piercer": ("weapons", "DI-2 Shield Piercer"),
+    "wep_shield_piercer": ("weapons", "DI-2 Shield Piercer"), "wep_gre_wasp": ("weapons", "BE-3 Hive"),  # the wiki
     "Init": None, "music_init": None, "music_ship": None, "music_mission_bot": None, "music_mission_bot_infiltration": None,
     "music_mission_bug": None, "music_mission_bug_hiveworld": None, "music_mission_illuminate": None,
     "music_mission_tutorial": None,
@@ -270,8 +270,8 @@ WEAPONS = {
     "Smokescreen": (G, "G-89 Smokescreen"), "Sniper Rifle Duo": (U, "AMW-20 Apex"), "Sniper Rifle Simo": (P, "R-40 Sightliner"),
     "StA-11 SMG": (P, None), "StA-52 Assault Rifle": (P, None), "StA-X3 W.A.S.P. Launcher (WASP Launcher)": (U, None),
     "TED-63 Dynamite Grenade": (G, None), "TM-1 Lure Mine": (G, None), "TX-41 Sterilizer": (U, None), "VG-70 Variable": (P, None),
-    # 8.0.0: placed by hand (PLACED); wep_gre_wasp has no name in the game's text yet
-    "CE-96 Lasgun": (P, None), "CQC-63 Crysknife": (S, None), "DI-2 Shield Piercer": (U, None), "Grenade Wasp": (G, None),
+    # 8.0.0: placed by hand (PLACED); the BE-3 Hive (wep_gre_wasp) named by the Helldivers wiki, not by the game's text
+    "CE-96 Lasgun": (P, None), "CQC-63 Crysknife": (S, None), "DI-2 Shield Piercer": (U, None), "BE-3 Hive": (G, None),
 }
 
 

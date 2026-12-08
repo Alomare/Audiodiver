@@ -124,6 +124,7 @@
     {"name": "TX-41 Sterilizer", "banks": ["content/audio/wep_chemgun"]}
    ]},
    {"id": "weapons/grenades", "name": "Grenades", "about": "Grenades, knives and the other throwables.", "entries": [
+    {"name": "BE-3 Hive", "banks": ["content/audio/wep_gre_wasp"]},
     {"name": "G-109 Urchin", "banks": ["content/audio/wep_gre_sticky_stun"]},
     {"name": "G-11 Caltrops", "banks": ["content/audio/wep_gre_caltrops"], "was": ["Grenade Caltrops"]},
     {"name": "G-12 High Explosive, G-16 Impact Grenades", "banks": ["content/audio/wep_gre_he"]},
@@ -143,7 +144,6 @@
     {"name": "G-89 Smokescreen", "banks": ["content/audio/wep_gre_impact_smoke"], "was": ["Smokescreen"]},
     {"name": "G/40-K Melta Mine", "banks": ["content/audio/wep_gre_melta_mine"], "was": ["Grenade Melta Mine"]},
     {"name": "G/SH-39 Shield Grenade", "banks": ["content/audio/wep_gre_shield"]},
-    {"name": "Grenade Wasp", "banks": ["content/audio/wep_gre_wasp"]},
     {"name": "K-2 Throwing Knife", "banks": ["content/audio/wep_gre_throwing_knife"]},
     {"name": "TED-63 Dynamite Grenade", "banks": ["content/audio/wep_gre_dynamite"]},
     {"name": "TM-1 Lure Mine", "banks": ["content/audio/wep_gre_luring_mine"]}

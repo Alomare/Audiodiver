@@ -371,6 +371,9 @@
  "Grenades, knives and the other throwables.": [
   "sounds.json: description of the section Grenades"
  ],
+ "BE-3 Hive": [
+  "sounds.json: sound set in Weapons ▸ Grenades"
+ ],
  "G-109 Urchin": [
   "sounds.json: sound set in Weapons ▸ Grenades"
  ],
@@ -426,9 +429,6 @@
   "sounds.json: sound set in Weapons ▸ Grenades"
  ],
  "G/SH-39 Shield Grenade": [
-  "sounds.json: sound set in Weapons ▸ Grenades"
- ],
- "Grenade Wasp": [
   "sounds.json: sound set in Weapons ▸ Grenades"
  ],
  "K-2 Throwing Knife": [
