@@ -1226,8 +1226,8 @@ msgid "A check is still running."
 msgstr "A check is still running."
 
 #: src/SliceTool.tsx
-msgid "A click plays from there, and a double-click adds a cut"
-msgstr "A click plays from there, and a double-click adds a cut"
+msgid "A click plays from there, and a right-click adds a cut"
+msgstr "A click plays from there, and a right-click adds a cut"
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1594,6 +1594,10 @@ msgstr "Add audio files to build the new audio from, or start from the original.
 #: src/SliceTool.tsx
 msgid "Add audio in the Waveform Suite first"
 msgstr "Add audio in the Waveform Suite first"
+
+#: src/SliceTool.tsx
+msgid "Add Cut Here"
+msgstr "Add Cut Here"
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3542,8 +3546,8 @@ msgid "Downloading {version}"
 msgstr "Downloading {version}"
 
 #: src/SliceTool.tsx
-msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgstr "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7147,6 +7151,14 @@ msgstr "Play Again"
 msgid "Play First Take"
 msgstr "Play First Take"
 
+#: src/SliceTool.tsx
+msgid "Play from Cut"
+msgstr "Play from Cut"
+
+#: src/SliceTool.tsx
+msgid "Play from Here"
+msgstr "Play from Here"
+
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
 msgstr "Play from the cursor"
@@ -7195,6 +7207,10 @@ msgstr "Play order in the project"
 #: src/CueView.tsx
 msgid "Play Original"
 msgstr "Play Original"
+
+#: src/SliceTool.tsx
+msgid "Play Original from Here"
+msgstr "Play Original from Here"
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7764,6 +7780,10 @@ msgstr "Remove All {count} from Project"
 msgid "Remove all {count} from the project"
 msgstr "Remove all {count} from the project"
 
+#: src/SliceTool.tsx
+msgid "Remove Cut"
+msgstr "Remove Cut"
+
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
 msgstr "Remove every colour, size and style"
@@ -8103,6 +8123,10 @@ msgstr "Replacing this clip makes the music stutter"
 msgid "Reset"
 msgstr "Reset"
 
+#: src/WaveEditor.tsx
+msgid "Reset {name}"
+msgstr "Reset {name}"
+
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
 msgstr "Reset all shortcuts?"
@@ -8126,6 +8150,11 @@ msgstr "Reset the theme?"
 #: src/SettingsTab.tsx
 msgid "Reset These Settings to Default"
 msgstr "Reset These Settings to Default"
+
+#. placeholder {0}: text(def)
+#: src/WaveEditor.tsx
+msgid "Reset to {0} {unit}"
+msgstr "Reset to {0} {unit}"
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8636,6 +8665,10 @@ msgstr "Show the ZIP in the file manager when a build finishes"
 msgid "Show these shortcuts"
 msgstr "Show these shortcuts"
 
+#: src/SliceTool.tsx
+msgid "Show Whole Song"
+msgstr "Show Whole Song"
+
 #: src/tutorials.ts
 msgid "Show ZIP"
 msgstr "Show ZIP"
@@ -8841,6 +8874,10 @@ msgstr "Snap the selected blocks left"
 #: src/keys.ts
 msgid "Snap the selected blocks right"
 msgstr "Snap the selected blocks right"
+
+#: src/SliceTool.tsx
+msgid "Snap to Original Length"
+msgstr "Snap to Original Length"
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10821,6 +10858,10 @@ msgstr "Your Helldiver, teammates on the radio, and anyone in a vehicle"
 #: src/RepatchPage.tsx
 msgid "ZIPs, .7z, .rar or .patch_0 files"
 msgstr "ZIPs, .7z, .rar or .patch_0 files"
+
+#: src/SliceTool.tsx
+msgid "Zoom to Piece"
+msgstr "Zoom to Piece"
 
 #: src/keys.ts
 msgid "Zoom to the layer"

@@ -1226,7 +1226,7 @@ msgid "A check is still running."
 msgstr ""
 
 #: src/SliceTool.tsx
-msgid "A click plays from there, and a double-click adds a cut"
+msgid "A click plays from there, and a right-click adds a cut"
 msgstr ""
 
 #: src/TextPreview.tsx
@@ -1593,6 +1593,10 @@ msgstr ""
 
 #: src/SliceTool.tsx
 msgid "Add audio in the Waveform Suite first"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Add Cut Here"
 msgstr ""
 
 #: src/Library.tsx
@@ -3542,7 +3546,7 @@ msgid "Downloading {version}"
 msgstr ""
 
 #: src/SliceTool.tsx
-msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
 msgstr ""
 
 #: src/keys.ts
@@ -7147,6 +7151,14 @@ msgstr ""
 msgid "Play First Take"
 msgstr ""
 
+#: src/SliceTool.tsx
+msgid "Play from Cut"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Play from Here"
+msgstr ""
+
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
 msgstr ""
@@ -7194,6 +7206,10 @@ msgstr ""
 
 #: src/CueView.tsx
 msgid "Play Original"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Play Original from Here"
 msgstr ""
 
 #: src/SliceTool.tsx
@@ -7764,6 +7780,10 @@ msgstr ""
 msgid "Remove all {count} from the project"
 msgstr ""
 
+#: src/SliceTool.tsx
+msgid "Remove Cut"
+msgstr ""
+
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
 msgstr ""
@@ -8103,6 +8123,10 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
+#: src/WaveEditor.tsx
+msgid "Reset {name}"
+msgstr ""
+
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
 msgstr ""
@@ -8125,6 +8149,11 @@ msgstr ""
 
 #: src/SettingsTab.tsx
 msgid "Reset These Settings to Default"
+msgstr ""
+
+#. placeholder {0}: text(def)
+#: src/WaveEditor.tsx
+msgid "Reset to {0} {unit}"
 msgstr ""
 
 #: src/SettingsTab.tsx
@@ -8636,6 +8665,10 @@ msgstr ""
 msgid "Show these shortcuts"
 msgstr ""
 
+#: src/SliceTool.tsx
+msgid "Show Whole Song"
+msgstr ""
+
 #: src/tutorials.ts
 msgid "Show ZIP"
 msgstr ""
@@ -8840,6 +8873,10 @@ msgstr ""
 
 #: src/keys.ts
 msgid "Snap the selected blocks right"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Snap to Original Length"
 msgstr ""
 
 #: src/App.tsx
@@ -10820,6 +10857,10 @@ msgstr ""
 
 #: src/RepatchPage.tsx
 msgid "ZIPs, .7z, .rar or .patch_0 files"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Zoom to Piece"
 msgstr ""
 
 #: src/keys.ts

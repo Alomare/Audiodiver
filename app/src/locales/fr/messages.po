@@ -1226,8 +1226,8 @@ msgid "A check is still running."
 msgstr "Une vérification est encore en cours."
 
 #: src/SliceTool.tsx
-msgid "A click plays from there, and a double-click adds a cut"
-msgstr "Un clic lit à partir de là, et un double-clic ajoute une coupe"
+msgid "A click plays from there, and a right-click adds a cut"
+msgstr ""
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1594,6 +1594,10 @@ msgstr "Ajoutez des fichiers audio pour en faire le nouvel audio, ou partez de l
 #: src/SliceTool.tsx
 msgid "Add audio in the Waveform Suite first"
 msgstr "Ajoutez d’abord de l’audio dans la Waveform Suite"
+
+#: src/SliceTool.tsx
+msgid "Add Cut Here"
+msgstr ""
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3542,8 +3546,8 @@ msgid "Downloading {version}"
 msgstr "Téléchargement de {version}"
 
 #: src/SliceTool.tsx
-msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr "Faites glisser une coupe pour la déplacer, et maintenez Shift pour qu’elle ne s’aimante pas à la durée d’origine. Double-cliquez sur la chanson pour ajouter une coupe. Delete retire la coupe sélectionnée, et ←/→ la décalent (Shift décale de 100 ms, Alt de 1 ms). La molette zoome dans le temps, Ctrl+molette sur le niveau, Shift+molette fait défiler, et Space lance la lecture."
+msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgstr ""
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7147,6 +7151,14 @@ msgstr "Rejouer"
 msgid "Play First Take"
 msgstr "Lire première prise"
 
+#: src/SliceTool.tsx
+msgid "Play from Cut"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Play from Here"
+msgstr ""
+
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
 msgstr "Lire à partir du curseur"
@@ -7195,6 +7207,10 @@ msgstr "Ordre de lecture dans le projet"
 #: src/CueView.tsx
 msgid "Play Original"
 msgstr "Lire original"
+
+#: src/SliceTool.tsx
+msgid "Play Original from Here"
+msgstr ""
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7764,6 +7780,10 @@ msgstr "Retirer les {count} du projet"
 msgid "Remove all {count} from the project"
 msgstr "Retirer les {count} du projet"
 
+#: src/SliceTool.tsx
+msgid "Remove Cut"
+msgstr ""
+
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
 msgstr "Retirer toutes les couleurs, tailles et styles"
@@ -8103,6 +8123,10 @@ msgstr "Remplacer ce clip rend la musique saccadée"
 msgid "Reset"
 msgstr "Réinitialiser"
 
+#: src/WaveEditor.tsx
+msgid "Reset {name}"
+msgstr ""
+
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
 msgstr "Réinitialiser tous les raccourcis ?"
@@ -8126,6 +8150,11 @@ msgstr "Réinitialiser le thème ?"
 #: src/SettingsTab.tsx
 msgid "Reset These Settings to Default"
 msgstr "Réinitialiser ces réglages"
+
+#. placeholder {0}: text(def)
+#: src/WaveEditor.tsx
+msgid "Reset to {0} {unit}"
+msgstr ""
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8636,6 +8665,10 @@ msgstr "Afficher le ZIP dans le gestionnaire de fichiers à la fin d’une gén�
 msgid "Show these shortcuts"
 msgstr "Afficher ces raccourcis"
 
+#: src/SliceTool.tsx
+msgid "Show Whole Song"
+msgstr ""
+
 #: src/tutorials.ts
 msgid "Show ZIP"
 msgstr "Afficher ZIP"
@@ -8841,6 +8874,10 @@ msgstr "Accoler les blocs sélectionnés à gauche"
 #: src/keys.ts
 msgid "Snap the selected blocks right"
 msgstr "Accoler les blocs sélectionnés à droite"
+
+#: src/SliceTool.tsx
+msgid "Snap to Original Length"
+msgstr ""
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10821,6 +10858,10 @@ msgstr "Votre Helldiver, les coéquipiers à la radio, et tout le monde dans un 
 #: src/RepatchPage.tsx
 msgid "ZIPs, .7z, .rar or .patch_0 files"
 msgstr "Fichiers ZIP, .7z, .rar ou .patch_0"
+
+#: src/SliceTool.tsx
+msgid "Zoom to Piece"
+msgstr ""
 
 #: src/keys.ts
 msgid "Zoom to the layer"

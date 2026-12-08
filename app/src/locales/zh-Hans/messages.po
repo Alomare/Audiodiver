@@ -1226,8 +1226,8 @@ msgid "A check is still running."
 msgstr "检查仍在进行中。"
 
 #: src/SliceTool.tsx
-msgid "A click plays from there, and a double-click adds a cut"
-msgstr "单击从该处开始播放，双击添加切点"
+msgid "A click plays from there, and a right-click adds a cut"
+msgstr ""
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1594,6 +1594,10 @@ msgstr "添加音频文件来制作新音频，或从原版开始。"
 #: src/SliceTool.tsx
 msgid "Add audio in the Waveform Suite first"
 msgstr "请先在 Waveform Suite 中添加音频"
+
+#: src/SliceTool.tsx
+msgid "Add Cut Here"
+msgstr ""
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3542,8 +3546,8 @@ msgid "Downloading {version}"
 msgstr "正在下载 {version}"
 
 #: src/SliceTool.tsx
-msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr "拖动切点即可移动，按住 Shift 则不吸附到原版长度。双击歌曲可添加切点。Delete 删除所选切点，←/→ 微调（Shift 移动 100 ms，Alt 移动 1 ms）。滚轮缩放时间轴，Ctrl+滚轮缩放电平，Shift+滚轮滚动，Space 播放。"
+msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgstr ""
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7147,6 +7151,14 @@ msgstr "再次播放"
 msgid "Play First Take"
 msgstr "播放第一个变体"
 
+#: src/SliceTool.tsx
+msgid "Play from Cut"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Play from Here"
+msgstr ""
+
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
 msgstr "从光标处播放"
@@ -7195,6 +7207,10 @@ msgstr "项目中的播放顺序"
 #: src/CueView.tsx
 msgid "Play Original"
 msgstr "播放原版"
+
+#: src/SliceTool.tsx
+msgid "Play Original from Here"
+msgstr ""
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7764,6 +7780,10 @@ msgstr "从项目中移除全部 {count} 项"
 msgid "Remove all {count} from the project"
 msgstr "从项目中移除全部 {count} 项"
 
+#: src/SliceTool.tsx
+msgid "Remove Cut"
+msgstr ""
+
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
 msgstr "移除所有颜色、大小和样式"
@@ -8103,6 +8123,10 @@ msgstr "替换此片段会导致音乐卡顿"
 msgid "Reset"
 msgstr "重置"
 
+#: src/WaveEditor.tsx
+msgid "Reset {name}"
+msgstr ""
+
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
 msgstr "重置所有快捷键？"
@@ -8126,6 +8150,11 @@ msgstr "重置主题？"
 #: src/SettingsTab.tsx
 msgid "Reset These Settings to Default"
 msgstr "将这些设置恢复默认"
+
+#. placeholder {0}: text(def)
+#: src/WaveEditor.tsx
+msgid "Reset to {0} {unit}"
+msgstr ""
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8636,6 +8665,10 @@ msgstr "构建完成后在文件管理器中显示 ZIP"
 msgid "Show these shortcuts"
 msgstr "显示这些快捷键"
 
+#: src/SliceTool.tsx
+msgid "Show Whole Song"
+msgstr ""
+
 #: src/tutorials.ts
 msgid "Show ZIP"
 msgstr "显示 ZIP"
@@ -8841,6 +8874,10 @@ msgstr "将所选块向左靠拢"
 #: src/keys.ts
 msgid "Snap the selected blocks right"
 msgstr "将所选块向右靠拢"
+
+#: src/SliceTool.tsx
+msgid "Snap to Original Length"
+msgstr ""
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10821,6 +10858,10 @@ msgstr "你自己的绝地潜兵、无线电中的队友，以及载具中的任
 #: src/RepatchPage.tsx
 msgid "ZIPs, .7z, .rar or .patch_0 files"
 msgstr "ZIP、.7z、.rar 或 .patch_0 文件"
+
+#: src/SliceTool.tsx
+msgid "Zoom to Piece"
+msgstr ""
 
 #: src/keys.ts
 msgid "Zoom to the layer"

@@ -1226,8 +1226,8 @@ msgid "A check is still running."
 msgstr "확인 작업이 아직 실행 중입니다."
 
 #: src/SliceTool.tsx
-msgid "A click plays from there, and a double-click adds a cut"
-msgstr "클릭하면 그 지점부터 재생하고, 두 번 클릭하면 자르기 지점을 추가합니다"
+msgid "A click plays from there, and a right-click adds a cut"
+msgstr ""
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1594,6 +1594,10 @@ msgstr "오디오 파일을 추가해 새 오디오를 만들거나 원본에서
 #: src/SliceTool.tsx
 msgid "Add audio in the Waveform Suite first"
 msgstr "먼저 Waveform Suite에서 오디오를 추가하세요"
+
+#: src/SliceTool.tsx
+msgid "Add Cut Here"
+msgstr ""
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3542,8 +3546,8 @@ msgid "Downloading {version}"
 msgstr "{version} 다운로드 중"
 
 #: src/SliceTool.tsx
-msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr "자르기 지점을 끌어서 옮기고, Shift를 누르고 있으면 원본 길이에 맞춰 붙지 않습니다. 노래를 두 번 클릭하면 자르기 지점이 추가됩니다. Delete는 선택한 자르기 지점을 제거하고, ←/→는 조금씩 옮깁니다(Shift는 100 ms, Alt는 1 ms). 휠은 시간 축을 확대하고, Ctrl+휠은 레벨을 확대하며, Shift+휠은 스크롤하고, Space는 재생합니다."
+msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
+msgstr ""
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7147,6 +7151,14 @@ msgstr "다시 재생"
 msgid "Play First Take"
 msgstr "첫 테이크 재생"
 
+#: src/SliceTool.tsx
+msgid "Play from Cut"
+msgstr ""
+
+#: src/SliceTool.tsx
+msgid "Play from Here"
+msgstr ""
+
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
 msgstr "커서부터 재생"
@@ -7195,6 +7207,10 @@ msgstr "프로젝트의 재생 순서"
 #: src/CueView.tsx
 msgid "Play Original"
 msgstr "원본 재생"
+
+#: src/SliceTool.tsx
+msgid "Play Original from Here"
+msgstr ""
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7764,6 +7780,10 @@ msgstr "프로젝트에서 {count}개 모두 제거"
 msgid "Remove all {count} from the project"
 msgstr "프로젝트에서 {count}개 모두 제거"
 
+#: src/SliceTool.tsx
+msgid "Remove Cut"
+msgstr ""
+
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
 msgstr "모든 색상, 크기, 스타일 제거"
@@ -8103,6 +8123,10 @@ msgstr "이 클립을 교체하면 음악이 끊깁니다"
 msgid "Reset"
 msgstr "초기화"
 
+#: src/WaveEditor.tsx
+msgid "Reset {name}"
+msgstr ""
+
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
 msgstr "모든 단축키를 초기화할까요?"
@@ -8126,6 +8150,11 @@ msgstr "테마를 초기화할까요?"
 #: src/SettingsTab.tsx
 msgid "Reset These Settings to Default"
 msgstr "이 설정을 기본값으로 초기화"
+
+#. placeholder {0}: text(def)
+#: src/WaveEditor.tsx
+msgid "Reset to {0} {unit}"
+msgstr ""
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8636,6 +8665,10 @@ msgstr "빌드가 끝나면 파일 관리자에서 ZIP 보기"
 msgid "Show these shortcuts"
 msgstr "이 단축키 보기"
 
+#: src/SliceTool.tsx
+msgid "Show Whole Song"
+msgstr ""
+
 #: src/tutorials.ts
 msgid "Show ZIP"
 msgstr "ZIP 보기"
@@ -8841,6 +8874,10 @@ msgstr "선택한 블록을 왼쪽으로 붙이기"
 #: src/keys.ts
 msgid "Snap the selected blocks right"
 msgstr "선택한 블록을 오른쪽으로 붙이기"
+
+#: src/SliceTool.tsx
+msgid "Snap to Original Length"
+msgstr ""
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10821,6 +10858,10 @@ msgstr "자신의 헬다이버, 무전으로 들리는 분대원, 탈것에 탄 
 #: src/RepatchPage.tsx
 msgid "ZIPs, .7z, .rar or .patch_0 files"
 msgstr "ZIP, .7z, .rar 또는 .patch_0 파일"
+
+#: src/SliceTool.tsx
+msgid "Zoom to Piece"
+msgstr ""
 
 #: src/keys.ts
 msgid "Zoom to the layer"
