@@ -3,6 +3,32 @@
 The Updates tab shows this file. Each release starts with a second-level heading, `<version> - <date>`,
 newest first.
 
+## 2.2.0 - 2026-12-08
+
+### Highlights
+
+#### Helldivers 2 8.0.0
+
+Added the sounds new in game version 8.0.0 to the **Index**, with the five Buzzard strikes, the voice of Buzzard 1 and the new enemies, weapons and mission. Voice lines keep their words and subtitles after the update renumbered them.
+
+#### A Right-Click Menu in the Slice Tool
+
+Replaced the double-click that added a cut with a right-click menu. Right-click the song to add a cut, play from there or zoom to a piece, or right-click a cut to remove it or snap it to the original length.
+
+### Additions
+
+- Added subtitles to the lines of Buzzard 1 and to the new lines of the Super Destroyer crew.
+- Added a reset button after each field of the block details in the **Waveform Suite**, which puts the value back to 0, to 100% for **Tempo** or to the end of the file for **End**.
+
+### Changes
+
+- Moved the link between **Tempo** and **Pitch** in the **Waveform Suite** to sit between the names and the values, so the other fields no longer leave an empty column on the right.
+
+### Bug Fixes
+
+- Fixed typed values in the block details of the **Waveform Suite** going back to the old value on Enter or when leaving the field.
+- Fixed **Repatch** and **Import Mod** reading mods made before game version 8.0.0.
+
 ## 2.1.0 - 2026-11-28
 
 ### Highlights

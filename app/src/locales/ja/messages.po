@@ -1227,7 +1227,7 @@ msgstr "チェックがまだ実行中です。"
 
 #: src/SliceTool.tsx
 msgid "A click plays from there, and a right-click adds a cut"
-msgstr ""
+msgstr "クリックでそこから再生、右クリックでカットを追加"
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1597,7 +1597,7 @@ msgstr "先に Waveform Suite で音声を追加してください"
 
 #: src/SliceTool.tsx
 msgid "Add Cut Here"
-msgstr ""
+msgstr "ここにカットを追加"
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3547,7 +3547,7 @@ msgstr "{version}をダウンロード中"
 
 #: src/SliceTool.tsx
 msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr ""
+msgstr "カットをドラッグすると移動します。Shiftを押したままにすると、オリジナルの長さに吸着しません。曲を右クリックするとカットを追加し、カットを右クリックすると削除します。Deleteで選択したカットを削除し、←/→で少しずつ動かします（Shiftで100 ms、Altで1 ms）。ホイールで時間を、Ctrl+ホイールでレベルをズームし、Shift+ホイールでスクロール、Spaceで再生します。"
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7153,11 +7153,11 @@ msgstr "最初のテイクを再生"
 
 #: src/SliceTool.tsx
 msgid "Play from Cut"
-msgstr ""
+msgstr "カットから再生"
 
 #: src/SliceTool.tsx
 msgid "Play from Here"
-msgstr ""
+msgstr "ここから再生"
 
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
@@ -7210,7 +7210,7 @@ msgstr "オリジナルを再生"
 
 #: src/SliceTool.tsx
 msgid "Play Original from Here"
-msgstr ""
+msgstr "ここからオリジナルを再生"
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7782,7 +7782,7 @@ msgstr "{count} 件すべてをプロジェクトから削除"
 
 #: src/SliceTool.tsx
 msgid "Remove Cut"
-msgstr ""
+msgstr "カットを削除"
 
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
@@ -8125,7 +8125,7 @@ msgstr "リセット"
 
 #: src/WaveEditor.tsx
 msgid "Reset {name}"
-msgstr ""
+msgstr "{name}をリセット"
 
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
@@ -8154,7 +8154,7 @@ msgstr "これらの設定をデフォルトにリセット"
 #. placeholder {0}: text(def)
 #: src/WaveEditor.tsx
 msgid "Reset to {0} {unit}"
-msgstr ""
+msgstr "{0} {unit}にリセット"
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8667,7 +8667,7 @@ msgstr "このショートカット一覧を表示"
 
 #: src/SliceTool.tsx
 msgid "Show Whole Song"
-msgstr ""
+msgstr "曲全体を表示"
 
 #: src/tutorials.ts
 msgid "Show ZIP"
@@ -8877,7 +8877,7 @@ msgstr "選択したブロックを右に寄せる"
 
 #: src/SliceTool.tsx
 msgid "Snap to Original Length"
-msgstr ""
+msgstr "オリジナルの長さに合わせる"
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10861,7 +10861,7 @@ msgstr "ZIP、.7z、.rar、または.patch_0ファイル"
 
 #: src/SliceTool.tsx
 msgid "Zoom to Piece"
-msgstr ""
+msgstr "ピースにズーム"
 
 #: src/keys.ts
 msgid "Zoom to the layer"

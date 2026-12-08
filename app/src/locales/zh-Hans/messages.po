@@ -1227,7 +1227,7 @@ msgstr "检查仍在进行中。"
 
 #: src/SliceTool.tsx
 msgid "A click plays from there, and a right-click adds a cut"
-msgstr ""
+msgstr "单击从该处播放，右键单击添加切点"
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1597,7 +1597,7 @@ msgstr "请先在 Waveform Suite 中添加音频"
 
 #: src/SliceTool.tsx
 msgid "Add Cut Here"
-msgstr ""
+msgstr "在此添加切点"
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3547,7 +3547,7 @@ msgstr "正在下载 {version}"
 
 #: src/SliceTool.tsx
 msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr ""
+msgstr "拖动切点可移动它，按住 Shift 可使其不吸附到原版长度。右键单击歌曲可添加切点，右键单击切点可删除它。Delete 删除选中的切点，←/→ 微调它（Shift 移动 100 ms，Alt 移动 1 ms）。滚轮缩放时间，Ctrl+滚轮缩放电平，Shift+滚轮滚动，Space 播放。"
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7153,11 +7153,11 @@ msgstr "播放第一个变体"
 
 #: src/SliceTool.tsx
 msgid "Play from Cut"
-msgstr ""
+msgstr "从切点播放"
 
 #: src/SliceTool.tsx
 msgid "Play from Here"
-msgstr ""
+msgstr "从此处播放"
 
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
@@ -7210,7 +7210,7 @@ msgstr "播放原版"
 
 #: src/SliceTool.tsx
 msgid "Play Original from Here"
-msgstr ""
+msgstr "从此处播放原版"
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7782,7 +7782,7 @@ msgstr "从项目中移除全部 {count} 项"
 
 #: src/SliceTool.tsx
 msgid "Remove Cut"
-msgstr ""
+msgstr "删除切点"
 
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
@@ -8125,7 +8125,7 @@ msgstr "重置"
 
 #: src/WaveEditor.tsx
 msgid "Reset {name}"
-msgstr ""
+msgstr "重置{name}"
 
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
@@ -8154,7 +8154,7 @@ msgstr "将这些设置恢复默认"
 #. placeholder {0}: text(def)
 #: src/WaveEditor.tsx
 msgid "Reset to {0} {unit}"
-msgstr ""
+msgstr "重置为 {0} {unit}"
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8667,7 +8667,7 @@ msgstr "显示这些快捷键"
 
 #: src/SliceTool.tsx
 msgid "Show Whole Song"
-msgstr ""
+msgstr "显示整首曲目"
 
 #: src/tutorials.ts
 msgid "Show ZIP"
@@ -8877,7 +8877,7 @@ msgstr "将所选块向右靠拢"
 
 #: src/SliceTool.tsx
 msgid "Snap to Original Length"
-msgstr ""
+msgstr "对齐到原版长度"
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10861,7 +10861,7 @@ msgstr "ZIP、.7z、.rar 或 .patch_0 文件"
 
 #: src/SliceTool.tsx
 msgid "Zoom to Piece"
-msgstr ""
+msgstr "缩放到该段"
 
 #: src/keys.ts
 msgid "Zoom to the layer"

@@ -1227,7 +1227,7 @@ msgstr "Aún hay una comprobación en curso."
 
 #: src/SliceTool.tsx
 msgid "A click plays from there, and a right-click adds a cut"
-msgstr ""
+msgstr "Un clic reproduce desde ahí y un clic derecho añade un corte"
 
 #: src/TextPreview.tsx
 msgid "A colour the game picks, such as a player colour"
@@ -1597,7 +1597,7 @@ msgstr "Añade audio en la Waveform Suite primero"
 
 #: src/SliceTool.tsx
 msgid "Add Cut Here"
-msgstr ""
+msgstr "Añadir corte aquí"
 
 #: src/Library.tsx
 msgid "Add from Library"
@@ -3547,7 +3547,7 @@ msgstr "Descargando {version}"
 
 #: src/SliceTool.tsx
 msgid "Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays."
-msgstr ""
+msgstr "Arrastra un corte para moverlo y mantén Shift para que no se ajuste a la duración original. Haz clic derecho en la canción para añadir un corte, o en un corte para quitarlo. Delete quita el corte seleccionado y ←/→ lo desplazan (Shift mueve 100 ms, Alt mueve 1 ms). La rueda amplía el tiempo, Ctrl+rueda el nivel, Shift+rueda desplaza y Space reproduce."
 
 #: src/keys.ts
 msgid "Drag a song in a playlist"
@@ -7153,11 +7153,11 @@ msgstr "Reproducir primera toma"
 
 #: src/SliceTool.tsx
 msgid "Play from Cut"
-msgstr ""
+msgstr "Reproducir desde el corte"
 
 #: src/SliceTool.tsx
 msgid "Play from Here"
-msgstr ""
+msgstr "Reproducir desde aquí"
 
 #: src/WaveEditor.tsx
 msgid "Play from the cursor"
@@ -7210,7 +7210,7 @@ msgstr "Reproducir original"
 
 #: src/SliceTool.tsx
 msgid "Play Original from Here"
-msgstr ""
+msgstr "Reproducir el original desde aquí"
 
 #: src/SliceTool.tsx
 msgid "Play piece {piece}"
@@ -7782,7 +7782,7 @@ msgstr "Quitar los {count} del proyecto"
 
 #: src/SliceTool.tsx
 msgid "Remove Cut"
-msgstr ""
+msgstr "Quitar corte"
 
 #: src/TextTab.tsx
 msgid "Remove every colour, size and style"
@@ -8125,7 +8125,7 @@ msgstr "Restablecer"
 
 #: src/WaveEditor.tsx
 msgid "Reset {name}"
-msgstr ""
+msgstr "Restablecer {name}"
 
 #: src/SettingsTab.tsx
 msgid "Reset all shortcuts?"
@@ -8154,7 +8154,7 @@ msgstr "Restablecer estos ajustes"
 #. placeholder {0}: text(def)
 #: src/WaveEditor.tsx
 msgid "Reset to {0} {unit}"
-msgstr ""
+msgstr "Restablecer a {0} {unit}"
 
 #: src/SettingsTab.tsx
 msgid "Reset to Default"
@@ -8667,7 +8667,7 @@ msgstr "Mostrar estos atajos"
 
 #: src/SliceTool.tsx
 msgid "Show Whole Song"
-msgstr ""
+msgstr "Mostrar la canción entera"
 
 #: src/tutorials.ts
 msgid "Show ZIP"
@@ -8877,7 +8877,7 @@ msgstr "Ajustar los bloques seleccionados a la derecha"
 
 #: src/SliceTool.tsx
 msgid "Snap to Original Length"
-msgstr ""
+msgstr "Ajustar a la duración original"
 
 #: src/App.tsx
 msgid "Some jobs are still running."
@@ -10861,7 +10861,7 @@ msgstr "Ficheros ZIP, .7z, .rar o .patch_0"
 
 #: src/SliceTool.tsx
 msgid "Zoom to Piece"
-msgstr ""
+msgstr "Ampliar al trozo"
 
 #: src/keys.ts
 msgid "Zoom to the layer"
