@@ -12,6 +12,7 @@ import { loadPeaks, wheelZoom, WaveZoom, ZOOM_Y_MAX, type Peaks, type WaveZoomSt
 import { Help } from "./WikiLinks";
 import type { Block } from "./api";
 import { confirm } from "./Confirm";
+import { useContextMenu, type MenuEntry } from "./ContextMenu";
 import { retime } from "./retime";
 import { WaveEditor } from "./WaveEditor";
 
@@ -402,7 +403,7 @@ export function SliceTool({ onClose, target, file: given, only, tab: firstTab }:
       <div className="modal slice" role="dialog" aria-modal="true" aria-label={t`Slice a song into this cue`} ref={box} tabIndex={-1}>
         <div className="pop-head">
           <h2><Trans>Slice a song into {ph({ cue: cue.name })}</Trans></h2>
-          {tab === "slice" ? <Help tip={t`Drag a cut to move it, and hold Shift to stop it snapping to the original length. Double-click the song to add a cut. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays.`} page="timing-and-loops#slicing-one-long-song" />
+          {tab === "slice" ? <Help tip={t`Drag a cut to move it, and hold Shift to stop it snapping to the original length. Right-click the song to add a cut, or a cut to remove it. Delete removes the selected cut, and ←/→ nudge it (Shift moves 100 ms, Alt moves 1 ms). The wheel zooms in on time, Ctrl+wheel on the level, Shift+wheel scrolls, and Space plays.`} page="timing-and-loops#slicing-one-long-song" />
             : <Help tip={t`Trim, split, move and fade the song. The cuts follow the audio they fall on`} page="timing-and-loops#the-waveform-suite" />}
           <span className="spacer" />
           <button className="x" onClick={() => void close()} aria-label={t`Close`}>✕</button>
@@ -483,7 +484,7 @@ export function SliceTool({ onClose, target, file: given, only, tab: firstTab }:
             <div className="slice-zoomed zoom-grid">
               <div className="slice-view">
                 <Lanes info={info} bounds={bounds} targets={targets} view={view} tall={tall} sel={sel} setSel={setSel} waveZoom={sliceZoom}
-                  moveCut={moveCut} addCut={addCut} playSong={playSong} playOriginal={playOriginal} />
+                  moveCut={moveCut} addCut={addCut} removeCut={removeCut} playSong={playSong} playOriginal={playOriginal} />
                 <Overview info={info} bounds={bounds} view={view} setView={(v) => setView(clampView(v))} />
               </div>
               <WaveZoom zoom={sliceZoom} />
@@ -545,10 +546,10 @@ function PieceButton({ k, play, pause, onPlay, tone }: { k: string; play: string
 
 /** The song and the originals on one time scale, with a ruler, the cuts (dragged, added, nudged) and the playheads.
     Drawn on a canvas: a song's waveform is up to 120,000 peaks, and only the part in view is drawn. */
-function Lanes({ info, bounds, targets, view, tall, sel, setSel, waveZoom, moveCut, addCut, playSong, playOriginal }: {
+function Lanes({ info, bounds, targets, view, tall, sel, setSel, waveZoom, moveCut, addCut, removeCut, playSong, playOriginal }: {
   info: Info; bounds: number[]; targets: Row[]; view: View; tall: number /* the level zoom */; sel: number | null; setSel: (i: number | null) => void;
   waveZoom: WaveZoomState; // the zoom beside the lanes: the wheel works it too
-  moveCut: (i: number, ms: number) => void; addCut: (ms: number) => void;
+  moveCut: (i: number, ms: number) => void; addCut: (ms: number) => void; removeCut: (i: number) => void;
   playSong: (fromMs: number, toMs?: number, piece?: number) => void; playOriginal: (i: number, offsetMs?: number) => void;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -689,29 +690,55 @@ function Lanes({ info, bounds, targets, view, tall, sel, setSel, waveZoom, moveC
   };
 
   const pieceAt = (ms: number) => { const i = bounds.findIndex((b) => b > ms) - 1; return i >= 0 && i < n ? i : -1; };
+
+  // ---- the right-click menus: on a lane, and on a cut
+  const [menu, openMenu] = useContextMenu();
+  const roomAt = (ms: number) => { const i = bounds.findIndex((b) => b > ms); return i > 0 && ms - bounds[i - 1] >= MIN_PIECE && bounds[i] - ms >= MIN_PIECE; };
+  const viewEntries = (i: number): MenuEntry[] => [
+    { label: t`Zoom to Piece`, disabled: i < 0, run: () => waveZoom.fit(bounds[i], bounds[i + 1]) },
+    { label: t`Show Whole Song`, keys: "0", run: () => waveZoom.fit(0, info.duration_ms) },
+  ];
+  const laneMenu = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest(".slice-cut")) return;
+    const ms = Math.max(0, Math.min(info.duration_ms, msAt(e.clientX))), i = pieceAt(ms);
+    const onSong = e.clientY - wrap.current!.getBoundingClientRect().top < LANES.ruler + LANES.song;
+    const heard = i >= 0 && ms - bounds[i] < originalMs(targets[i]);
+    openMenu(e, [
+      onSong ? { label: t`Play from Here`, run: () => playSong(ms) }
+        : { label: t`Play Original from Here`, disabled: !heard, run: () => playOriginal(i, ms - bounds[i]) },
+      { label: t`Add Cut Here`, disabled: !roomAt(ms), run: () => addCut(ms) },
+      "-", ...viewEntries(i),
+    ]);
+  };
+  const cutMenu = (e: React.MouseEvent, i: number) => {
+    setSel(i);
+    const { lo, hi, snap } = limits(i);
+    openMenu(e, [
+      { label: t`Play from Cut`, run: () => playSong(bounds[i]) },
+      { label: t`Snap to Original Length`, disabled: i === 0 || snap < lo || snap > hi || Math.round(snap) === bounds[i], run: () => moveCut(i, Math.round(snap)) },
+      { label: t`Remove Cut`, keys: "Delete", disabled: i === 0 || i === n, run: () => removeCut(i) },
+      "-", ...viewEntries(Math.min(i, n - 1)),
+    ]);
+  };
   return (
     <div className="slice-lanes">
+      {menu}
       <div className="slice-lane-labels" aria-hidden>
         <span style={{ height: LANES.ruler }} />
-        <b className="mine" style={{ height: LANES.song }} data-tip={t`The song, cut into pieces`} data-tip-more={t`A click plays from there, and a double-click adds a cut`}><Trans>New audio</Trans></b>
+        <b className="mine" style={{ height: LANES.song }} data-tip={t`The song, cut into pieces`} data-tip-more={t`A click plays from there, and a right-click adds a cut`}><Trans>New audio</Trans></b>
         <b className="game" style={{ height: LANES.original }} data-tip={t`Each original starts at the cut of the piece that replaces it`}
           data-tip-more={t`A red edge marks an original that runs past the next cut, and a dashed line one that ends before it`}><Trans>Original</Trans></b>
       </div>
       <div className="slice-canvas" ref={wrap} style={{ height }}
         onPointerDown={(e) => {
-          if ((e.target as HTMLElement).closest(".slice-cut")) return;
+          if (e.button !== 0 || (e.target as HTMLElement).closest(".slice-cut")) return;
           const ms = msAt(e.clientX), y = e.clientY - wrap.current!.getBoundingClientRect().top;
           setSel(null);
           if (y < LANES.ruler + LANES.song) { playSong(Math.max(0, ms)); return; }
           const i = pieceAt(ms);
           if (i >= 0 && ms - bounds[i] < originalMs(targets[i])) playOriginal(i, ms - bounds[i]);
         }}
-        onDoubleClick={(e) => {
-          const y = e.clientY - wrap.current!.getBoundingClientRect().top;
-          if (y < LANES.ruler || y >= LANES.ruler + LANES.song) return;
-          addCut(msAt(e.clientX));
-          if (player.state.key === KEY) player.stop(); // the double-click's first click played the song from there
-        }}>
+        onContextMenu={laneMenu}>
         <canvas ref={canvas} style={{ width: "100%", height }} />
         {/* what each piece is: its number and its slot, at the top of its band */}
         {targets.slice(0, n).map((r, i) => {
@@ -734,10 +761,10 @@ function Lanes({ info, bounds, targets, view, tall, sel, setSel, waveZoom, moveC
               data-tip={drag === null ? t`${name} at ${ph({ time: fmtTime(ms) })}` : undefined} data-tip-side="top"
               data-tip-more={i === 0 ? t`Drag it to leave out the start of the song` : i === n ? t`Drag it to leave out the end of the song` : undefined}
               onFocus={() => setSel(i)}
-              onPointerDown={(e) => { e.stopPropagation(); e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); setDrag(i); setSel(i); }}
+              onPointerDown={(e) => { e.stopPropagation(); if (e.button !== 0) return; e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); setDrag(i); setSel(i); }}
               onPointerMove={(e) => { if (drag === i) dragTo(i, e.clientX, e.shiftKey); }}
               onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)}
-              onDoubleClick={(e) => e.stopPropagation()}>
+              onContextMenu={(e) => cutMenu(e, i)}>
               {(i === 0 || i === n || drag === i) && <span className="slice-cut-flag">{drag === i ? fmtTime(ms) : name}</span>}
             </div>
           );
