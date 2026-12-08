@@ -97,6 +97,7 @@ VOICES = [
     ("allies/command", "Democracy Officer (In Mission)", "Radio_Admiral_VO"),
     ("allies/command", "Mission Control", "Radio_Mission_Control_VO"),
     ("allies/command", "Eagle 1", "Radio_Eagle_Pilot_VO"),
+    ("allies/command", "Buzzard 1", "Radio_Buzzard_Pilot_VO"),
     ("allies/command", "Extraction Pilot", "Radio_Extraction_Pilot_VO"),
     ("allies/command", "Shuttle Pilot", "Radio_Shuttle_Pilot_VO"),
     ("allies/command", "Objective Pilot", "Radio_Objective_Pilot_VO"),
@@ -158,6 +159,20 @@ PLACED = {
     "rev_gameplay": ("interface/ui", "Reverb: Missions"), "rev_ship_hub": ("interface/ui", "Reverb: Ship"),
     "Helldiver_IR": ("interface/ui", "Reverb: Helmet"),
     "cutscenes_sfx": ("interface/cutscenes", "Cutscene Sound Effects"),
+    # 8.0.0 (2026-12-08): the names the game's text gives the update's new things (the Buzzard's stratagems, the
+    # enemies, the Fleet Carrier mission), placed by the bank each one's sounds are in
+    "stratagems_bomber_base": ("stratagems", "Shared Buzzard Sounds"),
+    "stratagems_bomber_carpet_bomb": ("stratagems", "Buzzard 200kg Bombing Run"),
+    "stratagems_bomber_gunpods": ("stratagems", "Buzzard Heavy Strafing Run"),
+    "stratagems_bomber_napalm": ("stratagems", "Buzzard Napalm Barrage"),
+    "stratagems_bomber_nuke": ("stratagems", "Buzzard Mini-Nuke Strike"),
+    "stratagems_bomber_wasp_cluster": ("stratagems", "Buzzard Pursuit Missile Strike"),
+    "stratagem_carryable_stoneburner": ("stratagems", "BOM-30 Stone Burner"),
+    "passive_armor_holtzman_shield": ("helldivers/gear", "Armor Passive: Personal Shield"),
+    "bots_fighter": ("enemies/automatons", "Autonomous Strafer"), "cyborg_dog": ("enemies/automatons", "Cyborg Hound"),
+    "obj_cy_shoot_down_mothership": ("planets/objectives", "Automatons: Take Down Fleet Carriers"),
+    "wep_laser_rifle_sting": ("weapons", "CE-96 Lasgun"), "wep_melee_crysknife": ("weapons", "CQC-63 Crysknife"),
+    "wep_shield_piercer": ("weapons", "DI-2 Shield Piercer"),
     "Init": None, "music_init": None, "music_ship": None, "music_mission_bot": None, "music_mission_bot_infiltration": None,
     "music_mission_bug": None, "music_mission_bug_hiveworld": None, "music_mission_illuminate": None,
     "music_mission_tutorial": None,
@@ -255,6 +270,8 @@ WEAPONS = {
     "Smokescreen": (G, "G-89 Smokescreen"), "Sniper Rifle Duo": (U, "AMW-20 Apex"), "Sniper Rifle Simo": (P, "R-40 Sightliner"),
     "StA-11 SMG": (P, None), "StA-52 Assault Rifle": (P, None), "StA-X3 W.A.S.P. Launcher (WASP Launcher)": (U, None),
     "TED-63 Dynamite Grenade": (G, None), "TM-1 Lure Mine": (G, None), "TX-41 Sterilizer": (U, None), "VG-70 Variable": (P, None),
+    # 8.0.0: placed by hand (PLACED); wep_gre_wasp has no name in the game's text yet
+    "CE-96 Lasgun": (P, None), "CQC-63 Crysknife": (S, None), "DI-2 Shield Piercer": (U, None), "Grenade Wasp": (G, None),
 }
 
 
@@ -431,7 +448,8 @@ def transcriptions(path) -> dict[int, str]:
 
 # bank names no list has, found by trying names against the game's bank ids (murmur64): the newer Illuminate units'
 # banks use a plural prefix. The workbook's "Enemies & NPC IDs" tab names their archives.
-KNOWN = [PREFIX + t for t in ("illuminates_bladed", "illuminates_exomech", "illuminates_helmetguy")]
+KNOWN = [PREFIX + t for t in ("illuminates_bladed", "illuminates_exomech", "illuminates_helmetguy",
+                              "passive_armor_holtzman_shield")]  # 8.0.0: no wwise_dep names it
 
 
 def bank_names(folder, blocks, ix) -> list[str]:

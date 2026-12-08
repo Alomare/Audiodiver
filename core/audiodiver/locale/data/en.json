@@ -41,6 +41,9 @@
  "CB-9 Exploding Crossbow": [
   "sounds.json: sound set in Weapons ▸ Primary Weapons"
  ],
+ "CE-96 Lasgun": [
+  "sounds.json: sound set in Weapons ▸ Primary Weapons"
+ ],
  "DBS-2 Double Freedom": [
   "sounds.json: sound set in Weapons ▸ Primary Weapons"
  ],
@@ -182,6 +185,9 @@
  "CQC-5 Combat Hatchet": [
   "sounds.json: sound set in Weapons ▸ Secondary Weapons"
  ],
+ "CQC-63 Crysknife": [
+  "sounds.json: sound set in Weapons ▸ Secondary Weapons"
+ ],
  "GP-20 Ultimatum": [
   "sounds.json: sound set in Weapons ▸ Secondary Weapons"
  ],
@@ -279,6 +285,9 @@
   "sounds.json: sound set in Weapons ▸ Support Weapons"
  ],
  "CQC-9 Defoliation Tool": [
+  "sounds.json: sound set in Weapons ▸ Support Weapons"
+ ],
+ "DI-2 Shield Piercer": [
   "sounds.json: sound set in Weapons ▸ Support Weapons"
  ],
  "EAT-17 Expendable Anti-Tank": [
@@ -419,6 +428,9 @@
  "G/SH-39 Shield Grenade": [
   "sounds.json: sound set in Weapons ▸ Grenades"
  ],
+ "Grenade Wasp": [
+  "sounds.json: sound set in Weapons ▸ Grenades"
+ ],
  "K-2 Throwing Knife": [
   "sounds.json: sound set in Weapons ▸ Grenades"
  ],
@@ -445,6 +457,24 @@
   "sounds.json: sound set in Stratagems ▸ Stratagems"
  ],
  "B-100 Portable Hellbomb": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "BOM-30 Stone Burner": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Buzzard 200kg Bombing Run": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Buzzard Heavy Strafing Run": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Buzzard Mini-Nuke Strike": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Buzzard Napalm Barrage": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Buzzard Pursuit Missile Strike": [
   "sounds.json: sound set in Stratagems ▸ Stratagems"
  ],
  "C4 Pack": [
@@ -586,6 +616,9 @@
   "sounds.json: sound set in Stratagems ▸ Stratagems"
  ],
  "Sentry, Rocket": [
+  "sounds.json: sound set in Stratagems ▸ Stratagems"
+ ],
+ "Shared Buzzard Sounds": [
   "sounds.json: sound set in Stratagems ▸ Stratagems"
  ],
  "Shared Stratagem Sounds": [
@@ -752,6 +785,9 @@
  "Armor Passive: Constitution": [
   "sounds.json: sound set in Helldivers ▸ Armor Passives and Boosters"
  ],
+ "Armor Passive: Personal Shield": [
+  "sounds.json: sound set in Helldivers ▸ Armor Passives and Boosters"
+ ],
  "Booster: Experimental Infusion": [
   "sounds.json: sound set in Helldivers ▸ Armor Passives and Boosters"
  ],
@@ -775,6 +811,9 @@
  ],
  "The voices on the radio during a mission.": [
   "sounds.json: description of the section Mission Command"
+ ],
+ "Buzzard 1": [
+  "sounds.json: sound set in Allies and Crew ▸ Mission Command"
  ],
  "Democracy Officer (In Mission)": [
   "sounds.json: sound set in Allies and Crew ▸ Mission Command"
@@ -960,6 +999,9 @@
  "Automaton Weapons": [
   "sounds.json: sound set in Enemies ▸ Automatons"
  ],
+ "Autonomous Strafer": [
+  "sounds.json: sound set in Enemies ▸ Automatons"
+ ],
  "Berserker": [
   "sounds.json: sound set in Enemies ▸ Automatons"
  ],
@@ -967,6 +1009,9 @@
   "sounds.json: sound set in Enemies ▸ Automatons"
  ],
  "Cyborg Elite": [
+  "sounds.json: sound set in Enemies ▸ Automatons"
+ ],
+ "Cyborg Hound": [
   "sounds.json: sound set in Enemies ▸ Automatons"
  ],
  "Devastator": [
@@ -1267,7 +1312,13 @@
  "Automatons: SAM Site": [
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
+ "Automatons: Shared": [
+  "sounds.json: sound set in Planets ▸ Objectives"
+ ],
  "Automatons: Shut Down Grinder": [
+  "sounds.json: sound set in Planets ▸ Objectives"
+ ],
+ "Automatons: Take Down Fleet Carriers": [
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
  "Colony Relay": [
@@ -1325,6 +1376,9 @@
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
  "Illuminate: SAM Site": [
+  "sounds.json: sound set in Planets ▸ Objectives"
+ ],
+ "Illuminate: Shared": [
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
  "Illuminate: Shoot Down Mothership": [
@@ -1424,6 +1478,9 @@
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
  "Terminids: Retrieve Larva": [
+  "sounds.json: sound set in Planets ▸ Objectives"
+ ],
+ "Terminids: Shared": [
   "sounds.json: sound set in Planets ▸ Objectives"
  ],
  "Terminids: TCS Activate": [
