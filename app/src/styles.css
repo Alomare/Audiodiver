@@ -2515,12 +2515,18 @@ input.wave-ed-layer-name:focus { border-color: var(--second-fg); background: var
 .wave-ed-block-head { display: flex; flex-direction: column; min-width: 0; }
 .wave-ed-block-head b { color: var(--text); font-size: calc(14px * var(--fs)); }
 .wave-ed-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(12px * var(--fs)); color: var(--muted); }
-/* a set of values: label, value and unit on one grid, so the fields line up down the column */
-/* (every set has the link's column of Tempo and Pitch, so all the values end on one line) */
-.wave-ed-set { display: grid; grid-template-columns: 1fr calc(84px * var(--fs)) calc(22px * var(--fs)) calc(24px * var(--fs)); gap: 4px 6px; align-items: center;
+/* a set of values: label, value, unit and reset on one grid, so the fields line up down the column. The second
+   column is the link of Tempo and Pitch, between their labels and values; empty in the other sets, the label takes it */
+.wave-ed-set { display: grid; grid-template-columns: 1fr auto calc(84px * var(--fs)) calc(22px * var(--fs)) calc(22px * var(--fs)); gap: 4px 6px; align-items: center;
   padding-top: 6px; border-top: 1px solid var(--line-soft); }
 .wave-ed-field { display: contents; }
 .wave-ed-field > .wave-ed-label { grid-column: 1; }
+.wave-ed-field > input, .wave-ed-ro > b { grid-column: 3; }
+.wave-ed-field > .unit { grid-column: 4; }
+.wave-ed-reset { grid-column: 5; width: calc(22px * var(--fs)); height: calc(22px * var(--fs)); display: grid; place-items: center;
+  border: 1px solid transparent; color: var(--muted); }
+.wave-ed-reset:hover:not(:disabled) { color: var(--text); }
+.wave-ed-reset:disabled { opacity: 0.3; }
 .wave-ed-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* a field's name: dragged left or right, it changes the value */
 .wave-ed-scrub { cursor: ew-resize; user-select: none; touch-action: none; }
@@ -2528,9 +2534,9 @@ input.wave-ed-layer-name:focus { border-color: var(--second-fg); background: var
 .wave-ed-field input { width: 100%; padding: 2px 3px 2px 6px; font: inherit; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
 .wave-ed-ro b { padding: 3px 4px 3px 7px; text-align: right; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
 .wave-ed-field .unit, .wave-ed-ro .unit { font-size: calc(12px * var(--fs)); }
-.wave-ed-flatten { grid-column: 1 / 4; justify-self: end; }
-/* Tempo and Pitch, with the link between them beside both */
-.wave-ed-speed .wave-ed-link { grid-column: 4; grid-row: 1 / span 2; width: calc(24px * var(--fs)); height: calc(24px * var(--fs)); display: grid; place-items: center;
+.wave-ed-flatten { grid-column: 1 / 5; justify-self: end; }
+/* Tempo and Pitch, with the link between their labels and their values, beside both */
+.wave-ed-speed .wave-ed-link { grid-column: 2; grid-row: 1 / span 2; width: calc(24px * var(--fs)); height: calc(24px * var(--fs)); display: grid; place-items: center;
   border: 1px solid transparent; color: var(--muted); }
 .wave-ed-speed .wave-ed-link.on { color: var(--second-fg); border-color: var(--second-fg); background: color-mix(in srgb, var(--second-fg) 18%, var(--raised)); }
 /* Export's settings, over the editor */

@@ -1629,15 +1629,20 @@ function ExportPanel({ what, onExport, onClose }: { what: string[]; onExport: (p
 /** One field of the values beside the time line: label, value and unit on the column's grid. `value` null: the
     selected blocks differ, and the field shows empty until a value is typed. What is typed plays at once (`onLive`)
     and is set on Enter or on leaving the field (Esc takes it back); ↑ and ↓ step it. Dragging the name left or right
-    changes the value by `rate` a pixel, ten times as much with Shift and a tenth with Ctrl. */
-function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, onSet, onLive }: {
+    changes the value by `rate` a pixel, ten times as much with Shift and a tenth with Ctrl. The button after the unit
+    sets it back to `reset`, where there is one. */
+function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, reset, onSet, onLive }: {
   name: string; tip: string; value: number | null; lo: number; hi: number; unit?: string; step?: number; rate?: number;
-  onSet: (v: number) => void; onLive?: (v: number | null) => void;
+  reset?: number; onSet: (v: number) => void; onLive?: (v: number | null) => void;
 }) {
   const dec = step < 1 ? 2 : 1, fix = (v: number) => Math.round(v * 10 ** dec) / 10 ** dec;
   const text = (v: number | null) => (v == null ? "" : String(fix(v)).replace("-", "−"));
   const [val, setVal] = useState(() => text(value));
   const editing = useRef(false); // typed in or dragged: the field shows that until it is set or taken back
+  // the value as set when the editing began: `value` follows what is typed or dragged (it plays at once, and the
+  // fields show the block as it plays), so a value is new against this, not against `value`
+  const was = useRef<number | null>(null);
+  const begin = () => { if (!editing.current) { editing.current = true; was.current = value; } };
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => { if (!editing.current) setVal(text(value)); }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
   const parse = (raw: string) => {
@@ -1645,12 +1650,14 @@ function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, onSe
     return !s || !Number.isFinite(v) ? null : clamp(v, lo, hi);
   };
   const finish = (v: number | null) => {
+    const from = editing.current ? was.current : value;
     editing.current = false;
-    if (v == null || (value != null && fix(v) === fix(value))) { onLive?.(null); setVal(text(value)); return; }
+    if (v == null || (from != null && fix(v) === fix(from))) { onLive?.(null); setVal(text(from)); return; }
     setVal(text(v));
     onSet(fix(v));
   };
-  const back = () => { editing.current = false; onLive?.(null); setVal(text(value)); };
+  const back = () => { const from = editing.current ? was.current : value; editing.current = false; onLive?.(null); setVal(text(from)); };
+  const def = reset == null ? null : clamp(reset, lo, hi);
   const scrub = (e: React.PointerEvent<HTMLSpanElement>) => {
     if (e.button !== 0) return;
     e.preventDefault();
@@ -1660,7 +1667,7 @@ function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, onSe
     const move = (ev: PointerEvent) => {
       const dx = ev.clientX - x;
       if (!dx) return;
-      x = ev.clientX; moved = true; editing.current = true;
+      x = ev.clientX; moved = true; begin();
       v = clamp(v + dx * rate * (ev.shiftKey ? 10 : ev.ctrlKey || ev.metaKey ? 0.1 : 1), lo, hi);
       setVal(text(v));
       onLive?.(fix(v));
@@ -1675,7 +1682,7 @@ function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, onSe
     <div className="wave-ed-field" data-tip={tip} data-tip-more={t`Drag the name to change it: Shift for bigger steps, Ctrl for finer ones`} data-tip-side="left">
       <span className="wave-ed-label wave-ed-scrub" onPointerDown={scrub}>{name}</span>
       <input ref={input} type="text" inputMode="decimal" value={val} placeholder="—" aria-label={`${name} (${unit})`} spellCheck={false} autoComplete="off" data-own-esc
-        onChange={(e) => { editing.current = true; setVal(e.target.value); const v = parse(e.target.value); if (v != null) onLive?.(v); }}
+        onChange={(e) => { begin(); setVal(e.target.value); const v = parse(e.target.value); if (v != null) onLive?.(v); }}
         onKeyDown={(e) => {
           if (e.key === "Enter") e.currentTarget.closest<HTMLElement>(".wave-ed")?.focus({ preventScroll: true }); // set, and the keys go to the Suite
           else if (e.key === "Escape") { // back to what it was, and the keys go to the Suite again
@@ -1690,6 +1697,10 @@ function Field({ name, tip, value, lo, hi, unit = "ms", step = 1, rate = 2, onSe
         }}
         onBlur={() => { if (editing.current) finish(parse(val)); }} />
       <span className="unit">{unit}</span>
+      {def != null && (
+        <button className="icon-btn small wave-ed-reset" disabled={value != null && fix(value) === fix(def)} onClick={() => finish(def)}
+          aria-label={t`Reset ${name}`} data-tip={t`Reset to ${text(def)} ${unit}`}><ResetIcon /></button>
+      )}
     </div>
   );
 }
@@ -1706,9 +1717,9 @@ function SpeedFields({ tempo, pitch, link, onLink, onSet, onLive, many }: {
   const byPitch = (v: number): Partial<Block> => (link ? { pitch: v, tempo: clamp(2 ** (v / 12), TEMPO[0], TEMPO[1]) } : { pitch: v });
   return (
     <div className="wave-ed-set wave-ed-speed">
-      <Field name={t`Tempo`} tip={many ? t`How fast each block plays` : t`How fast the block plays: 200% in half the time`} value={tempo == null ? null : tempo * 100} lo={TEMPO[0] * 100} hi={TEMPO[1] * 100} unit="%" step={1} rate={0.5}
+      <Field name={t`Tempo`} tip={many ? t`How fast each block plays` : t`How fast the block plays: 200% in half the time`} value={tempo == null ? null : tempo * 100} lo={TEMPO[0] * 100} hi={TEMPO[1] * 100} unit="%" step={1} rate={0.5} reset={100}
         onSet={(v) => onSet(byTempo(v))} onLive={(v) => onLive(v == null ? null : byTempo(v))} />
-      <Field name={t`Pitch`} tip={many ? t`How much higher or lower each block plays` : t`How much higher or lower the block plays, in semitones`} value={pitch} lo={-PITCH} hi={PITCH} unit={t({ message: "st", comment: "Unit: semitones" })} step={0.5} rate={0.05}
+      <Field name={t`Pitch`} tip={many ? t`How much higher or lower each block plays` : t`How much higher or lower the block plays, in semitones`} value={pitch} lo={-PITCH} hi={PITCH} unit={t({ message: "st", comment: "Unit: semitones" })} step={0.5} rate={0.05} reset={0}
         onSet={(v) => onSet(byPitch(v))} onLive={(v) => onLive(v == null ? null : byPitch(v))} />
       <button className={`icon-btn small wave-ed-link${link ? " on" : ""}`} aria-pressed={link} onClick={() => onLink(!link)} aria-label={t`Link Tempo and Pitch`}
         data-tip={link ? t`Tempo and Pitch: linked` : t`Tempo and Pitch: apart`}
@@ -1730,19 +1741,19 @@ function BlockFields({ b, base, n, fileMs, file, onSet, onLive, link, onLink }: 
     <div className="wave-ed-block">
       <div className="wave-ed-block-head"><b>{t`Block ${n}`}</b><span className="wave-ed-file" data-tip={file} data-tip-clip>{file}</span></div>
       <div className="wave-ed-set">
-        <Field name={t`Position`} tip={t`When the block plays, from the start of the slot`} value={b.at_ms} lo={0} hi={3_600_000} {...f("at_ms")} />
+        <Field name={t`Position`} tip={t`When the block plays, from the start of the slot`} value={b.at_ms} lo={0} hi={3_600_000} reset={0} {...f("at_ms")} />
         <div className="wave-ed-field wave-ed-ro"><span className="wave-ed-label">{t`Length`}</span><b>{fmtDecimal(lengthOf(b), 1)}</b><span className="unit">ms</span></div>
       </div>
       <div className="wave-ed-set">
-        <Field name={t({ message: "Start", context: "Trim handle" })} tip={t`Where the block starts in the file`} value={b.start_ms} lo={0} hi={base.end_ms - MIN_BLOCK} {...f("start_ms")} />
-        <Field name={t({ message: "End", context: "Trim handle" })} tip={t`Where the block ends in the file`} value={b.end_ms} lo={base.start_ms + MIN_BLOCK} hi={fileMs} {...f("end_ms")} />
+        <Field name={t({ message: "Start", context: "Trim handle" })} tip={t`Where the block starts in the file`} value={b.start_ms} lo={0} hi={base.end_ms - MIN_BLOCK} reset={0} {...f("start_ms")} />
+        <Field name={t({ message: "End", context: "Trim handle" })} tip={t`Where the block ends in the file`} value={b.end_ms} lo={base.start_ms + MIN_BLOCK} hi={fileMs} reset={fileMs} {...f("end_ms")} />
       </div>
       <div className="wave-ed-set">
-        <Field name={t`Fade In`} tip={t`How long the block takes to rise from silence`} value={b.fade_in_ms} lo={0} hi={len - base.fade_out_ms} {...f("fade_in_ms")} />
-        <Field name={t`Fade Out`} tip={t`How long the block takes to fall to silence before it ends`} value={b.fade_out_ms} lo={0} hi={len - base.fade_in_ms} {...f("fade_out_ms")} />
+        <Field name={t`Fade In`} tip={t`How long the block takes to rise from silence`} value={b.fade_in_ms} lo={0} hi={len - base.fade_out_ms} reset={0} {...f("fade_in_ms")} />
+        <Field name={t`Fade Out`} tip={t`How long the block takes to fall to silence before it ends`} value={b.fade_out_ms} lo={0} hi={len - base.fade_in_ms} reset={0} {...f("fade_out_ms")} />
       </div>
       <div className="wave-ed-set">
-        <Field name={t`Gain`} tip={t`How much louder or quieter the block plays`} value={b.gain_db} lo={-60} hi={24} unit="dB" step={0.5} rate={0.1} {...f("gain_db")} />
+        <Field name={t`Gain`} tip={t`How much louder or quieter the block plays`} value={b.gain_db} lo={-60} hi={24} unit="dB" step={0.5} rate={0.1} reset={0} {...f("gain_db")} />
         <CurveRow points={b.curve?.length ?? 0} onFlatten={() => onSet({ curve: [] })} />
       </div>
       <SpeedFields tempo={speedOf(b)} pitch={b.pitch ?? 0} link={link} onLink={onLink} onSet={onSet} onLive={onLive} />
@@ -1777,11 +1788,11 @@ function ManyFields({ list, onSet, onLive, link, onLink }: {
     <div className="wave-ed-block">
       <div className="wave-ed-block-head"><b>{t`${n} blocks`}</b><span className="wave-ed-file">{t`Values set here apply to each of them`}</span></div>
       <div className="wave-ed-set">
-        <Field name={t`Fade In`} tip={t`How long each block takes to rise from silence`} value={same("fade_in_ms")} lo={0} hi={longest} {...f("fade_in_ms")} />
-        <Field name={t`Fade Out`} tip={t`How long each block takes to fall to silence before it ends`} value={same("fade_out_ms")} lo={0} hi={longest} {...f("fade_out_ms")} />
+        <Field name={t`Fade In`} tip={t`How long each block takes to rise from silence`} value={same("fade_in_ms")} lo={0} hi={longest} reset={0} {...f("fade_in_ms")} />
+        <Field name={t`Fade Out`} tip={t`How long each block takes to fall to silence before it ends`} value={same("fade_out_ms")} lo={0} hi={longest} reset={0} {...f("fade_out_ms")} />
       </div>
       <div className="wave-ed-set">
-        <Field name={t`Gain`} tip={t`How much louder or quieter each block plays`} value={same("gain_db")} lo={-60} hi={24} unit="dB" step={0.5} rate={0.1} {...f("gain_db")} />
+        <Field name={t`Gain`} tip={t`How much louder or quieter each block plays`} value={same("gain_db")} lo={-60} hi={24} unit="dB" step={0.5} rate={0.1} reset={0} {...f("gain_db")} />
         {list.some((b) => b.curve?.length) && <CurveRow many points={list.reduce((s, b) => s + (b.curve?.length ?? 0), 0)} onFlatten={() => onSet({ curve: [] })} />}
       </div>
       <SpeedFields many tempo={tempo} pitch={pitch} link={link} onLink={onLink} onSet={onSet} onLive={onLive} />
