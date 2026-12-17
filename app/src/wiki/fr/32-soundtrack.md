@@ -2,7 +2,7 @@
 title: Bande-son
 group: Créer un mod
 summary: Comment chaque morceau de musique est joué : dans l’ordre d’origine, comme une seule chanson, comme une playlist, en silence, ou comme la musique de combat.
-source: c669d9e53fc4
+source: aa795bfd7c50
 ---
 
 Le jeu ne joue pas un morceau de musique de haut en bas. La playlist d’un morceau mélange des groupes joués dans l’ordre, des groupes qui jouent le segment suivant à chaque fois, et des groupes qui choisissent au hasard. La plupart des musiques de combat démarrent chaque combat sur une courte ouverture, et un nouveau combat reprend là où le précédent s’est arrêté. Une chanson découpée dans les emplacements dans l’ordre de la liste est jouée dans le désordre dans le jeu.
@@ -38,7 +38,7 @@ Annuler reprend un modèle entier. Un modèle qui ne trouve rien à modifier l�
 
 ## Une seule chanson {#one-song}
 
-**Choisir une chanson** ouvre l’outil de découpe avec les segments que la chanson remplit. Une chanson déposée sur la page l’ouvre aussi. Découpez-la en autant de morceaux que vous voulez, jusqu’à un par segment. Chaque morceau va en entier dans un segment. La première couche reçoit le morceau et les autres couches jouent du silence. Dans la musique d’extraction, la première couche à basse intensité et la première à haute intensité le reçoivent toutes les deux.
+**Choisir une chanson** ouvre l’outil de découpe avec les segments que la chanson remplit. Une chanson déposée sur la page l’ouvre aussi. Découpez-la en autant de morceaux que vous voulez, jusqu’à un par segment. Chaque morceau va en entier dans un segment. La première couche reçoit le morceau et le son des autres couches est coupé. Dans la musique d’extraction, la première couche à basse intensité et la première à haute intensité le reçoivent toutes les deux.
 
 La liste continue après le dernier morceau avec les segments que la chanson n’atteint pas. Un fichier placé sur l’un d’eux est joué après la chanson et y reste si vous recoupez la chanson, sauf si un nouveau morceau tombe sur ce segment.
 
@@ -59,7 +59,7 @@ La plupart des musiques de combat démarrent chaque combat sur une courte ouvert
 **Une seule chanson** et **Playlist** gardent les ouvertures, donc un combat démarre sur une ouverture d’origine et la chanson ou la playlist suit. Pour changer ce qui est joué à cet endroit :
 
 - Dans **Une seule chanson** et **Playlist**, la liste **Ouvertures** sous les chansons accepte du nouvel audio. Cliquez sur une ligne ou déposez-y un fichier. Plusieurs fichiers remplissent aussi les ouvertures suivantes. ✕ remet l’original. Un badge comme +1 cue signifie que le même segment est joué dans une autre musique, donc le nouvel audio y est joué aussi.
-- Le bouton pour passer, sur une ligne, joue du silence à cet endroit, donc le jeu passe directement à la chanson ([Silence](wiki:how-the-game-plays-music#silence)).
+- Le bouton pour passer, sur une ligne, saute cette ouverture, donc la chanson démarre aussitôt ([Silence](wiki:how-the-game-plays-music#silence)).
 - Pour une musique en **Original**, décochez les ouvertures dans l’ordre de lecture pour les écarter, ou utilisez le modèle **Sans ouvertures** pour la musique de combat de tous les ennemis à la fois.
 
 ## Écoute {#listening}

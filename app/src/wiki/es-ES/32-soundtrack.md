@@ -2,7 +2,7 @@
 title: Banda Sonora
 group: Crear un mod
 summary: Cómo se reproduce cada pieza de música: en el orden original, como una sola canción, como lista de reproducción, en silencio o como la música de batalla.
-source: c669d9e53fc4
+source: aa795bfd7c50
 ---
 
 El juego no reproduce una pieza de música de arriba abajo. La lista de reproducción de una pieza combina grupos que suenan en orden, grupos que reproducen cada vez el siguiente segmento y grupos que eligen al azar. La mayor parte de la música de combate empieza cada combate con una intro corta, y un combate nuevo continúa desde donde se detuvo el último. Una canción cortada en los slots en el orden de la lista suena desordenada en el juego.
@@ -38,7 +38,7 @@ Deshacer revierte una plantilla entera. Una plantilla que no encuentra nada que 
 
 ## Una canción {#one-song}
 
-**Elegir una canción** abre la herramienta de corte con los segmentos que rellena la canción. Una canción soltada en la página también la abre. Córtala en tantos trozos como quieras, hasta uno por segmento. Cada trozo entra entero en un segmento. La primera capa recibe el trozo y las demás capas reproducen silencio. En la música de Extracción, la primera capa de intensidad baja y la primera de intensidad alta lo reciben las dos.
+**Elegir una canción** abre la herramienta de corte con los segmentos que rellena la canción. Una canción soltada en la página también la abre. Córtala en tantos trozos como quieras, hasta uno por segmento. Cada trozo entra entero en un segmento. La primera capa recibe el trozo y las demás capas se silencian. En la música de Extracción, la primera capa de intensidad baja y la primera de intensidad alta lo reciben las dos.
 
 La lista sigue después del último trozo con los segmentos a los que no llega la canción. Un fichero en uno de ellos suena después de la canción y se queda ahí si vuelves a cortar la canción, salvo que un trozo nuevo caiga en ese segmento.
 
@@ -59,7 +59,7 @@ La mayor parte de la música de combate empieza cada combate con una intro corta
 **Una canción** y **Lista de reproducción** conservan las intros, así que un combate empieza con una intro original y luego viene la canción o la lista de reproducción. Para cambiar lo que suena ahí:
 
 - En **Una canción** y **Lista de reproducción**, la lista **Intros** bajo las canciones acepta audio nuevo. Haz clic en una línea o suelta un fichero en ella. Varios ficheros rellenan también las intros siguientes. ✕ devuelve el original. Una etiqueta como +1 cue significa que el mismo segmento suena en otra música, así que el audio nuevo también suena allí.
-- El botón de saltar de una línea reproduce silencio ahí, así que el juego pasa directamente a la canción ([Silencio](wiki:how-the-game-plays-music#silence)).
+- El botón de saltar de una línea salta esa apertura, así que la canción empieza al instante ([Silencio](wiki:how-the-game-plays-music#silence)).
 - Para la música en **Original**, desmarca las intros en el orden de reproducción para omitirlas, o usa la plantilla **Sin intros** para la música de batalla de todos los enemigos a la vez.
 
 ## Escuchar {#listening}

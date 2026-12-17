@@ -1413,6 +1413,23 @@ msgid "{file} replaces, adds or sets nothing"
 msgstr "{file} 没有替换、添加或设置任何内容"
 
 #: editor.py
+msgid "{group}: a mod can have up to {n} groups"
+msgstr "{group}：一个模组最多可有 {n} 个组"
+
+#: editor.py
+msgid "{group}: {n} sound that an earlier group changes too, left with that group"
+msgid_plural "{group}: {n} sounds that an earlier group changes too, left with that group"
+msgstr[0] "{group}：{n} 个声音也被前面的组更改，已留给该组"
+
+#: editor.py
+msgid "{group}: the sounds and settings it adds went into the base mod"
+msgstr "{group}：其添加的声音和设置已放入基础模组"
+
+#: editor.py
+msgid "{group}: no audio that Audiodiver can bring in"
+msgstr "{group}：没有 Audiodiver 可导入的音频"
+
+#: editor.py
 msgid "{n} string table"
 msgid_plural "{n} string tables"
 msgstr[0] "{n} 个字符串表"
@@ -1534,6 +1551,10 @@ msgstr "{file} 只更改了此游戏版本已不再包含的音频。游戏在�
 #: editor.py
 msgid "source {id}: can't decode the audio; skipped"
 msgstr "源 {id}：无法解码音频，已跳过"
+
+#: editor.py
+msgid "{group} / {option}: a group can have up to {n} options"
+msgstr "{group} / {option}：一个组最多可有 {n} 个选项"
 
 #: editor.py
 msgid "The files besides audio can't be read: {why}"

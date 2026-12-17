@@ -2,12 +2,12 @@
 title: Tempo, pontos de cue e loops
 group: Criando um mod
 summary: Como o jogo passa de um segmento para o seguinte, como fazer a música nova passar a vez sem emendas, como recortar e mover o áudio novo e como fatiar uma música num cue.
-source: 640d6b6301de
+source: 0bc1e573bf24
 ---
 
 ## Ajustar o tempo ao áudio novo {#fitting-the-timing-to-the-new-audio}
 
-**Ajustar o tempo ao áudio novo** vem ligado por padrão em todo slot substituído. O segmento assume a duração do clipe novo, e o ponto de *Saída* vai para o fim do clipe. O segmento seguinte começa quando o clipe termina.
+**Ajustar o tempo ao áudio novo** vem ligado por padrão em todo slot substituído. O segmento assume a duração do clipe novo, e o ponto de *Saída* vai para o fim do clipe. O segmento seguinte começa quando o clipe termina. Num segmento com vários slots, o segmento assume a duração do clipe novo mais longo.
 
 Desligue a opção só quando o clipe precisar seguir o tempo original, como um stinger curto colocado dentro de um segmento mais longo.
 
@@ -19,6 +19,8 @@ As formas de onda abaixo dos slots mostram o original acima da substituição, n
 - **Saída** é onde o segmento seguinte começa. O áudio depois da Saída ressoa por cima do segmento seguinte.
 
 Arraste a Saída na substituição para mover a passagem. Para desfazer, arraste-a de volta: solte perto da posição automática e ela se encaixa nela. Os detalhes mostram os mesmos valores em milissegundos em **Pontos de cue**.
+
+Os pontos de cue pertencem ao segmento, não a um slot: o jogo guarda uma Entrada e uma Saída para cada segmento. Todos os slots de um segmento os compartilham, sejam camadas que tocam juntas ou takes que tocam em revezamento, como os quatro takes do Salto FTL. Mover a Saída num slot move a Saída em todos. Um take mais curto fica em silêncio do fim do clipe até a Saída, e as formas de onda de um segmento compartilham uma mesma escala de tempo, então a Saída aparece em cada take.
 
 Quando um arquivo toca em vários segmentos, **Aplicar a mais … segmentos com este arquivo**, em **Pontos de cue**, dá a todos eles os pontos de cue do selecionado. Para definir pontos de cue numa seleção, selecione os slots e digite os valores nos detalhes. Uma caixa que mostra **Misto** deixa cada segmento como está até você digitar um valor.
 
@@ -78,7 +80,7 @@ Um segmento marcado com **em loop** se repete até o jogo seguir em frente. Um s
 
 ## Fatiar uma música longa {#slicing-one-long-song}
 
-{icon:slice} **Fatiar uma música** corta um arquivo longo em pedaços consecutivos, em posições exatas de amostra, para que os pedaços soem como a música inteira quando tocam um após o outro. Cada pedaço vai para um segmento, na ordem de reprodução. As camadas de um segmento tocam juntas, então todos os pedaços vão para a camada do slot **Primeiro**. Em músicas cujas camadas mudam com a intensidade, como a da Extração, cada pedaço vai para essa camada em intensidade baixa e alta, e as outras camadas sem áudio novo recebem silêncio, para que a música toque sozinha.
+{icon:slice} **Fatiar uma música** corta um arquivo longo em pedaços consecutivos, em posições exatas de amostra, para que os pedaços soem como a música inteira quando tocam um após o outro. Cada pedaço vai para um segmento, na ordem de reprodução. As camadas de um segmento tocam juntas, então todos os pedaços vão para a camada do slot **Primeiro**. Takes que tocam em revezamento contam como uma camada só, então cada um deles recebe o pedaço. As outras camadas sem áudio novo são silenciadas, para que a música toque sozinha. Em músicas cujas camadas mudam com a intensidade, como a da Extração, cada pedaço vai para essa camada em intensidade baixa e alta.
 
 Um cue com um só slot, como uma transição, recebe um pedaço: mova **Início** e **Fim** para o trecho da música que ele deve tocar. Um som também recebe um pedaço: selecione um slot do som, e **Fatiar uma música** corta um trecho da música para esse slot. **Durações originais** deixa o trecho tão longo quanto o original.
 

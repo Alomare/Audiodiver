@@ -2,7 +2,7 @@
 title: L’audio du jeu, expliqué
 group: Pour commencer
 summary: Comment Helldivers 2 stocke et joue l’audio, des archives et des banques jusqu’aux prises et aux emplacements, pourquoi l’application nomme les choses ainsi, et un glossaire.
-source: 1a4887add42e
+source: 509b787d4e1a
 ---
 
 Helldivers 2 joue l’audio avec **Wwise**, un moteur audio que beaucoup de jeux utilisent. Wwise ne connaît ni chansons ni fichiers nommés. Il stocke les clips dans des conteneurs, donne un numéro à tout, et décide pendant le jeu quel clip vient ensuite. Audiodiver retransforme cette structure en éléments qu’un joueur reconnaît, et les termes de cette page sont ceux qui s’affichent à l’écran.
@@ -76,7 +76,7 @@ Chaque clip, son, banque et cue a un numéro, et les fichiers du jeu n’utilise
 | Projet | Le fichier `.audi`, qui enregistre sur quoi le mod travaille et les attributions. |
 | Remplacé | Un emplacement qui joue du nouvel audio, ou du silence, à la place de l’original. |
 | Segment | Un passage de musique joué comme une unité. |
-| Silence, Sauter | Remplacer un emplacement par rien. Sauter le fait pour une transition afin que le jeu enchaîne directement. |
+| Silence, Sauter, Couper le son | Remplacer un emplacement par rien. Après un emplacement sauté, ce qui suit démarre aussitôt. Un emplacement coupé reste silencieux pendant la durée de l’original. |
 | Emplacement | Un endroit où un clip du jeu est joué. |
 | Son | Quelque chose que le jeu déclenche. Il joue une prise à chaque fois. |
 | Ensemble de sons | Les sons d’une seule chose, comme une arme, un ennemi ou une voix. |

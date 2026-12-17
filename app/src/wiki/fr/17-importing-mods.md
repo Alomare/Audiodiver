@@ -2,18 +2,28 @@
 title: Importer un mod
 group: Pour commencer
 summary: Un mod créé avec n’importe quel outil, comme projet sur lequel continuer à travailler : l’audio, les sons qu’il ajoute, les réglages et le texte.
-source: bf3dc1dbec0d
+source: a786f5e658b9
 ---
 
 **Importer un mod** sur [Accueil](app:home), ou dans l’onglet [Projet](app:project) tant qu’aucun projet n’est ouvert, crée un nouveau projet à partir d’un mod existant. Choisissez le ZIP, le `.7z` ou le `.rar` du mod, ou un fichier `.patch_0`. Le panneau qui s’ouvre montre le mod comme un gestionnaire de mods le montre, et liste ce qui est importé avant que quoi que ce soit soit écrit.
 
 ## Options, nom et dossier {#options-name-and-folder}
 
-1. Choisissez les options. Un mod avec des options, comme un choix de voix ou une version avec sous-titres, démarre avec les options que le gestionnaire de mods a activées, ou avec toutes. **Ce qui est importé** liste les patchs que ces options déploient.
+1. Choisissez les options. Un mod avec des options, comme un choix de voix ou une version avec sous-titres, démarre avec les options que le gestionnaire de mods a activées, ou avec toutes. **Ce qui est importé** liste les patchs que ces options déploient. Avec **Garder les options en groupes** activé, les options deviennent des groupes d’[Options pour les joueurs](wiki:mod-options) (voir plus bas).
 2. Nommez le projet et choisissez le dossier. Le projet va dans un nouveau dossier à cet endroit.
 3. **Garder ID du mod** fait que les générations du projet mettent à jour ce mod dans le gestionnaire de mods. Désactivez-le pour installer les générations à côté du mod, comme un autre mod ([ID du mod](wiki:build-and-install#mod-id)).
 4. **Utiliser l’icône du mod** place sur le projet l’image que le gestionnaire de mods affiche. Sans cette option, le projet a l’icône par défaut.
 5. Appuyez sur **Créer le projet**. Le projet s’ouvre sur l’onglet Audio une fois l’import terminé.
+
+## Options en groupes {#options-as-groups}
+
+**Garder les options en groupes** est activé pour les mods avec des options. Chaque option cochée devient un groupe d’[Options pour les joueurs](wiki:mod-options), donc le projet génère un mod avec les mêmes choix :
+
+- Une option avec des choix devient un groupe avec une option par choix, tous les choix, quel que soit celui qui est sélectionné.
+- Une option sans choix devient un groupe avec une seule option, que les joueurs activent ou désactivent.
+- Un mod avec une seule option et sans choix est importé comme mod de base.
+
+Chaque option contient l’audio qui diffère du mod de base, avec les noms, descriptions et images du mod. Quand deux groupes changent le même son, le premier groupe le garde. Les sons ajoutés et les autres réglages de son vont dans le mod de base, tout comme le texte. Les groupes sans audio sont laissés de côté. L’import liste chacun de ces cas. Désactivez **Garder les options en groupes** pour n’importer que les choix sélectionnés, comme mod de base.
 
 ## Ce qui est importé {#what-comes-in}
 

@@ -2,7 +2,7 @@
 title: Foire aux Questions
 group: FAQ
 summary: De courtes réponses aux questions courantes, chacune avec un lien vers la page qui la traite en détail.
-source: 09dda6069291
+source: 5f8c9ca41bfe
 ---
 
 ## Trouver de l’audio {#finding-audio}
@@ -53,7 +53,7 @@ Réglez **Make-Up Gain** sur l’emplacement, dans les détails à droite. Plusi
 
 ### Comment mettre un son ou un morceau de musique en silence ? {#how-do-i-silence-a-sound-or-a-piece-of-music}
 
-Faites un clic droit sur un emplacement et choisissez **Remplacer par du silence**. **Conserver la durée d’origine** détermine si le jeu attend la durée d’origine ou passe tout de suite à la suite ([Silence](wiki:how-the-game-plays-music#silence)). Un morceau de musique entier devient silencieux avec **Silencieux** dans la [Bande-son](wiki:soundtrack#modes).
+Faites un clic droit sur un emplacement et choisissez **Couper le son** pour garder la durée de l’original, ou **Sauter** pour passer tout de suite à la suite ([Silence](wiki:how-the-game-plays-music#silence)). Un morceau de musique entier devient silencieux avec **Silencieux** dans la [Bande-son](wiki:soundtrack#modes).
 
 ### Puis-je modifier les sous-titres et les autres textes ? {#can-i-change-subtitles-and-other-text}
 

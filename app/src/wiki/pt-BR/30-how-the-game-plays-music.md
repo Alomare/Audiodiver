@@ -2,7 +2,7 @@
 title: Como o jogo toca música
 group: Criando um mod
 summary: Segmentos, loops, camadas, variantes, transições e stingers, e o que cada um significa para uma substituição.
-source: bb8ea673087e
+source: d80da47706aa
 ---
 
 O Helldivers 2 não toca músicas do começo ao fim. Ele toca a música em pedaços e decide a cada momento o que vem a seguir. Saber como os pedaços funcionam permite cortar a música nova para que ela se encaixe neles.
@@ -23,16 +23,18 @@ Um slot com uma condição, como um bioma, só toca quando essa condição é at
 
 ## Transições e stingers {#transitions-and-stingers}
 
-As **transições** (↝) tocam entre duas peças musicais, por exemplo da música da nave para o hellpod. Uma transição toca o original até ser substituída, então uma transição original pode acabar entre duas peças de música nova. A aba Áudio avisa sobre isso acima da lista e marca essas transições com **!**. **Pular** as adiciona ao projeto e as substitui por silêncio, para que o jogo siga direto.
+As **transições** (↝) tocam entre duas peças musicais, por exemplo da música da nave para o hellpod. Uma transição toca o original até ser substituída, então uma transição original pode acabar entre duas peças de música nova. A aba Áudio avisa sobre isso acima da lista e marca essas transições com **!**. **Pular** as adiciona ao projeto e as pula, para que o que vem a seguir comece na hora.
 
 Os **stingers** (✦) tocam por cima da música em certos momentos, como a fanfarra quando você conclui um objetivo principal.
 
 ## Silêncio {#silence}
 
-Qualquer slot pode tocar silêncio no lugar do original, sem arquivo. Clique com o botão direito no slot e escolha **Substituir por silêncio**, ou selecione-o e pressione **Usar silêncio** nos detalhes. **Manter a duração original** nos detalhes define como o silêncio afeta o tempo:
+Qualquer slot pode tocar silêncio no lugar do original, sem arquivo. Clique com o botão direito no slot e escolha **Pular** ou **Silenciar**, ou selecione-o e pressione um deles nos detalhes. Os dois diferem no tempo:
 
-- Ligado, que é o padrão, o slot fica em silêncio pelo tempo que o original tocaria, então o tempo não muda. Use isso para silenciar uma camada de uma peça, ou para manter uma pausa do original.
-- Desligado, o jogo segue para o segmento seguinte na hora. **Pular** silencia transições e stingers desse jeito.
+- **Silenciar** deixa o slot em silêncio pelo tempo que o original tocaria, então o tempo não muda. Use isso para silenciar uma camada de uma peça, ou para manter uma pausa do original.
+- **Pular** não toca nada, e o que vem a seguir começa na hora. Os botões de pular das transições e dos stingers funcionam assim.
+
+Os detalhes de um slot em silêncio alternam entre os dois.
 
 ✕ na linha remove o silêncio.
 

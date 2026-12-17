@@ -2,7 +2,7 @@
 title: O áudio do jogo, explicado
 group: Primeiros passos
 summary: Como o Helldivers 2 guarda e toca o áudio, dos pacotes e bancos até os takes e slots, por que o app dá os nomes que dá, e um glossário.
-source: 1a4887add42e
+source: 509b787d4e1a
 ---
 
 O Helldivers 2 toca o áudio com o **Wwise**, um motor de áudio que muitos jogos usam. O Wwise não tem o conceito de músicas nem de arquivos com nome. Ele guarda clipes em contêineres, dá um número a tudo e decide durante o jogo qual clipe vem a seguir. O Audiodiver transforma essa estrutura de volta em coisas que um jogador reconhece, e os termos desta página são os que aparecem na tela.
@@ -78,7 +78,7 @@ Todo clipe, som, banco e cue tem um número, e os arquivos do jogo usam só esse
 | Projeto | O arquivo `.audi`, que registra aquilo em que o mod trabalha e as atribuições. |
 | Reprodução contínua | Tocar uma peça inteira com as mesmas passagens entre segmentos que o jogo usa. |
 | Segmento | Um trecho de música que toca como uma unidade. |
-| Silêncio, Pular | Substituir um slot por nada. Pular faz isso com uma transição, para que o jogo siga direto. |
+| Silêncio, Pular, Silenciar | Substituir um slot por nada. Depois de um slot pulado, o que vem a seguir começa na hora. Um slot silenciado fica em silêncio pela duração do original. |
 | Slot | Um lugar onde um clipe do jogo toca. |
 | Som | Algo que o jogo dispara. Toca um take a cada vez. |
 | Stinger | Uma frase curta que toca por cima da música. |

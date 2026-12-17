@@ -2,7 +2,7 @@
 title: Comment le jeu joue la musique
 group: Créer un mod
 summary: Segments, boucles, couches, variantes, transitions et stingers, et ce que chacun signifie pour un remplacement.
-source: bb8ea673087e
+source: d80da47706aa
 ---
 
 Helldivers 2 ne joue pas les chansons du début à la fin. Il joue la musique par morceaux et décide à chaque instant de ce qui vient ensuite. Savoir comment fonctionnent ces morceaux permet de découper la nouvelle musique pour qu’elle s’y adapte.
@@ -23,16 +23,18 @@ Un emplacement avec une condition, comme un biome, n’est joué que lorsque cet
 
 ## Transitions et stingers {#transitions-and-stingers}
 
-Les **transitions** (↝) sont jouées entre deux morceaux de musique, par exemple de la musique du vaisseau au Hellpod. Une transition joue l’original tant qu’elle n’est pas remplacée, donc une transition d’origine peut se retrouver entre deux morceaux de nouvelle musique. L’onglet Audio le signale au-dessus de la liste et marque ces transitions avec **!**. **Sauter** les ajoute au projet et les remplace par du silence, pour que le jeu enchaîne directement.
+Les **transitions** (↝) sont jouées entre deux morceaux de musique, par exemple de la musique du vaisseau au Hellpod. Une transition joue l’original tant qu’elle n’est pas remplacée, donc une transition d’origine peut se retrouver entre deux morceaux de nouvelle musique. L’onglet Audio le signale au-dessus de la liste et marque ces transitions avec **!**. **Sauter** les ajoute au projet et les saute, pour que ce qui suit démarre aussitôt.
 
 Les **stingers** (✦) sont joués par-dessus la musique à certains moments, comme la fanfare quand on accomplit un objectif principal.
 
 ## Silence {#silence}
 
-N’importe quel emplacement peut jouer du silence à la place de l’original, sans fichier. Faites un clic droit sur l’emplacement et choisissez **Remplacer par du silence**, ou sélectionnez-le et appuyez sur **Utiliser le silence** dans les détails. **Conserver la durée d’origine** dans les détails définit l’effet du silence sur le minutage :
+N’importe quel emplacement peut jouer du silence à la place de l’original, sans fichier. Faites un clic droit sur l’emplacement et choisissez **Sauter** ou **Couper le son**, ou sélectionnez-le et appuyez sur l’un des deux dans les détails. Les deux diffèrent par le minutage :
 
-- Activée, ce qui est le choix par défaut, l’emplacement reste silencieux aussi longtemps que l’original serait joué, donc le minutage ne change pas. Utilisez-la pour couper une couche d’un morceau, ou pour garder une pause de l’original.
-- Désactivée, le jeu passe tout de suite au segment suivant. **Sauter** met ainsi en silence les transitions et les stingers.
+- **Couper le son** garde l’emplacement silencieux aussi longtemps que l’original serait joué, donc le minutage ne change pas. Utilisez-le pour couper une couche d’un morceau, ou pour garder une pause de l’original.
+- **Sauter** ne joue rien, et ce qui suit démarre aussitôt. Les boutons pour sauter les transitions et les stingers fonctionnent ainsi.
+
+Les détails d’un emplacement silencieux passent de l’un à l’autre.
 
 ✕ sur la ligne retire le silence.
 

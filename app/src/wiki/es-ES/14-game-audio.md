@@ -2,7 +2,7 @@
 title: El audio del juego, explicado
 group: Primeros pasos
 summary: Cómo guarda y reproduce el audio Helldivers 2, desde los archivos y los bancos hasta las tomas y los slots, por qué la aplicación nombra las cosas como lo hace, y un glosario.
-source: 1a4887add42e
+source: 509b787d4e1a
 ---
 
 Helldivers 2 reproduce el audio con **Wwise**, un motor de audio que usan muchos juegos. Wwise no tiene el concepto de canciones ni de ficheros con nombre. Guarda los clips en contenedores, da un número a todo y decide durante la reproducción qué clip va a continuación. Audiodiver convierte esa estructura de nuevo en cosas que un jugador reconoce, y los términos de esta página son los que se muestran en pantalla.
@@ -78,7 +78,7 @@ Cada clip, sonido, banco y cue tiene un número, y los ficheros del juego usan s
 | Rellenar | Asignar varios ficheros a slots en orden de reproducción con una sola acción. |
 | Reproducción continua | Reproducir una pieza entera con los mismos traspasos entre segmentos que usa el juego. |
 | Segmento | Un tramo de música que suena como una unidad. |
-| Silencio, Saltar | Sustituir un slot por nada. Saltar hace esto con una transición para que el juego pase directamente a lo siguiente. |
+| Silencio, Saltar, Silenciar | Sustituir un slot por nada. Después de un slot saltado, lo que viene a continuación empieza al instante. Un slot silenciado permanece en silencio durante lo que dura el original. |
 | Slot | Un lugar donde suena un clip del juego. |
 | Sonido | Algo que activa el juego. Reproduce una toma cada vez. |
 | Stinger | Una frase corta que suena sobre la música. |

@@ -2,7 +2,7 @@
 title: よくある質問
 group: よくある質問
 summary: よくある質問への短い回答です。それぞれに、詳しく説明しているページへのリンクが付いています。
-source: 09dda6069291
+source: 5f8c9ca41bfe
 ---
 
 ## 音声を探す {#finding-audio}
@@ -53,7 +53,7 @@ WAV、FLAC、MP3、OGG、Opus、M4A、AAC、AIFF、WMA、WEMです。48 kHzのWA
 
 ### サウンドや曲を無音にするには？ {#how-do-i-silence-a-sound-or-a-piece-of-music}
 
-スロットを右クリックして、**無音に置き換え**を選びます。**元の長さを保つ**で、ゲームがオリジナルの長さだけ待つか、すぐ次に進むかを設定します（[無音](wiki:how-the-game-plays-music#silence)）。曲全体を無音にするには、[サウンドトラック](wiki:soundtrack#modes)の**無音**を使います。
+スロットを右クリックして、オリジナルの長さを保つなら**ミュート**、すぐ次に進むなら**スキップ**を選びます（[無音](wiki:how-the-game-plays-music#silence)）。曲全体を無音にするには、[サウンドトラック](wiki:soundtrack#modes)の**無音**を使います。
 
 ### 字幕やその他のテキストを変更できますか？ {#can-i-change-subtitles-and-other-text}
 

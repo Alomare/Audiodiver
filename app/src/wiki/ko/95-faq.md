@@ -2,7 +2,7 @@
 title: 자주 묻는 질문
 group: 자주 묻는 질문
 summary: 자주 묻는 질문에 대한 짧은 답변입니다. 각 답변에는 자세히 다루는 페이지의 링크가 있습니다.
-source: 09dda6069291
+source: 5f8c9ca41bfe
 ---
 
 ## 오디오 찾기 {#finding-audio}
@@ -53,7 +53,7 @@ WAV, FLAC, MP3, OGG, Opus, M4A, AAC, AIFF, WMA, WEM입니다. 48 kHz WAV나 FLAC
 
 ### 사운드나 곡을 무음으로 만들려면 어떻게 하나요? {#how-do-i-silence-a-sound-or-a-piece-of-music}
 
-슬롯을 마우스 오른쪽 클릭하고 **무음으로 교체**를 고르세요. **원본 길이 유지**는 게임이 원본 길이만큼 기다릴지 바로 넘어갈지 정합니다([무음](wiki:how-the-game-plays-music#silence)). 곡 전체는 [사운드트랙](wiki:soundtrack#modes)의 **무음**으로 무음이 됩니다.
+슬롯을 마우스 오른쪽 클릭하고, 원본 길이를 유지하려면 **음소거**를, 바로 넘어가려면 **건너뛰기**를 고르세요([무음](wiki:how-the-game-plays-music#silence)). 곡 전체는 [사운드트랙](wiki:soundtrack#modes)의 **무음**으로 무음이 됩니다.
 
 ### 자막과 다른 텍스트도 바꿀 수 있나요? {#can-i-change-subtitles-and-other-text}
 

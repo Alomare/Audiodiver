@@ -2,7 +2,7 @@
 title: Comprendre l’écran
 group: Pour commencer
 summary: Ce que montre chaque partie de la Bibliothèque et de l’onglet Audio, et ce que signifient les étiquettes et les marques d’une ligne.
-source: 8bf90ca106d2
+source: ddb9ced63e2f
 ---
 
 La Bibliothèque et l’onglet Audio partagent une même disposition : une liste à gauche, l’élément ouvert au milieu et le panneau de détails à droite. La Bande-son a une disposition différente, décrite dans [Bande-son](wiki:soundtrack). Les mots en **gras** sont expliqués dans [L’audio du jeu, expliqué](wiki:game-audio).
@@ -65,9 +65,9 @@ Les transitions et les stingers ont beaucoup de courtes parties, donc chaque par
 Chaque ligne est un **emplacement**, c’est-à-dire un clip du jeu qui peut être remplacé.
 
 - **Musique** liste les **segments** dans l’ordre de lecture. La première ligne d’un segment affiche le nom du segment, et les lignes en dessous sont les autres **couches**.
-- Les **sons** sont affichés en **groupes**, avec une ligne par son et les **prises** repliées en dessous. ▶ sur la ligne joue la première prise. Les fichiers déposés sur la ligne remplissent les prises dans l’ordre. Faites un clic droit sur la ligne pour remplir, mettre en silence ou vider toutes les prises d’un coup.
+- Les **sons** sont affichés en **groupes**, avec une ligne par son et les **prises** repliées en dessous. ▶ sur la ligne joue la première prise. Les fichiers déposés sur la ligne remplissent les prises dans l’ordre. Faites un clic droit sur la ligne pour remplir, couper le son ou vider toutes les prises d’un coup.
 - La moitié gauche d’une ligne est l’original. ▶ le joue, et la durée est affichée à la fin. Dans l’onglet Audio, la moitié droite est le remplacement. ▶ joue le nouvel audio, cliquer sur le nom du fichier en choisit un autre, et ✕ le retire. Un emplacement vide affiche *Déposer de l’audio ou choisir un fichier*.
-- La case au début d’une ligne met l’emplacement dans la sélection, ou l’en retire, comme le fait Ctrl+clic. Shift sur une case sélectionne une plage. Une ligne de groupe a une case pour toutes les prises du groupe, et le groupe reste replié. Dans la Bibliothèque, **Exporter** peut enregistrer uniquement les emplacements sélectionnés. Dans l’onglet Audio, avec plusieurs emplacements sélectionnés, le panneau de droite propose **Choisir un seul fichier pour tous**, **Choisir des fichiers**, **Remplacer par du silence** et le bouton qui retire le nouvel audio.
+- La case au début d’une ligne met l’emplacement dans la sélection, ou l’en retire, comme le fait Ctrl+clic. Shift sur une case sélectionne une plage. Une ligne de groupe a une case pour toutes les prises du groupe, et le groupe reste replié. Dans la Bibliothèque, **Exporter** peut enregistrer uniquement les emplacements sélectionnés. Dans l’onglet Audio, avec plusieurs emplacements sélectionnés, le panneau de droite propose **Choisir un seul fichier pour tous**, **Choisir des fichiers**, **Sauter**, **Couper le son** et le bouton qui retire le nouvel audio.
 - Double-cliquez sur une ligne pour la lire. Faites un clic droit dessus pour tout le reste, y compris copier, coller, silence et ID.
 - Copiez des fichiers audio dans l’Explorateur, sélectionnez des emplacements et appuyez sur **Ctrl+V**. Un seul fichier va dans chaque emplacement sélectionné. Plusieurs fichiers vont dans l’ordre des noms de fichiers, et sur un seul emplacement sélectionné ils remplissent les suivants à partir de là. Ctrl+V colle ce qui a été copié en dernier : des fichiers de l’Explorateur ou des emplacements copiés dans Audiodiver. Sous Linux, Ctrl+V ne colle que des emplacements.
 - **Ctrl+C** copie les emplacements sélectionnés, dans la Bibliothèque ou dans l’onglet Audio. **Ctrl+V** les colle dans les emplacements sélectionnés de l’onglet Audio, sans rien à exporter ni importer. Un emplacement avec du nouvel audio donne cet audio et ses réglages. Tout autre emplacement donne l’original, et un clip de Helldivers 2 entre tel quel. **Copier l’audio original** dans le menu contextuel copie l’original même là où un emplacement a du nouvel audio, tout comme le bouton de copie blanc à côté de la forme d’onde de l’original.
@@ -111,7 +111,7 @@ Deux curseurs zooment sur les deux formes d’onde. Celui qui longe le côté dr
 
 ## Le panneau de détails {#the-details-panel}
 
-Dans l’onglet Audio, ce panneau contient les réglages de l’emplacement sélectionné. Il montre ce qui remplace l’emplacement, soit un fichier, soit du silence. Un fichier a un bouton qui l’affiche dans l’Explorateur, et le silence a **Conserver la durée d’origine**. En dessous se trouvent **Make-Up Gain** ([expliqué ici](wiki:volume)), **Ajuster le minutage au nouvel audio**, les **points de repère**, **Partagé avec** et les notes. Un emplacement sans nouvel audio a **Utiliser le silence** et le Make-Up Gain de l’Original. Lisez l’audio et choisissez les fichiers sur la ligne de l’emplacement.
+Dans l’onglet Audio, ce panneau contient les réglages de l’emplacement sélectionné. Il montre ce qui remplace l’emplacement, soit un fichier, soit du silence. Un fichier a un bouton qui l’affiche dans l’Explorateur, et le silence propose **Sauter** ou **Couper le son** ([Silence](wiki:how-the-game-plays-music#silence)). En dessous se trouvent **Make-Up Gain** ([expliqué ici](wiki:volume)), **Ajuster le minutage au nouvel audio**, les **points de repère**, **Partagé avec** et les notes. Un emplacement sans nouvel audio a **Sauter**, **Couper le son** et le Make-Up Gain de l’Original. Lisez l’audio et choisissez les fichiers sur la ligne de l’emplacement.
 
 Avec plusieurs emplacements sélectionnés, le panneau règle le Make-Up Gain, les points de repère ou le silence pour tous. **Choisir un seul fichier pour tous** met un même fichier dans chaque emplacement sélectionné, et **Choisir des fichiers** met un fichier dans chacun, dans l’ordre de la liste et l’ordre des noms de fichiers.
 

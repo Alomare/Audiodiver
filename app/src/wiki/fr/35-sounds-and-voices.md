@@ -2,7 +2,7 @@
 title: Sons et voix
 group: Créer un mod
 summary: Les armes, les ennemis, les voix et tout l’audio qui n’est pas de la musique. Comment la Bibliothèque les montre, et ce qu’il faut vérifier avant d’en remplacer un.
-source: 260014a3bd17
+source: 5b2f4766a06e
 ---
 
 C’est pour la musique qu’Audiodiver a le plus d’informations, mais la Bibliothèque contient tout l’audio du jeu. Cette page couvre tout ce qui n’est pas de la musique.
@@ -11,7 +11,7 @@ C’est pour la musique qu’Audiodiver a le plus d’informations, mais la Bibl
 
 En dehors de la musique, l’Index liste des **ensembles de sons**. Un ensemble de sons contient les sons d’une arme, d’un stratagème, d’un ennemi, d’une voix ou d’un type de planète, sous le nom que les joueurs voient dans le jeu.
 
-Les sons d’un ensemble sont affichés en groupes. Chaque groupe est un son et les **prises** parmi lesquelles il joue. Le jeu choisit une prise au hasard chaque fois que le son est joué. Pour remplacer complètement un son, donnez du nouvel audio à chaque prise, sinon le jeu mélange encore les originaux. Les fichiers déposés sur la ligne d’un groupe remplissent les prises dans l’ordre. Faites un clic droit sur la ligne pour remplir, mettre en silence ou vider toutes les prises.
+Les sons d’un ensemble sont affichés en groupes. Chaque groupe est un son et les **prises** parmi lesquelles il joue. Le jeu choisit une prise au hasard chaque fois que le son est joué. Pour remplacer complètement un son, donnez du nouvel audio à chaque prise, sinon le jeu mélange encore les originaux. Les fichiers déposés sur la ligne d’un groupe remplissent les prises dans l’ordre. Faites un clic droit sur la ligne pour remplir, couper le son ou vider toutes les prises.
 
 La plupart des groupes n’ont que des numéros comme noms, comme *Séquence 1* et *Prise 2* ([pourquoi](wiki:game-audio)), donc écoutez pour les distinguer. ▶ sur la ligne d’un groupe joue la première prise. Dans un grand ensemble, les groupes sont repliés au départ, et **Rechercher des sons** trouve un son par un mot ou un ID. La même page explique les groupes **Autre audio** et **Pas d’audio dans les fichiers du jeu**.
 

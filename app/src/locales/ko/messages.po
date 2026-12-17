@@ -318,11 +318,11 @@ msgstr "{count, plural, other {#분마다}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute (# Slot)} other {Mute (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, other {음소거 (슬롯 #개)}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute the # Take} other {Mute the # Takes}}"
-msgstr ""
+msgstr "{count, plural, other {테이크 #개 음소거}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {New audio plays in every sound again, on the # slot here} other {New audio plays in every sound again, on the # slots here}}"
@@ -354,7 +354,7 @@ msgstr "{count, plural, other {다른 사운드 #개에서 교체됨}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Skip (# Slot)} other {Skip (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, other {건너뛰기 (슬롯 #개)}}"
 
 #: src/App.tsx
 msgid "{count, plural, one {the # part of {name}} other {the # parts of {name}}}"
@@ -610,7 +610,7 @@ msgstr "{ms} (원본)"
 
 #: src/Inspector.tsx
 msgid "{mutable, plural, one {Mute # Slot} other {Mute # Slots}}"
-msgstr ""
+msgstr "{mutable, plural, other {슬롯 #개 음소거}}"
 
 #: src/store.tsx
 msgid "{n, plural, =1 {{undo} brings it back.} other {{undo} brings them back.}}"
@@ -666,7 +666,7 @@ msgstr "{n, plural, other {휴지통으로 이동합니다.}}"
 
 #: src/music.ts
 msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
-msgstr ""
+msgstr "{n, plural, other {이 세그먼트의 슬롯 #개가 모두 이 큐 포인트를 공유합니다}}"
 
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
@@ -886,7 +886,7 @@ msgstr "{silenced, plural, other {슬롯 #개에 무음}}"
 
 #: src/Inspector.tsx
 msgid "{skippable, plural, one {Skip # Slot} other {Skip # Slots}}"
-msgstr ""
+msgstr "{skippable, plural, other {슬롯 #개 건너뛰기}}"
 
 #: src/TextTools.tsx
 msgid "{skipped, plural, one {# line in the file isn't in the game, so it stays out.} other {# lines in the file aren't in the game, so they stay out.}}"
@@ -1151,7 +1151,7 @@ msgstr "**{what}**을(를) **{name}**에 추가했습니다"
 
 #: src/store.tsx
 msgid "**{what}** muted"
-msgstr ""
+msgstr "**{what}** 음소거됨"
 
 #: src/store.tsx
 msgid "**{what}** removed from **{name}**"
@@ -1820,7 +1820,7 @@ msgstr "알파 {n}"
 
 #: src/Inspector.tsx
 msgid "Already muted"
-msgstr ""
+msgstr "이미 음소거됨"
 
 #: src/exportList.ts
 msgid "Already on the export list"
@@ -1828,7 +1828,7 @@ msgstr "이미 내보내기 목록에 있습니다"
 
 #: src/Inspector.tsx
 msgid "Already skipped"
-msgstr ""
+msgstr "이미 건너뜀"
 
 #: src/CombinePage.tsx
 #: src/RepatchPage.tsx
@@ -2945,7 +2945,7 @@ msgstr "클릭하여 열기"
 
 #: src/CueView.tsx
 msgid "Click to replace with a file"
-msgstr ""
+msgstr "클릭하여 파일로 교체"
 
 #: src/Inspector.tsx
 msgid "Clip Sharing Mode"
@@ -3721,7 +3721,7 @@ msgstr "**시퀀스 6** 아래의 각 줄이 테이크 하나입니다. 몇 개�
 
 #: src/ImportMod.tsx
 msgid "Each option comes in as a group of Options for Players, with every choice in it. Off, the choices picked come in as the base mod."
-msgstr ""
+msgstr "각 옵션이 모든 선택지를 담은 플레이어용 옵션 그룹으로 들어옵니다. 끄면 선택된 선택지가 기본 모드로 들어옵니다."
 
 #: src/SliceTool.tsx
 msgid "Each original starts at the cut of the piece that replaces it"
@@ -3798,7 +3798,7 @@ msgstr "이글-1"
 #. On an option of Options for Players: makes the Audio tab edit this option
 #: src/ModOptions.tsx
 msgid "Edit"
-msgstr ""
+msgstr "편집"
 
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
@@ -3824,8 +3824,13 @@ msgstr "곡 편집"
 msgid "Edited"
 msgstr "편집됨"
 
+#: src/ModOptions.tsx
+msgid "Editing"
+msgstr "편집 중"
+
 #. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
+msgctxt "option button"
 msgid "Editing"
 msgstr "편집 중"
 
@@ -4896,11 +4901,11 @@ msgstr "라이브러리에 있음"
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group and pick one option."
-msgstr ""
+msgstr "모드 관리자에서 플레이어는 그룹을 체크하고 옵션 하나를 고릅니다."
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group to install it."
-msgstr ""
+msgstr "모드 관리자에서 플레이어는 그룹을 체크해 설치합니다."
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -5079,7 +5084,7 @@ msgstr "모드 ID 유지"
 
 #: src/ImportMod.tsx
 msgid "Keep options as groups"
-msgstr ""
+msgstr "옵션을 그룹으로 유지"
 
 #: src/CueView.tsx
 #: src/Inspector.tsx
@@ -5794,24 +5799,24 @@ msgstr "음악 설명"
 #. Silence in place of a slot's audio, for the length of the original
 #: src/CueView.tsx
 msgid "Mute"
-msgstr ""
+msgstr "음소거"
 
 #: src/Inspector.tsx
 msgid "Mute All"
-msgstr ""
+msgstr "모두 음소거"
 
 #: src/keys.ts
 msgid "Mute the selected slots"
-msgstr ""
+msgstr "선택한 슬롯 음소거"
 
 #: src/tutorials.ts
 msgid "Mute them"
-msgstr ""
+msgstr "음소거하기"
 
 #. What a transition or stinger plays now
 #: src/ItemHead.tsx
 msgid "muted"
-msgstr ""
+msgstr "음소거됨"
 
 #. The file name offered for a new project, without the extension
 #: src/store.tsx
@@ -6759,11 +6764,11 @@ msgstr "텍스트 탭에서 자막 열기"
 
 #: src/ProjectTab.tsx
 msgid "Opening"
-msgstr ""
+msgstr "여는 중"
 
 #: src/Home.tsx
 msgid "Opening {name}"
-msgstr ""
+msgstr "{name} 여는 중"
 
 #: src/content.ts
 msgid "opening mods packed as .7z or .rar"
@@ -7092,7 +7097,7 @@ msgstr "펠리컨-1"
 
 #: src/ModOptions.tsx
 msgid "Picked at first in the mod manager"
-msgstr ""
+msgstr "모드 관리자에서 처음에 선택됨"
 
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
@@ -7351,7 +7356,7 @@ msgstr "재생"
 
 #: src/ModOptions.tsx
 msgid "Players pick one option of the group"
-msgstr ""
+msgstr "플레이어는 그룹에서 옵션 하나를 고릅니다"
 
 #: src/content.ts
 msgid "playing game audio"
@@ -7399,11 +7404,11 @@ msgstr "재생 시간"
 
 #: src/CueView.tsx
 msgid "Plays nothing for the length of the original"
-msgstr ""
+msgstr "원본 길이 동안 아무것도 재생하지 않습니다"
 
 #: src/CueView.tsx
 msgid "Plays nothing, and what comes next starts at once"
-msgstr ""
+msgstr "아무것도 재생하지 않고 다음이 바로 시작됩니다"
 
 #: src/Soundtrack.tsx
 msgid "Plays one of these each time, the next in order, going on from where the music last stopped"
@@ -7480,7 +7485,7 @@ msgstr "**모두에 파일 하나 선택**을 누르고, 열리는 폴더에서 
 #. Markdown. **Mute All** is a button in the details panel, and the bold words must read as the translation of the button does.
 #: src/tutorials.ts
 msgid "Press **Mute All** in the details panel."
-msgstr ""
+msgstr "세부 정보 패널에서 **모두 음소거**를 누르세요."
 
 #: src/CueView.tsx
 msgid "Press ▶ to play anything. Open an entry to see the slots, and add it to <0>{name}</0> to replace the audio."
@@ -7668,7 +7673,7 @@ msgstr "색인을 읽는 중…"
 
 #: src/TextTab.tsx
 msgid "Reading the lines…"
-msgstr ""
+msgstr "줄을 읽는 중…"
 
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
@@ -8773,11 +8778,11 @@ msgstr "건너뛰기"
 #. Silence in place of a slot's audio: what comes next starts at once
 #: src/CueView.tsx
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 #: src/Inspector.tsx
 msgid "Skip All"
-msgstr ""
+msgstr "모두 건너뛰기"
 
 #: src/ItemHead.tsx
 msgid "Skip all {count}"
@@ -8803,11 +8808,11 @@ msgstr "건너뛰기는 이 슬롯을 그대로 둡니다"
 
 #: src/Inspector.tsx
 msgid "Skip plays nothing, and what comes next starts at once. Mute plays nothing for the length of the original."
-msgstr ""
+msgstr "건너뛰기는 아무것도 재생하지 않고 다음이 바로 시작됩니다. 음소거는 원본 길이 동안 아무것도 재생하지 않습니다."
 
 #: src/keys.ts
 msgid "Skip the selected slots"
-msgstr ""
+msgstr "선택한 슬롯 건너뛰기"
 
 #: src/ItemHead.tsx
 msgid "Skip Them"
@@ -9594,7 +9599,7 @@ msgstr "목록이 비어 있습니다. 슬롯, 그룹, 색인 항목, 아카이�
 
 #: src/Inspector.tsx
 msgid "The longest new audio in this segment is {length} ms long."
-msgstr ""
+msgstr "이 세그먼트에서 가장 긴 새 오디오의 길이는 {length} ms입니다."
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"

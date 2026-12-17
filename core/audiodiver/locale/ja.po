@@ -1413,6 +1413,23 @@ msgid "{file} replaces, adds or sets nothing"
 msgstr "{file}には、置き換え、追加、設定がありません"
 
 #: editor.py
+msgid "{group}: a mod can have up to {n} groups"
+msgstr "{group}: MODに入れられるグループは {n} 個までです"
+
+#: editor.py
+msgid "{group}: {n} sound that an earlier group changes too, left with that group"
+msgid_plural "{group}: {n} sounds that an earlier group changes too, left with that group"
+msgstr[0] "{group}: 前のグループも変更する {n} 個のサウンドは、そのグループに残しました"
+
+#: editor.py
+msgid "{group}: the sounds and settings it adds went into the base mod"
+msgstr "{group}: 追加するサウンドと設定はベースMODに入りました"
+
+#: editor.py
+msgid "{group}: no audio that Audiodiver can bring in"
+msgstr "{group}: Audiodiverが取り込める音声がありません"
+
+#: editor.py
 msgid "{n} string table"
 msgid_plural "{n} string tables"
 msgstr[0] "文字列テーブル {n} 個"
@@ -1534,6 +1551,10 @@ msgstr "{file} は、このバージョンのゲームにはもう存在しな�
 #: editor.py
 msgid "source {id}: can't decode the audio; skipped"
 msgstr "ソース {id}：音声をデコードできないため、スキップしました"
+
+#: editor.py
+msgid "{group} / {option}: a group can have up to {n} options"
+msgstr "{group} / {option}: グループに入れられるオプションは {n} 個までです"
 
 #: editor.py
 msgid "The files besides audio can't be read: {why}"

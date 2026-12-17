@@ -2,12 +2,14 @@
 title: Opciones para jugadores
 group: Generar y compartir
 summary: Grupos que los jugadores marcan en el gestor de mods, cada uno con opciones entre las que elegir, como uno de cinco sonidos para un arma.
-source: e6c8bc37ba4c
+source: 921518ac6948
 ---
 
 ## Grupos y opciones {#groups-and-options}
 
 Un **grupo** es una parte del mod que los jugadores pueden activar o desactivar en el gestor de mods, como **Fuego del Liberator** o **Extracción**. El grupo tiene **opciones** entre las que elegir, como **1**, **2** y **3**. Los jugadores marcan un grupo y eligen una de sus opciones. Un grupo sin marcar no instala nada, así que sus slots suenan como sonarían sin él: el sonido original, o lo que el resto del mod ponga ahí.
+
+Las opciones de un grupo no son casillas: los jugadores eligen exactamente una, y los botones de opción junto a los códigos lo indican. El punto relleno marca la primera opción, la que el gestor de mods elige al principio. Los gestores de mods no permiten marcar varias opciones de un mismo grupo. Para partes que los jugadores pueden combinar libremente, crea un grupo para cada parte. Un grupo con una sola opción no tiene nada que elegir, así que los gestores de mods lo muestran como una casilla normal.
 
 Todo lo que queda fuera de los grupos es el **mod base**, que siempre se instala.
 
@@ -24,7 +26,7 @@ Bajo cada opción, una línea dice qué cambia y aproximadamente cuánto añade 
 
 ## Editar una opción {#editing-an-option}
 
-**Seleccionar** en una opción hace que la pestaña [Audio](app:editor) edite esa opción, y la opción se resalta en la pestaña Proyecto. La barra sobre la pestaña Audio dice qué se está editando, y su menú permite elegir otra cosa: **Mod base**, o una opción de un grupo. **Volver al mod base**, en cualquiera de las dos pestañas, vuelve a editar el propio mod. Se edita una opción cada vez.
+{icon:pencil} **Editar** en una opción hace que la pestaña [Audio](app:editor) edite esa opción. El botón pasa a decir **Editando**, y la opción se resalta en la pestaña Proyecto. Solo elige qué edita la pestaña Audio: los jugadores siguen eligiendo la opción en el gestor de mods. La barra sobre la pestaña Audio dice qué se está editando, y su menú permite elegir otra cosa: **Mod base**, o una opción de un grupo. **Volver al mod base**, en cualquiera de las dos pestañas, vuelve a editar el propio mod. Se edita una opción cada vez.
 
 Mientras se edita una opción, la pestaña Audio reproduce el mod con esa opción elegida. Los cambios en los slots van a la opción:
 
@@ -32,7 +34,7 @@ Mientras se edita una opción, la pestaña Audio reproduce el mod con esa opció
 - Un slot que aún no tiene ningún grupo se une al grupo.
 - Un slot de otro grupo no puede cambiar. La fila lleva la letra de ese grupo, con borde discontinuo.
 
-Cuenta todo lo que se hace a los slots: soltar ficheros, copiar y pegar, Silencio, la ganancia, los filtros y los fundidos de los detalles, los puntos de referencia y [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). El panel de detalles dice qué opción cambia un slot y qué suena sin el grupo.
+Cuenta todo lo que se hace a los slots: soltar ficheros, copiar y pegar, Saltar y Silenciar, la ganancia, los filtros y los fundidos de los detalles, los puntos de referencia y [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). El panel de detalles dice qué opción cambia un slot y qué suena sin el grupo.
 
 **Quitar de la opción**, en el menú contextual de un slot, retira el cambio: el slot suena entonces como sin el grupo. Un slot que ya no cambia ninguna opción del grupo vuelve a ser del mod base.
 

@@ -318,11 +318,11 @@ msgstr "{count, plural, one {Chaque minute} other {Toutes les # minutes}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute (# Slot)} other {Mute (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, one {Couper le son (# emplacement)} other {Couper le son (# emplacements)}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute the # Take} other {Mute the # Takes}}"
-msgstr ""
+msgstr "{count, plural, one {Couper le son de # prise} other {Couper le son des # prises}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {New audio plays in every sound again, on the # slot here} other {New audio plays in every sound again, on the # slots here}}"
@@ -354,7 +354,7 @@ msgstr "{count, plural, one {remplacé dans un autre son} other {remplacé dans 
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Skip (# Slot)} other {Skip (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, one {Sauter (# emplacement)} other {Sauter (# emplacements)}}"
 
 #: src/App.tsx
 msgid "{count, plural, one {the # part of {name}} other {the # parts of {name}}}"
@@ -610,7 +610,7 @@ msgstr "{ms} (d’origine)"
 
 #: src/Inspector.tsx
 msgid "{mutable, plural, one {Mute # Slot} other {Mute # Slots}}"
-msgstr ""
+msgstr "{mutable, plural, one {Couper le son de # emplacement} other {Couper le son de # emplacements}}"
 
 #: src/store.tsx
 msgid "{n, plural, =1 {{undo} brings it back.} other {{undo} brings them back.}}"
@@ -666,7 +666,7 @@ msgstr "{n, plural, one {Il va dans la Corbeille.} other {Ils vont dans la Corbe
 
 #: src/music.ts
 msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
-msgstr ""
+msgstr "{n, plural, one {Seul cet emplacement utilise ces points de repère} other {Les # emplacements de ce segment partagent ces points de repère}}"
 
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
@@ -886,7 +886,7 @@ msgstr "{silenced, plural, one {Silence dans # emplacement} other {Silence dans 
 
 #: src/Inspector.tsx
 msgid "{skippable, plural, one {Skip # Slot} other {Skip # Slots}}"
-msgstr ""
+msgstr "{skippable, plural, one {Sauter # emplacement} other {Sauter # emplacements}}"
 
 #: src/TextTools.tsx
 msgid "{skipped, plural, one {# line in the file isn't in the game, so it stays out.} other {# lines in the file aren't in the game, so they stay out.}}"
@@ -1151,7 +1151,7 @@ msgstr "Ajouté à **{name}** : **{what}**"
 
 #: src/store.tsx
 msgid "**{what}** muted"
-msgstr ""
+msgstr "Son de **{what}** coupé"
 
 #: src/store.tsx
 msgid "**{what}** removed from **{name}**"
@@ -1820,7 +1820,7 @@ msgstr "Alpha {n}"
 
 #: src/Inspector.tsx
 msgid "Already muted"
-msgstr ""
+msgstr "Son déjà coupé"
 
 #: src/exportList.ts
 msgid "Already on the export list"
@@ -1828,7 +1828,7 @@ msgstr "Déjà dans la liste d'export"
 
 #: src/Inspector.tsx
 msgid "Already skipped"
-msgstr ""
+msgstr "Déjà sauté"
 
 #: src/CombinePage.tsx
 #: src/RepatchPage.tsx
@@ -2945,7 +2945,7 @@ msgstr "Cliquez pour l’ouvrir"
 
 #: src/CueView.tsx
 msgid "Click to replace with a file"
-msgstr ""
+msgstr "Cliquer pour remplacer par un fichier"
 
 #: src/Inspector.tsx
 msgid "Clip Sharing Mode"
@@ -3721,7 +3721,7 @@ msgstr "Chaque ligne sous **Séquence 6** est une prise. Appuyez sur ▶ sur que
 
 #: src/ImportMod.tsx
 msgid "Each option comes in as a group of Options for Players, with every choice in it. Off, the choices picked come in as the base mod."
-msgstr ""
+msgstr "Chaque option arrive comme un groupe d’Options pour les joueurs, avec tous ses choix. Désactivé, les choix retenus arrivent dans le mod de base."
 
 #: src/SliceTool.tsx
 msgid "Each original starts at the cut of the piece that replaces it"
@@ -3798,7 +3798,7 @@ msgstr "Aigle 1"
 #. On an option of Options for Players: makes the Audio tab edit this option
 #: src/ModOptions.tsx
 msgid "Edit"
-msgstr ""
+msgstr "Modifier"
 
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
@@ -3824,10 +3824,15 @@ msgstr "Modifier la chanson"
 msgid "Edited"
 msgstr "Modifiée"
 
-#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr "Modification de"
+
+#. On an option of Options for Players: the Audio tab edits this option
+#: src/ModOptions.tsx
+msgctxt "option button"
+msgid "Editing"
+msgstr "Modification en cours"
 
 #: src/WaveEditor.tsx
 msgid "Editing the original: the result becomes the new audio"
@@ -4896,11 +4901,11 @@ msgstr "Dans la Bibliothèque"
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group and pick one option."
-msgstr ""
+msgstr "Dans le gestionnaire de mods, les joueurs cochent le groupe et choisissent une option."
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group to install it."
-msgstr ""
+msgstr "Dans le gestionnaire de mods, les joueurs cochent le groupe pour l’installer."
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -5079,7 +5084,7 @@ msgstr "Garder ID du mod"
 
 #: src/ImportMod.tsx
 msgid "Keep options as groups"
-msgstr ""
+msgstr "Garder les options en groupes"
 
 #: src/CueView.tsx
 #: src/Inspector.tsx
@@ -5794,24 +5799,24 @@ msgstr "Notes sur la musique"
 #. Silence in place of a slot's audio, for the length of the original
 #: src/CueView.tsx
 msgid "Mute"
-msgstr ""
+msgstr "Couper le son"
 
 #: src/Inspector.tsx
 msgid "Mute All"
-msgstr ""
+msgstr "Couper le son de tous"
 
 #: src/keys.ts
 msgid "Mute the selected slots"
-msgstr ""
+msgstr "Couper le son des emplacements sélectionnés"
 
 #: src/tutorials.ts
 msgid "Mute them"
-msgstr ""
+msgstr "Couper leur son"
 
 #. What a transition or stinger plays now
 #: src/ItemHead.tsx
 msgid "muted"
-msgstr ""
+msgstr "son coupé"
 
 #. The file name offered for a new project, without the extension
 #: src/store.tsx
@@ -6759,11 +6764,11 @@ msgstr "Ouvrir le sous-titre dans l’onglet Texte"
 
 #: src/ProjectTab.tsx
 msgid "Opening"
-msgstr ""
+msgstr "Ouverture"
 
 #: src/Home.tsx
 msgid "Opening {name}"
-msgstr ""
+msgstr "Ouverture de {name}"
 
 #: src/content.ts
 msgid "opening mods packed as .7z or .rar"
@@ -7092,7 +7097,7 @@ msgstr "Pélican 1"
 
 #: src/ModOptions.tsx
 msgid "Picked at first in the mod manager"
-msgstr ""
+msgstr "Choisie au départ dans le gestionnaire de mods"
 
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
@@ -7351,7 +7356,7 @@ msgstr "Lecture"
 
 #: src/ModOptions.tsx
 msgid "Players pick one option of the group"
-msgstr ""
+msgstr "Les joueurs choisissent une option du groupe"
 
 #: src/content.ts
 msgid "playing game audio"
@@ -7399,11 +7404,11 @@ msgstr "Joue pendant"
 
 #: src/CueView.tsx
 msgid "Plays nothing for the length of the original"
-msgstr ""
+msgstr "Ne joue rien pendant la durée de l’original"
 
 #: src/CueView.tsx
 msgid "Plays nothing, and what comes next starts at once"
-msgstr ""
+msgstr "Ne joue rien, et la suite démarre tout de suite"
 
 #: src/Soundtrack.tsx
 msgid "Plays one of these each time, the next in order, going on from where the music last stopped"
@@ -7480,7 +7485,7 @@ msgstr "Appuyez sur **Choisir un seul fichier pour tous**, puis choisissez **sho
 #. Markdown. **Mute All** is a button in the details panel, and the bold words must read as the translation of the button does.
 #: src/tutorials.ts
 msgid "Press **Mute All** in the details panel."
-msgstr ""
+msgstr "Appuyez sur **Couper le son de tous** dans le panneau de détails."
 
 #: src/CueView.tsx
 msgid "Press ▶ to play anything. Open an entry to see the slots, and add it to <0>{name}</0> to replace the audio."
@@ -7668,7 +7673,7 @@ msgstr "Chargement de l’Index…"
 
 #: src/TextTab.tsx
 msgid "Reading the lines…"
-msgstr ""
+msgstr "Lecture des lignes…"
 
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
@@ -8773,11 +8778,11 @@ msgstr "saut"
 #. Silence in place of a slot's audio: what comes next starts at once
 #: src/CueView.tsx
 msgid "Skip"
-msgstr ""
+msgstr "Sauter"
 
 #: src/Inspector.tsx
 msgid "Skip All"
-msgstr ""
+msgstr "Tout sauter"
 
 #: src/ItemHead.tsx
 msgid "Skip all {count}"
@@ -8803,11 +8808,11 @@ msgstr "« Sauter » les laisse tels quels"
 
 #: src/Inspector.tsx
 msgid "Skip plays nothing, and what comes next starts at once. Mute plays nothing for the length of the original."
-msgstr ""
+msgstr "Sauter ne joue rien, et la suite démarre tout de suite. Couper le son ne joue rien pendant la durée de l’original."
 
 #: src/keys.ts
 msgid "Skip the selected slots"
-msgstr ""
+msgstr "Sauter les emplacements sélectionnés"
 
 #: src/ItemHead.tsx
 msgid "Skip Them"
@@ -9594,7 +9599,7 @@ msgstr "La liste est vide. Rassemblez des emplacements, des groupes, des entrée
 
 #: src/Inspector.tsx
 msgid "The longest new audio in this segment is {length} ms long."
-msgstr ""
+msgstr "Le nouvel audio le plus long de ce segment dure {length} ms."
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"

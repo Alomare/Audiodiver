@@ -2,7 +2,7 @@
 title: Cómo reproduce el juego la música
 group: Crear un mod
 summary: Segmentos, bucles, capas, variantes, transiciones y stingers, y qué significa cada uno para una sustitución.
-source: bb8ea673087e
+source: d80da47706aa
 ---
 
 Helldivers 2 no reproduce las canciones de principio a fin. Reproduce la música por trozos y decide de un momento a otro qué viene a continuación. Saber cómo funcionan los trozos permite cortar música nueva para que encaje en ellos.
@@ -23,16 +23,18 @@ Un slot con una condición, como un bioma, suena solo cuando se cumple esa condi
 
 ## Transiciones y stingers {#transitions-and-stingers}
 
-Las **transiciones** (↝) suenan entre dos piezas de música, por ejemplo de la música de la nave a la cápsula Hell. Una transición reproduce el original hasta que se sustituye, así que una transición original puede acabar entre dos piezas de música nueva. La pestaña Audio avisa de esto encima de la lista y marca esas transiciones con **!**. **Saltarlo** las añade al proyecto y las sustituye por silencio, para que el juego pase directamente a lo siguiente.
+Las **transiciones** (↝) suenan entre dos piezas de música, por ejemplo de la música de la nave a la cápsula Hell. Una transición reproduce el original hasta que se sustituye, así que una transición original puede acabar entre dos piezas de música nueva. La pestaña Audio avisa de esto encima de la lista y marca esas transiciones con **!**. **Saltarlo** las añade al proyecto y las salta, para que lo que viene a continuación empiece al instante.
 
 Los **stingers** (✦) suenan sobre la música en ciertos momentos, como la fanfarria al completar un objetivo principal.
 
 ## Silencio {#silence}
 
-Cualquier slot puede reproducir silencio en lugar del original, sin un fichero. Haz clic derecho en el slot y elige **Sustituir por silencio**, o selecciónalo y pulsa **Usar silencio** en los detalles. **Mantener la duración original**, en los detalles, define cómo afecta el silencio a los tiempos:
+Cualquier slot puede reproducir silencio en lugar del original, sin un fichero. Haz clic derecho en el slot y elige **Saltar** o **Silenciar**, o selecciónalo y pulsa uno de los dos en los detalles. Los dos se diferencian en los tiempos:
 
-- Activado, que es el valor predeterminado, el slot permanece en silencio durante lo que duraría el original, así que los tiempos no cambian. Úsalo para silenciar una capa de una pieza o para conservar una pausa del original.
-- Desactivado, el juego pasa de inmediato al segmento siguiente. **Saltarlo** silencia así las transiciones y los stingers.
+- **Silenciar** mantiene el slot en silencio durante lo que duraría el original, así que los tiempos no cambian. Úsalo para silenciar una capa de una pieza o para conservar una pausa del original.
+- **Saltar** no reproduce nada, y lo que viene a continuación empieza al instante. Los botones de saltar de las transiciones y los stingers funcionan así.
+
+Los detalles de un slot en silencio cambian entre los dos.
 
 ✕ en la fila quita el silencio.
 

@@ -2,12 +2,12 @@
 title: Sincronización, puntos de cue y bucles
 group: Crear un mod
 summary: Cómo pasa el juego de un segmento al siguiente, cómo hacer que la música nueva enlace sin cortes, cómo recortar y mover el audio nuevo y cómo cortar una canción en un cue.
-source: 640d6b6301de
+source: 0bc1e573bf24
 ---
 
 ## Ajustar los tiempos al audio nuevo {#fitting-the-timing-to-the-new-audio}
 
-**Ajustar los tiempos al audio nuevo** está activado de forma predeterminada en todos los slots sustituidos. El segmento toma la duración del clip nuevo, y el punto de *Salida* se mueve al final del clip. El segmento siguiente empieza cuando el clip termina.
+**Ajustar los tiempos al audio nuevo** está activado de forma predeterminada en todos los slots sustituidos. El segmento toma la duración del clip nuevo, y el punto de *Salida* se mueve al final del clip. El segmento siguiente empieza cuando el clip termina. En un segmento con varios slots, el segmento toma la duración del clip nuevo más largo.
 
 Desactiva la opción solo cuando el clip deba seguir los tiempos originales, como un stinger corto colocado dentro de un segmento más largo.
 
@@ -19,6 +19,8 @@ Las formas de onda bajo los slots muestran el original encima de la sustitución
 - **Salida** es donde empieza el segmento siguiente. El audio posterior a la Salida se prolonga sobre el segmento siguiente.
 
 Arrastra la Salida en la sustitución para mover el traspaso. Para deshacerlo, arrástrala de vuelta: suéltala cerca de la posición automática y se ajusta a ella. Los detalles muestran los mismos valores en milisegundos en **Puntos de cue**.
+
+Los puntos de cue pertenecen al segmento, no a un slot: el juego guarda una Entrada y una Salida para cada segmento. Todos los slots de un segmento las comparten, ya sean capas que suenan juntas o tomas que suenan por turnos, como las cuatro tomas del Salto FTL. Mover la Salida en un slot la mueve en todos. Una toma más corta queda en silencio desde el final del clip hasta la Salida, y las formas de onda de un segmento comparten una misma escala de tiempo, así que la Salida se ve en cada toma.
 
 Cuando un fichero suena en varios segmentos, **Aplicar a … segmentos más con este fichero**, en **Puntos de cue**, da a todos ellos los puntos de cue del seleccionado. Para definir puntos de cue en una selección, selecciona los slots y escribe los valores en los detalles. Un cuadro que muestra **Varios** deja cada segmento como está hasta que escribes un valor.
 
@@ -78,7 +80,7 @@ Un segmento marcado como **en bucle** se repite hasta que el juego pasa a lo sig
 
 ## Cortar una canción larga {#slicing-one-long-song}
 
-{icon:slice} **Cortar una canción** corta un fichero largo en trozos consecutivos en posiciones de muestra exactas, de modo que los trozos suenen como la canción sin cortar cuando se reproducen uno tras otro. Cada trozo va a un segmento, en orden de reproducción. Las capas de un segmento suenan juntas, así que todos los trozos van a la capa del slot **Desde**. En la música cuyas capas cambian con la intensidad, como la de la Extracción, cada trozo va a esa capa a intensidad baja y alta, y las demás capas sin audio nuevo reciben silencio, para que la canción suene sola.
+{icon:slice} **Cortar una canción** corta un fichero largo en trozos consecutivos en posiciones de muestra exactas, de modo que los trozos suenen como la canción sin cortar cuando se reproducen uno tras otro. Cada trozo va a un segmento, en orden de reproducción. Las capas de un segmento suenan juntas, así que todos los trozos van a la capa del slot **Desde**. Las tomas que suenan por turnos cuentan como una sola capa, así que cada una recibe el trozo. Las demás capas sin audio nuevo se silencian, para que la canción suene sola. En la música cuyas capas cambian con la intensidad, como la de la Extracción, cada trozo va a esa capa a intensidad baja y alta.
 
 Un cue con un solo slot, como una transición, recibe un trozo: mueve **Inicio** y **Fin** al tramo de la canción que debe sonar. Un sonido también recibe un trozo: selecciona un slot del sonido, y **Cortar una canción** corta un tramo de la canción para ese slot. **Duraciones originales** hace el tramo tan largo como el original.
 

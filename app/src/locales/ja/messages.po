@@ -318,11 +318,11 @@ msgstr "{count, plural, other {# 分ごと}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute (# Slot)} other {Mute (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, other {ミュート（# スロット）}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Mute the # Take} other {Mute the # Takes}}"
-msgstr ""
+msgstr "{count, plural, other {# 件のテイクをミュート}}"
 
 #: src/CueView.tsx
 msgid "{count, plural, one {New audio plays in every sound again, on the # slot here} other {New audio plays in every sound again, on the # slots here}}"
@@ -354,7 +354,7 @@ msgstr "{count, plural, other {他の # 個のサウンドで置き換え済み}
 
 #: src/CueView.tsx
 msgid "{count, plural, one {Skip (# Slot)} other {Skip (# Slots)}}"
-msgstr ""
+msgstr "{count, plural, other {スキップ（# スロット）}}"
 
 #: src/App.tsx
 msgid "{count, plural, one {the # part of {name}} other {the # parts of {name}}}"
@@ -610,7 +610,7 @@ msgstr "{ms}（オリジナル）"
 
 #: src/Inspector.tsx
 msgid "{mutable, plural, one {Mute # Slot} other {Mute # Slots}}"
-msgstr ""
+msgstr "{mutable, plural, other {# スロットをミュート}}"
 
 #: src/store.tsx
 msgid "{n, plural, =1 {{undo} brings it back.} other {{undo} brings them back.}}"
@@ -666,7 +666,7 @@ msgstr "{n, plural, other {ごみ箱に移動します。}}"
 
 #: src/music.ts
 msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
-msgstr ""
+msgstr "{n, plural, other {このセグメントの # スロットすべてがこのキューポイントを共有します}}"
 
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
@@ -886,7 +886,7 @@ msgstr "{silenced, plural, other {# 個のスロットが無音}}"
 
 #: src/Inspector.tsx
 msgid "{skippable, plural, one {Skip # Slot} other {Skip # Slots}}"
-msgstr ""
+msgstr "{skippable, plural, other {# スロットをスキップ}}"
 
 #: src/TextTools.tsx
 msgid "{skipped, plural, one {# line in the file isn't in the game, so it stays out.} other {# lines in the file aren't in the game, so they stay out.}}"
@@ -1151,7 +1151,7 @@ msgstr "**{what}**を**{name}**に追加しました"
 
 #: src/store.tsx
 msgid "**{what}** muted"
-msgstr ""
+msgstr "**{what}** をミュートしました"
 
 #: src/store.tsx
 msgid "**{what}** removed from **{name}**"
@@ -1820,7 +1820,7 @@ msgstr "アルファ {n}"
 
 #: src/Inspector.tsx
 msgid "Already muted"
-msgstr ""
+msgstr "ミュート済み"
 
 #: src/exportList.ts
 msgid "Already on the export list"
@@ -1828,7 +1828,7 @@ msgstr "すでにエクスポートリストにあります"
 
 #: src/Inspector.tsx
 msgid "Already skipped"
-msgstr ""
+msgstr "スキップ済み"
 
 #: src/CombinePage.tsx
 #: src/RepatchPage.tsx
@@ -2945,7 +2945,7 @@ msgstr "クリックで開く"
 
 #: src/CueView.tsx
 msgid "Click to replace with a file"
-msgstr ""
+msgstr "クリックしてファイルに置き換え"
 
 #: src/Inspector.tsx
 msgid "Clip Sharing Mode"
@@ -3721,7 +3721,7 @@ msgstr "**シーケンス 6**の下の各行が1つのテイクです。いく�
 
 #: src/ImportMod.tsx
 msgid "Each option comes in as a group of Options for Players, with every choice in it. Off, the choices picked come in as the base mod."
-msgstr ""
+msgstr "各オプションは、すべての選択肢を含むプレイヤー向けオプションのグループとして取り込まれます。オフにすると、選ばれた選択肢がベースMODに取り込まれます。"
 
 #: src/SliceTool.tsx
 msgid "Each original starts at the cut of the piece that replaces it"
@@ -3798,7 +3798,7 @@ msgstr "イーグル1"
 #. On an option of Options for Players: makes the Audio tab edit this option
 #: src/ModOptions.tsx
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
@@ -3824,8 +3824,13 @@ msgstr "曲を編集"
 msgid "Edited"
 msgstr "編集済み"
 
+#: src/ModOptions.tsx
+msgid "Editing"
+msgstr "編集中"
+
 #. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
+msgctxt "option button"
 msgid "Editing"
 msgstr "編集中"
 
@@ -4896,11 +4901,11 @@ msgstr "ライブラリ内"
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group and pick one option."
-msgstr ""
+msgstr "MODマネージャーでは、プレイヤーはグループにチェックを入れ、オプションを1つ選びます。"
 
 #: src/ModOptions.tsx
 msgid "In the mod manager, players tick the group to install it."
-msgstr ""
+msgstr "MODマネージャーでは、プレイヤーはグループにチェックを入れてインストールします。"
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -5079,7 +5084,7 @@ msgstr "MOD IDを維持"
 
 #: src/ImportMod.tsx
 msgid "Keep options as groups"
-msgstr ""
+msgstr "オプションをグループとして保持"
 
 #: src/CueView.tsx
 #: src/Inspector.tsx
@@ -5794,24 +5799,24 @@ msgstr "音楽メモ"
 #. Silence in place of a slot's audio, for the length of the original
 #: src/CueView.tsx
 msgid "Mute"
-msgstr ""
+msgstr "ミュート"
 
 #: src/Inspector.tsx
 msgid "Mute All"
-msgstr ""
+msgstr "すべてミュート"
 
 #: src/keys.ts
 msgid "Mute the selected slots"
-msgstr ""
+msgstr "選択したスロットをミュート"
 
 #: src/tutorials.ts
 msgid "Mute them"
-msgstr ""
+msgstr "ミュートする"
 
 #. What a transition or stinger plays now
 #: src/ItemHead.tsx
 msgid "muted"
-msgstr ""
+msgstr "ミュート"
 
 #. The file name offered for a new project, without the extension
 #: src/store.tsx
@@ -6759,11 +6764,11 @@ msgstr "テキストタブで字幕を開く"
 
 #: src/ProjectTab.tsx
 msgid "Opening"
-msgstr ""
+msgstr "開いています"
 
 #: src/Home.tsx
 msgid "Opening {name}"
-msgstr ""
+msgstr "{name} を開いています"
 
 #: src/content.ts
 msgid "opening mods packed as .7z or .rar"
@@ -7092,7 +7097,7 @@ msgstr "ペリカン1"
 
 #: src/ModOptions.tsx
 msgid "Picked at first in the mod manager"
-msgstr ""
+msgstr "MODマネージャーで最初に選ばれています"
 
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
@@ -7351,7 +7356,7 @@ msgstr "再生"
 
 #: src/ModOptions.tsx
 msgid "Players pick one option of the group"
-msgstr ""
+msgstr "プレイヤーはグループのオプションを1つ選びます"
 
 #: src/content.ts
 msgid "playing game audio"
@@ -7399,11 +7404,11 @@ msgstr "再生時間"
 
 #: src/CueView.tsx
 msgid "Plays nothing for the length of the original"
-msgstr ""
+msgstr "元の長さのあいだ何も再生しません"
 
 #: src/CueView.tsx
 msgid "Plays nothing, and what comes next starts at once"
-msgstr ""
+msgstr "何も再生せず、次がすぐに始まります"
 
 #: src/Soundtrack.tsx
 msgid "Plays one of these each time, the next in order, going on from where the music last stopped"
@@ -7480,7 +7485,7 @@ msgstr "**すべてに1つのファイルを選択**を押し、開いたフォ�
 #. Markdown. **Mute All** is a button in the details panel, and the bold words must read as the translation of the button does.
 #: src/tutorials.ts
 msgid "Press **Mute All** in the details panel."
-msgstr ""
+msgstr "詳細パネルで **すべてミュート** を押します。"
 
 #: src/CueView.tsx
 msgid "Press ▶ to play anything. Open an entry to see the slots, and add it to <0>{name}</0> to replace the audio."
@@ -7668,7 +7673,7 @@ msgstr "インデックスを読み込み中…"
 
 #: src/TextTab.tsx
 msgid "Reading the lines…"
-msgstr ""
+msgstr "行を読み込み中…"
 
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
@@ -8773,11 +8778,11 @@ msgstr "スキップ"
 #. Silence in place of a slot's audio: what comes next starts at once
 #: src/CueView.tsx
 msgid "Skip"
-msgstr ""
+msgstr "スキップ"
 
 #: src/Inspector.tsx
 msgid "Skip All"
-msgstr ""
+msgstr "すべてスキップ"
 
 #: src/ItemHead.tsx
 msgid "Skip all {count}"
@@ -8803,11 +8808,11 @@ msgstr "スキップではそのまま残ります"
 
 #: src/Inspector.tsx
 msgid "Skip plays nothing, and what comes next starts at once. Mute plays nothing for the length of the original."
-msgstr ""
+msgstr "スキップは何も再生せず、次がすぐに始まります。ミュートは元の長さのあいだ何も再生しません。"
 
 #: src/keys.ts
 msgid "Skip the selected slots"
-msgstr ""
+msgstr "選択したスロットをスキップ"
 
 #: src/ItemHead.tsx
 msgid "Skip Them"
@@ -9594,7 +9599,7 @@ msgstr "リストは空です。スロット、グループ、インデックス
 
 #: src/Inspector.tsx
 msgid "The longest new audio in this segment is {length} ms long."
-msgstr ""
+msgstr "このセグメントで最も長い新しい音声の長さは {length} msです。"
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"

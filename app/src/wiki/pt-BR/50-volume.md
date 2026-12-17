@@ -2,7 +2,7 @@
 title: Make-Up Gain e a mixagem
 group: Criando um mod
 summary: Como definir o volume de um slot, como funciona a mixagem HDR do jogo e por que algumas telas soam mais baixas no jogo do que no Audiodiver.
-source: b91110b5d4cd
+source: e2665073702b
 ---
 
 ## Make-Up Gain por slot {#make-up-gain-per-slot}
@@ -46,7 +46,7 @@ O jogo mixa o áudio com **HDR** (alta faixa dinâmica). A cada momento, os sons
 Um som silenciado do jeito comum continua afetando a mixagem. Com o Make-Up Gain em −96 dB, ou com um arquivo silencioso, os alto-falantes não tocam nada. Mas o Volume lógico continua alto, e os sons ao redor continuam sendo abaixados.
 
 > [!TIP]
-> **O silêncio no Audiodiver sai da mixagem.** Quando você substitui um efeito sonoro ou uma fala por silêncio, o Audiodiver também define o Volume lógico em −60 dB. Esse nível é baixo demais para a mixagem levar em conta, então nada é abaixado. Ainda assim, é alto o bastante para que o jogo não interrompa o som antes da hora, então ele não atrapalha o tempo da sequência. O volume da música não muda, e um slot de música silenciado mantém a mesma duração ou segue direto, conforme a configuração do silêncio.
+> **O silêncio no Audiodiver sai da mixagem.** Quando você substitui um efeito sonoro ou uma fala por silêncio, o Audiodiver também define o Volume lógico em −60 dB. Esse nível é baixo demais para a mixagem levar em conta, então nada é abaixado. Ainda assim, é alto o bastante para que o jogo não interrompa o som antes da hora, então ele não atrapalha o tempo da sequência. O volume da música não muda. Um slot de música silenciado mantém a duração do original, e depois de um pulado, o que vem a seguir começa na hora.
 
 ## O jogo abaixa a música em algumas telas {#the-game-turns-the-music-down-on-some-screens}
 

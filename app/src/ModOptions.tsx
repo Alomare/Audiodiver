@@ -154,7 +154,7 @@ function OptionRow({ g, o, k, cost }: { g: OptionGroup; o: ModOption; k: number;
       <span className="opt-acts">
         <button className="btn quiet small-btn opt-edit" onClick={edit} aria-pressed={picked}
           data-tip={picked ? t`Back to the base mod` : t`Changes in the Audio tab go into this option`}>
-          <PencilIcon />{picked ? t({ message: "Editing", comment: "On an option of Options for Players: the Audio tab edits this option" })
+          <PencilIcon />{picked ? t({ message: "Editing", context: "option button", comment: "On an option of Options for Players: the Audio tab edits this option" })
             : t({ message: "Edit", comment: "On an option of Options for Players: makes the Audio tab edit this option" })}</button>
         <button className="btn quiet small-btn opt-changes-btn" onClick={() => setListing(true)} disabled={!o.slots && !o.cues}
           data-tip={t`What this option changes from the base mod`}><Trans>Changes</Trans>

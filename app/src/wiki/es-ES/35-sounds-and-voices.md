@@ -2,7 +2,7 @@
 title: Sonidos y voces
 group: Crear un mod
 summary: Armas, enemigos, voces y todo el demás audio que no es música. Cómo los muestra la Biblioteca y qué comprobar antes de sustituir uno.
-source: 260014a3bd17
+source: 5b2f4766a06e
 ---
 
 Audiodiver tiene más información sobre la música, pero la Biblioteca contiene todo el audio del juego. Esta página trata todo lo que no es música.

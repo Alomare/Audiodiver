@@ -2,7 +2,7 @@
 title: Cómo leer la pantalla
 group: Primeros pasos
 summary: Qué muestra cada parte de la Biblioteca y de la pestaña Audio, y qué significan las etiquetas y las marcas de una fila.
-source: 8bf90ca106d2
+source: ddb9ced63e2f
 ---
 
 La Biblioteca y la pestaña Audio comparten una disposición: una lista a la izquierda, el elemento abierto en el centro y el panel de detalles a la derecha. La Banda Sonora tiene otra disposición, que se describe en [Banda Sonora](wiki:soundtrack). Las palabras en **negrita** se explican en [El audio del juego, explicado](wiki:game-audio).
@@ -67,7 +67,7 @@ Cada fila es un **slot**, un clip del juego que se puede sustituir.
 - **Música** enumera los **segmentos** en orden de reproducción. La primera fila de un segmento muestra el nombre del segmento, y las filas de debajo son las demás **capas**.
 - Los **sonidos** se muestran en **grupos**, con una línea por sonido y las **tomas** contraídas debajo. ▶ en la línea reproduce la primera toma. Los ficheros soltados en la línea rellenan las tomas en orden. Haz clic derecho en la línea para rellenar, silenciar o vaciar todas las tomas a la vez.
 - La mitad izquierda de una fila es el original. ▶ lo reproduce, y la duración se muestra al final. En la pestaña Audio, la mitad derecha es la sustitución. ▶ reproduce el audio nuevo, hacer clic en el nombre del fichero elige otro fichero y ✕ lo quita. Un slot vacío muestra *Soltar audio o elegir un fichero*.
-- La casilla del principio de una fila añade el slot a la selección, o lo quita, igual que Ctrl+clic. Shift en una casilla selecciona un intervalo. Una línea de grupo tiene una casilla para todas las tomas del grupo, y el grupo sigue contraído. En la Biblioteca, **Exportar** puede guardar solo los slots seleccionados. En la pestaña Audio, con varios slots seleccionados, el panel derecho tiene **Elegir un fichero para todos**, **Elegir ficheros**, **Sustituir por silencio** y el botón que quita el audio nuevo.
+- La casilla del principio de una fila añade el slot a la selección, o lo quita, igual que Ctrl+clic. Shift en una casilla selecciona un intervalo. Una línea de grupo tiene una casilla para todas las tomas del grupo, y el grupo sigue contraído. En la Biblioteca, **Exportar** puede guardar solo los slots seleccionados. En la pestaña Audio, con varios slots seleccionados, el panel derecho tiene **Elegir un fichero para todos**, **Elegir ficheros**, **Saltar**, **Silenciar** y el botón que quita el audio nuevo.
 - Haz doble clic en una fila para reproducirla. Haz clic derecho en ella para todo lo demás, incluidos copiar, pegar, silencio e ID.
 - Copia ficheros de audio en el Explorador de archivos, selecciona slots y pulsa **Ctrl+V**. Un fichero va a todos los slots seleccionados. Varios ficheros van en orden de nombre de fichero, y con un único slot seleccionado siguen rellenando a partir de ahí. Ctrl+V pega lo último que se copió: ficheros del Explorador de archivos o slots copiados en Audiodiver. En Linux, Ctrl+V solo pega slots.
 - **Ctrl+C** copia los slots seleccionados, en la Biblioteca o en la pestaña Audio. **Ctrl+V** los pega en los slots seleccionados de la pestaña Audio, sin nada que exportar ni importar. Un slot con audio nuevo aporta ese audio y sus ajustes. Cualquier otro slot aporta el original, y un clip de Helldivers 2 entra sin cambios. **Copiar audio original** en el menú contextual copia el original incluso donde un slot tiene audio nuevo, y también lo hace el botón blanco de copiar junto a la forma de onda del original.
@@ -111,7 +111,7 @@ Dos controles deslizantes hacen zoom en las dos formas de onda. El del lado dere
 
 ## El panel de detalles {#the-details-panel}
 
-En la pestaña Audio, este panel contiene los ajustes del slot seleccionado. Muestra qué sustituye al slot, ya sea un fichero o silencio. Un fichero tiene un botón que lo muestra en el Explorador de archivos, y el silencio tiene **Mantener la duración original**. Debajo están **Make-Up Gain** ([se explica aquí](wiki:volume)), **Ajustar los tiempos al audio nuevo**, los **puntos de cue**, **Compartido con** y las notas. Un slot sin audio nuevo tiene **Usar silencio** y el Make-Up Gain del Original. El audio se reproduce y los ficheros se eligen en la fila del slot.
+En la pestaña Audio, este panel contiene los ajustes del slot seleccionado. Muestra qué sustituye al slot, ya sea un fichero o silencio. Un fichero tiene un botón que lo muestra en el Explorador de archivos, y el silencio permite elegir entre **Saltar** y **Silenciar** ([Silencio](wiki:how-the-game-plays-music#silence)). Debajo están **Make-Up Gain** ([se explica aquí](wiki:volume)), **Ajustar los tiempos al audio nuevo**, los **puntos de cue**, **Compartido con** y las notas. Un slot sin audio nuevo tiene **Saltar**, **Silenciar** y el Make-Up Gain del Original. El audio se reproduce y los ficheros se eligen en la fila del slot.
 
 Con varios slots seleccionados, el panel define el Make-Up Gain, los puntos de cue o el silencio de todos ellos. **Elegir un fichero para todos** pone un fichero en todos los slots seleccionados, y **Elegir ficheros** pone un fichero en cada uno, en el orden de la lista y de los nombres de fichero.
 

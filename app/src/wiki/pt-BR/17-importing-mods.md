@@ -2,18 +2,28 @@
 title: Importando um mod
 group: Primeiros passos
 summary: Um mod feito com qualquer ferramenta, como um projeto para continuar trabalhando: o áudio, os sons que ele adiciona, as configurações e o texto.
-source: bf3dc1dbec0d
+source: a786f5e658b9
 ---
 
 **Importar mod** em [Início](app:home), ou na aba [Projeto](app:project) enquanto não há projeto aberto, cria um projeto novo a partir de um mod existente. Escolha o ZIP, `.7z` ou `.rar` do mod, ou um arquivo `.patch_0`. O painel que abre mostra o mod como um gerenciador de mods o mostra, e lista o que entra antes de gravar qualquer coisa.
 
 ## Opções, nome e pasta {#options-name-and-folder}
 
-1. Escolha as opções. Um mod com opções, como uma escolha de vozes ou uma versão com legendas, começa com as opções que o gerenciador de mods tem ativadas, ou com todas elas. **O que entra** lista os patches que essas opções implantam.
+1. Escolha as opções. Um mod com opções, como uma escolha de vozes ou uma versão com legendas, começa com as opções que o gerenciador de mods tem ativadas, ou com todas elas. **O que entra** lista os patches que essas opções implantam. Com **Manter opções como grupos** ligado, as opções viram grupos de [Opções para Jogadores](wiki:mod-options) (veja abaixo).
 2. Dê um nome ao projeto e escolha a pasta. O projeto vai para uma nova pasta ali.
 3. **Manter ID do mod** faz as gerações do projeto atualizarem este mod no gerenciador de mods. Desligue para instalar as gerações ao lado do mod, como outro mod ([ID do mod](wiki:build-and-install#mod-id)).
 4. **Usar o ícone do mod** coloca no projeto a imagem que o gerenciador de mods mostra. Sem isso, o projeto fica com o ícone padrão.
 5. Pressione **Criar projeto**. O projeto abre na aba Áudio quando a importação termina.
+
+## Opções como grupos {#options-as-groups}
+
+**Manter opções como grupos** vem ligado para mods com opções. Cada opção marcada vira um grupo de [Opções para Jogadores](wiki:mod-options), então o projeto gera um mod com as mesmas escolhas:
+
+- Uma opção com escolhas vira um grupo com uma opção para cada escolha, todas elas, qualquer que seja a escolhida.
+- Uma opção sem escolhas vira um grupo com uma só opção, que os jogadores ligam ou desligam.
+- Um mod com uma só opção e sem escolhas entra como o mod base.
+
+Cada opção contém o áudio que difere do mod base, com os nomes, as descrições e as imagens do mod. Quando dois grupos mudam o mesmo som, o primeiro grupo fica com ele. Sons adicionados e outras configurações de som vão para o mod base, assim como o texto. Grupos sem áudio ficam de fora. A importação lista cada um desses casos. Desligue **Manter opções como grupos** para trazer só as escolhas marcadas, como o mod base.
 
 ## O que entra {#what-comes-in}
 

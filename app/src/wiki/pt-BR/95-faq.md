@@ -2,7 +2,7 @@
 title: Perguntas Frequentes
 group: Perguntas Frequentes
 summary: Respostas curtas a perguntas comuns, cada uma com um link para a página que trata do assunto por completo.
-source: 09dda6069291
+source: 5f8c9ca41bfe
 ---
 
 ## Encontrar áudio {#finding-audio}
@@ -53,7 +53,7 @@ Defina o **Make-Up Gain** no slot, nos detalhes à direita. Vários slots seleci
 
 ### Como silencio um som ou uma peça musical? {#how-do-i-silence-a-sound-or-a-piece-of-music}
 
-Clique com o botão direito num slot e escolha **Substituir por silêncio**. **Manter a duração original** define se o jogo espera a duração original ou segue na hora ([Silêncio](wiki:how-the-game-plays-music#silence)). Uma peça musical inteira fica em silêncio com **Silêncio** na [Trilha Sonora](wiki:soundtrack#modes).
+Clique com o botão direito num slot e escolha **Silenciar** para manter a duração do original, ou **Pular** para seguir na hora ([Silêncio](wiki:how-the-game-plays-music#silence)). Uma peça musical inteira fica em silêncio com **Silêncio** na [Trilha Sonora](wiki:soundtrack#modes).
 
 ### Posso mudar legendas e outros textos? {#can-i-change-subtitles-and-other-text}
 

@@ -1465,6 +1465,24 @@ msgid "{file} replaces, adds or sets nothing"
 msgstr "{file} no sustituye, añade ni define nada"
 
 #: editor.py
+msgid "{group}: a mod can have up to {n} groups"
+msgstr "{group}: un mod puede tener hasta {n} grupos"
+
+#: editor.py
+msgid "{group}: {n} sound that an earlier group changes too, left with that group"
+msgid_plural "{group}: {n} sounds that an earlier group changes too, left with that group"
+msgstr[0] "{group}: {n} sonido que un grupo anterior también cambia, se queda en ese grupo"
+msgstr[1] "{group}: {n} sonidos que un grupo anterior también cambia, se quedan en ese grupo"
+
+#: editor.py
+msgid "{group}: the sounds and settings it adds went into the base mod"
+msgstr "{group}: los sonidos y ajustes que añade han ido al mod base"
+
+#: editor.py
+msgid "{group}: no audio that Audiodiver can bring in"
+msgstr "{group}: no hay audio que Audiodiver pueda importar"
+
+#: editor.py
 msgid "{n} string table"
 msgid_plural "{n} string tables"
 msgstr[0] "{n} tabla de cadenas"
@@ -1589,6 +1607,10 @@ msgstr "{file} solo cambia audio que esta versión del juego ya no tiene. El jue
 #: editor.py
 msgid "source {id}: can't decode the audio; skipped"
 msgstr "origen {id}: no se puede decodificar el audio; saltado"
+
+#: editor.py
+msgid "{group} / {option}: a group can have up to {n} options"
+msgstr "{group} / {option}: un grupo puede tener hasta {n} opciones"
 
 #: editor.py
 msgid "The files besides audio can't be read: {why}"

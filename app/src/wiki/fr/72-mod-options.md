@@ -2,12 +2,14 @@
 title: Options pour les joueurs
 group: Générer et partager
 summary: Des groupes que les joueurs cochent dans le gestionnaire de mods, chacun avec des options au choix, comme l’un de cinq sons pour une arme.
-source: e6c8bc37ba4c
+source: 921518ac6948
 ---
 
 ## Groupes et options {#groups-and-options}
 
 Un **groupe** est une partie du mod que les joueurs peuvent activer ou désactiver dans le gestionnaire de mods, comme **Tir du Liberator** ou **Extraction**. Le groupe a des **options** au choix, comme **1**, **2** et **3**. Les joueurs cochent un groupe et choisissent l’une de ses options. Un groupe non coché n’installe rien : ses emplacements jouent comme ils joueraient sans lui, avec le son original ou ce que le reste du mod y met.
+
+Les options d’un groupe ne sont pas des cases à cocher : les joueurs en choisissent exactement une, et les boutons radio à côté des codes le montrent. Le point plein marque la première option, celle qu’un gestionnaire de mods choisit au départ. Les gestionnaires de mods ne permettent pas de cocher plusieurs options d’un même groupe. Pour des parties que les joueurs peuvent combiner librement, créez un groupe pour chaque partie. Un groupe avec une seule option n’a rien à choisir, donc les gestionnaires de mods l’affichent comme une simple case à cocher.
 
 Tout ce qui est hors des groupes forme le **mod de base**, qui est toujours installé.
 
@@ -24,7 +26,7 @@ Sous chaque option, une ligne indique ce qu’elle modifie et à peu près ce qu
 
 ## Modifier une option {#editing-an-option}
 
-**Sélectionner** sur une option fait modifier cette option par l’onglet [Audio](app:editor), et l’option est mise en évidence dans l’onglet Projet. La barre au-dessus de l’onglet Audio indique ce qui est modifié, et son menu permet d’en choisir un autre : **Mod de base**, ou une option d’un groupe. **Revenir au mod de base**, sur l’un ou l’autre onglet, revient à la modification du mod lui-même. Une seule option est modifiée à la fois.
+{icon:pencil} **Modifier** sur une option fait modifier cette option par l’onglet [Audio](app:editor). Le bouton indique alors **Modification en cours**, et l’option est mise en évidence dans l’onglet Projet. Il choisit seulement ce que modifie l’onglet Audio : les joueurs choisissent toujours l’option dans le gestionnaire de mods. La barre au-dessus de l’onglet Audio indique ce qui est modifié, et son menu permet d’en choisir un autre : **Mod de base**, ou une option d’un groupe. **Revenir au mod de base**, sur l’un ou l’autre onglet, revient à la modification du mod lui-même. Une seule option est modifiée à la fois.
 
 Pendant qu’une option est modifiée, l’onglet Audio joue le mod avec cette option choisie. Les modifications des emplacements vont dans l’option :
 
@@ -32,7 +34,7 @@ Pendant qu’une option est modifiée, l’onglet Audio joue le mod avec cette o
 - Un emplacement qu’aucun groupe n’a encore rejoint le groupe.
 - Un emplacement d’un autre groupe ne peut pas changer. La ligne porte la lettre de ce groupe, en pointillés.
 
-Tout ce qui est fait aux emplacements compte : déposer des fichiers, copier et coller, Silence, le gain, les filtres et les fondus dans les détails, les points de repère et [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). Le panneau de détails indique quelle option modifie un emplacement et ce qui joue sans le groupe.
+Tout ce qui est fait aux emplacements compte : déposer des fichiers, copier et coller, Sauter et Couper le son, le gain, les filtres et les fondus dans les détails, les points de repère et [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). Le panneau de détails indique quelle option modifie un emplacement et ce qui joue sans le groupe.
 
 **Retirer de l’option**, dans le menu contextuel d’un emplacement, retire la modification : l’emplacement joue alors comme sans le groupe. Un emplacement qu’aucune option du groupe ne modifie plus revient au mod de base.
 

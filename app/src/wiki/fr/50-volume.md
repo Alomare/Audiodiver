@@ -2,7 +2,7 @@
 title: Make-Up Gain et le mixage
 group: Créer un mod
 summary: Régler le volume d’un emplacement, comment fonctionne le mixage HDR du jeu, et pourquoi certains écrans sonnent plus faible dans le jeu que dans Audiodiver.
-source: b91110b5d4cd
+source: e2665073702b
 ---
 
 ## Make-Up Gain par emplacement {#make-up-gain-per-slot}
@@ -46,7 +46,7 @@ Le jeu mixe l’audio avec le **HDR** (grande dynamique). À tout moment, les so
 Un son mis en silence de la manière habituelle affecte toujours le mixage. Avec un Make-Up Gain de −96 dB, ou avec un fichier silencieux, les haut-parleurs ne jouent rien. Le Volume logique reste pourtant élevé, et les sons autour sont toujours atténués.
 
 > [!TIP]
-> **Le silence d’Audiodiver est retiré du mixage.** Quand vous remplacez un effet sonore ou une réplique par du silence, Audiodiver règle aussi le Volume logique à −60 dB. Ce niveau est trop bas pour que le mixage le compte, donc rien n’est atténué. Il reste assez élevé pour que le jeu n’arrête pas le son plus tôt, donc il ne perturbe pas le minutage de la séquence. Le volume de la musique ne change pas, et un emplacement de musique mis en silence garde la même durée ou passe directement à la suite, selon le réglage du silence.
+> **Le silence d’Audiodiver est retiré du mixage.** Quand vous remplacez un effet sonore ou une réplique par du silence, Audiodiver règle aussi le Volume logique à −60 dB. Ce niveau est trop bas pour que le mixage le compte, donc rien n’est atténué. Il reste assez élevé pour que le jeu n’arrête pas le son plus tôt, donc il ne perturbe pas le minutage de la séquence. Le volume de la musique ne change pas. Un emplacement de musique coupé garde la durée de l’original, et après un emplacement sauté, ce qui suit démarre aussitôt.
 
 ## Le jeu baisse la musique sur certains écrans {#the-game-turns-the-music-down-on-some-screens}
 

@@ -2,7 +2,7 @@
 title: 常见问题
 group: 常见问题
 summary: 常见问题的简短解答，每条都附有详细介绍该主题的页面链接。
-source: 09dda6069291
+source: 5f8c9ca41bfe
 ---
 
 ## 查找音频 {#finding-audio}
@@ -53,7 +53,7 @@ WAV、FLAC、MP3、OGG、Opus、M4A、AAC、AIFF、WMA 和 WEM。48 kHz 的 WAV 
 
 ### 如何让一个声音或一首曲目静音？ {#how-do-i-silence-a-sound-or-a-piece-of-music}
 
-右键点击槽位并选择**替换为静音**。**保持原始时长**决定游戏是等待原版的时长，还是立即继续（[静音](wiki:how-the-game-plays-music#silence)）。在[配乐](wiki:soundtrack#modes)中选择**静音**，可让整首曲目静音。
+右键点击槽位，选择**静音**可保持原版的时长，选择**跳过**则立即继续（[静音](wiki:how-the-game-plays-music#silence)）。在[配乐](wiki:soundtrack#modes)中选择**静音**，可让整首曲目静音。
 
 ### 可以修改字幕和其他文本吗？ {#can-i-change-subtitles-and-other-text}
 

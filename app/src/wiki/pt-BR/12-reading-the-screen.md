@@ -2,7 +2,7 @@
 title: Entendendo a tela
 group: Primeiros passos
 summary: O que cada parte da Biblioteca e da aba Áudio mostra, e o que significam as tags e marcas de uma linha.
-source: 8bf90ca106d2
+source: ddb9ced63e2f
 ---
 
 A Biblioteca e a aba Áudio têm o mesmo layout: uma lista à esquerda, o item aberto no meio e o painel de detalhes à direita. A Trilha Sonora tem outro layout, descrito em [Trilha Sonora](wiki:soundtrack). As palavras em **negrito** são explicadas em [O áudio do jogo, explicado](wiki:game-audio).
@@ -67,7 +67,7 @@ Cada linha é um **slot**, um único clipe do jogo que pode ser substituído.
 - **Música** lista os **segmentos** na ordem de reprodução. A primeira linha de um segmento mostra o nome do segmento, e as linhas abaixo dela são as outras **camadas**.
 - **Sons** aparecem em **grupos**, com uma linha por som e os **takes** recolhidos abaixo dela. ▶ na linha toca o primeiro take. Arquivos soltos na linha preenchem os takes em ordem. Clique com o botão direito na linha para preencher, silenciar ou limpar todos os takes de uma vez.
 - A metade esquerda de uma linha é o original. ▶ o toca, e a duração aparece no fim. Na aba Áudio, a metade direita é a substituição. ▶ toca o áudio novo, clicar no nome do arquivo escolhe outro arquivo, e ✕ o remove. Um slot vazio mostra *Soltar áudio ou escolher um arquivo*.
-- A caixa de seleção no início de uma linha coloca o slot na seleção, ou o tira dela, como Ctrl+clique. Shift numa caixa de seleção seleciona um intervalo. A linha de um grupo tem uma caixa de seleção para todos os takes do grupo, e o grupo continua recolhido. Na Biblioteca, **Exportar** pode salvar só os slots selecionados. Na aba Áudio, com vários slots selecionados, o painel direito tem **Escolher um arquivo para todos**, **Escolher arquivos**, **Substituir por silêncio** e o botão que remove o áudio novo.
+- A caixa de seleção no início de uma linha coloca o slot na seleção, ou o tira dela, como Ctrl+clique. Shift numa caixa de seleção seleciona um intervalo. A linha de um grupo tem uma caixa de seleção para todos os takes do grupo, e o grupo continua recolhido. Na Biblioteca, **Exportar** pode salvar só os slots selecionados. Na aba Áudio, com vários slots selecionados, o painel direito tem **Escolher um arquivo para todos**, **Escolher arquivos**, **Pular**, **Silenciar** e o botão que remove o áudio novo.
 - Clique duas vezes numa linha para tocá-la. Clique com o botão direito para todo o resto, incluindo copiar, colar, silêncio e IDs.
 - Copie arquivos de áudio no Explorador de Arquivos, selecione slots e pressione **Ctrl+V**. Um arquivo vai para todos os slots selecionados. Vários arquivos vão na ordem dos nomes de arquivo, e com um único slot selecionado eles preenchem a partir dele. Ctrl+V cola o que foi copiado por último: arquivos do Explorador de Arquivos ou slots copiados no Audiodiver. No Linux, Ctrl+V cola só slots.
 - **Ctrl+C** copia os slots selecionados, na Biblioteca ou na aba Áudio. **Ctrl+V** cola nos slots selecionados na aba Áudio, sem nada para exportar ou importar. Um slot com áudio novo passa esse áudio e os ajustes. Qualquer outro slot passa o original, e um clipe do Helldivers 2 entra sem alteração. **Copiar áudio original** no menu de contexto copia o original mesmo onde um slot tem áudio novo, e o botão branco de copiar ao lado da forma de onda do original faz o mesmo.
@@ -111,7 +111,7 @@ Dois controles deslizantes dão zoom nas duas formas de onda. O que sobe pelo la
 
 ## O painel de detalhes {#the-details-panel}
 
-Na aba Áudio, este painel contém as configurações do slot selecionado. Ele mostra o que substitui o slot, um arquivo ou silêncio. Um arquivo tem um botão que o mostra no Explorador de Arquivos, e o silêncio tem **Manter a duração original**. Abaixo ficam **Make-Up Gain** ([explicado aqui](wiki:volume)), **Ajustar o tempo ao áudio novo**, os **pontos de cue**, **Compartilhado com** e as notas. Um slot sem áudio novo tem **Usar silêncio** e Make-Up Gain para o Original. Toque o áudio e escolha arquivos na linha do slot.
+Na aba Áudio, este painel contém as configurações do slot selecionado. Ele mostra o que substitui o slot, um arquivo ou silêncio. Um arquivo tem um botão que o mostra no Explorador de Arquivos, e o silêncio tem a escolha entre **Pular** e **Silenciar** ([Silêncio](wiki:how-the-game-plays-music#silence)). Abaixo ficam **Make-Up Gain** ([explicado aqui](wiki:volume)), **Ajustar o tempo ao áudio novo**, os **pontos de cue**, **Compartilhado com** e as notas. Um slot sem áudio novo tem **Pular**, **Silenciar** e Make-Up Gain para o Original. Toque o áudio e escolha arquivos na linha do slot.
 
 Com vários slots selecionados, o painel define Make-Up Gain, pontos de cue ou silêncio para todos eles. **Escolher um arquivo para todos** coloca um arquivo em cada slot selecionado, e **Escolher arquivos** coloca um arquivo em cada um, na ordem da lista e na ordem dos nomes de arquivo.
 

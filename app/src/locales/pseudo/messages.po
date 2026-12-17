@@ -3824,8 +3824,13 @@ msgstr ""
 msgid "Edited"
 msgstr ""
 
+#: src/ModOptions.tsx
+msgid "Editing"
+msgstr ""
+
 #. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
+msgctxt "option button"
 msgid "Editing"
 msgstr ""
 

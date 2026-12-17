@@ -2,12 +2,12 @@
 title: Minutage, points de repère et boucles
 group: Créer un mod
 summary: Comment le jeu passe d’un segment au suivant, comment faire en sorte que la nouvelle musique s’enchaîne proprement, comment rogner et déplacer le nouvel audio, et comment découper une chanson dans un cue.
-source: 640d6b6301de
+source: 0bc1e573bf24
 ---
 
 ## Ajuster le minutage au nouvel audio {#fitting-the-timing-to-the-new-audio}
 
-**Ajuster le minutage au nouvel audio** est activé par défaut pour chaque emplacement remplacé. Le segment prend la durée du nouveau clip, et le point de *Sortie* se déplace à la fin du clip. Le segment suivant démarre quand le clip se termine.
+**Ajuster le minutage au nouvel audio** est activé par défaut pour chaque emplacement remplacé. Le segment prend la durée du nouveau clip, et le point de *Sortie* se déplace à la fin du clip. Le segment suivant démarre quand le clip se termine. Dans un segment avec plusieurs emplacements, le segment prend la durée du plus long nouveau clip.
 
 Désactivez l’option seulement quand le clip doit suivre le minutage d’origine, comme un court sting placé à l’intérieur d’un segment plus long.
 
@@ -19,6 +19,8 @@ Les formes d’onde sous les emplacements montrent l’original au-dessus du rem
 - La **Sortie** est le point où démarre le segment suivant. L’audio après la Sortie se prolonge par-dessus le segment suivant.
 
 Faites glisser la Sortie sur le remplacement pour déplacer le passage de relais. Pour annuler, faites-la glisser de nouveau : relâchée près de la position automatique, elle s’y aimante. Les détails montrent les mêmes valeurs en millisecondes sous **Points de repère**.
+
+Les points de repère appartiennent au segment, pas à un emplacement : le jeu garde une Entrée et une Sortie pour chaque segment. Tous les emplacements d’un segment les partagent, qu’il s’agisse de couches jouées ensemble ou de prises jouées à tour de rôle, comme les quatre prises du Saut FTL. Déplacer la Sortie sur un emplacement la déplace sur tous. Une prise plus courte est silencieuse de la fin du clip jusqu’à la Sortie, et les formes d’onde d’un segment partagent une même échelle de temps, donc la Sortie apparaît sur chaque prise.
 
 Quand un même fichier est joué dans plusieurs segments, **Appliquer à … autres segments avec ce fichier** sous **Points de repère** donne à tous les points de repère du segment sélectionné. Pour définir des points de repère sur une sélection, sélectionnez les emplacements et saisissez les valeurs dans les détails. Une zone qui affiche **Mixte** laisse chaque segment tel quel jusqu’à ce que vous saisissiez une valeur.
 
@@ -78,7 +80,7 @@ Un segment marqué **en boucle** se répète jusqu’à ce que le jeu passe à l
 
 ## Découper une longue chanson {#slicing-one-long-song}
 
-{icon:slice} **Découper une chanson** découpe un long fichier en morceaux consécutifs à des positions d’échantillon exactes, si bien que les morceaux sonnent comme la chanson non découpée quand ils sont joués bout à bout. Chaque morceau va dans un segment, dans l’ordre de lecture. Les couches d’un segment sont jouées ensemble, donc tous les morceaux vont dans la couche de l’emplacement **Début**. Dans une musique dont les couches changent avec l’intensité, comme la musique d’Extraction, chaque morceau va dans cette couche à intensité faible et forte, et les autres couches sans nouvel audio reçoivent du silence, pour que la chanson joue seule.
+{icon:slice} **Découper une chanson** découpe un long fichier en morceaux consécutifs à des positions d’échantillon exactes, si bien que les morceaux sonnent comme la chanson non découpée quand ils sont joués bout à bout. Chaque morceau va dans un segment, dans l’ordre de lecture. Les couches d’un segment sont jouées ensemble, donc tous les morceaux vont dans la couche de l’emplacement **Début**. Les prises jouées à tour de rôle comptent comme une seule couche, donc chacune d’elles reçoit le morceau. Le son des autres couches sans nouvel audio est coupé, pour que la chanson joue seule. Dans une musique dont les couches changent avec l’intensité, comme la musique d’Extraction, chaque morceau va dans cette couche à intensité faible et forte.
 
 Un cue d’un seul emplacement, comme une transition, reçoit un seul morceau : placez **Début** et **Fin** sur le passage de la chanson qu’il doit jouer. Un son reçoit lui aussi un seul morceau : sélectionnez un emplacement du son, et **Découper une chanson** découpe un passage de la chanson pour cet emplacement. **Durées d’origine** donne au passage la durée de l’original.
 
