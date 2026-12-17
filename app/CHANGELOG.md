@@ -3,6 +3,45 @@
 The Updates tab shows this file. Each release starts with a second-level heading, `<version> - <date>`,
 newest first.
 
+## 2.3.0 - 2026-12-17
+
+### Highlights
+
+#### Mod Options as Groups
+
+Added **Keep options as groups** to **Import Mod**. Each option of a mod comes in as a group of **Options for Players**, with every choice and image, so the project builds a mod with the same choices.
+
+#### Skip and Mute
+
+Replaced **Use Silence** and **Keep original duration** with **Skip** and **Mute**. After a skipped slot, what comes next starts at once, and a muted slot stays silent for the length of the original.
+
+#### Clearer Options for Players
+
+Changed **Options for Players** to show that players pick one option of each group, with a radio dot beside each option and a line under each group. Renamed **Select** on an option to **Edit**, since the check mark read as "this option is on".
+
+#### Ship Music in Play Order
+
+Changed **On the Ship** to follow play order, from the **Title Screen** to the bridge. The slots of the bridge music are now named by layer (**Music**, **War Map Music**, **White Noise**), in one order in every segment.
+
+### Additions
+
+- Added a progress cursor and a bar along the top of the window while an edit takes a while, a note while the Text tab reads the lines, and a spinner on **Play Through** while the music is mixed.
+
+### Changes
+
+- Changed groups with one option to build as a plain tick box in mod managers, with nothing to pick. Players may need to tick these groups again after updating the mod.
+- Changed **Slice a song** to mute the other layers in every segment with several layers, not only in the Extraction music, so the song plays alone.
+- Changed **Mod Options** to show **Skip** or **Mute** for a silent slot.
+- Changed music layers that share one clip name, like the layers of the exploring music, to be named **Layer 1** and **Layer 2**, with the intensities of one layer together.
+- Moved **Destroyer View** into **Loading Into the Ship** as a fourth intro.
+- Renamed the segments of the bridge music to **Theme A** and **Theme B**, since the clip names called one white noise "Ship Ambience".
+- Moved the recent project to the right of **Open Project** on Home, and added a spinner while a project opens.
+
+### Bug Fixes
+
+- Fixed FLAC files with ReplayGain tags that couldn't be read, played or built once trimmed, faded or delayed.
+- Fixed the waveforms and the details panel showing the end of each take as the automatic Exit of a segment with several takes, like the FTL Jump, while the mod uses the end of the longest one. They also say now that every slot of a segment shares one Entry and one Exit.
+
 ## 2.2.0 - 2026-12-08
 
 ### Highlights
