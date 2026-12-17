@@ -334,7 +334,7 @@ def build(p: Project, game: hd1.Hd1, log=print, step=None, choices=None) -> Path
     new clips, one resource per bank. Rows with the same bytes share a file. Returns the ZIP's path. choices: the
     options' choices resolved (OptionBuild), which go in as Obsidian options, each clip a choice changes in a
     resource with `when`. Each group is an Obsidian option whose choices are the group's options and Off (OFF), the
-    first option picked at first."""
+    first option picked at first; a group with one option is a toggle, on at first."""
     step = step or (lambda *_a, **_k: None)
     if not [r for r in p.replacements if game.has(r.target)] and not choices:
         raise Hd1BuildError(tr("Nothing to build yet. Replace some audio first."))
@@ -358,8 +358,11 @@ def build(p: Project, game: hd1.Hd1, log=print, step=None, choices=None) -> Path
             raise Hd1BuildError(tr("Nothing to build yet. Replace some audio first."))
         _prune(p, used)
         step(tr("writing the mod"), 1, 1)
+        # a group with one option is an Obsidian toggle (on at first): its picks are true and false, not the option and Off
+        toggles = {g.id for g in choices.groups if len(g.options) == 1} if choices else set()
         resources = []
         for when, rows in groups:
+            when = tuple((i, v != OFF) if i in toggles else (i, v) for i, v in when)
             by_bank: dict[int, list] = {}
             for (bank, _lang, _clip), entry in rows.items():
                 by_bank.setdefault(bank, []).append(entry)
@@ -373,11 +376,14 @@ def build(p: Project, game: hd1.Hd1, log=print, step=None, choices=None) -> Path
                     "description": {"en": p.description or "New audio for Helldivers 1, made with Audiodiver."},  # English, as mod names
                     "authors": list(p.authors), "scope": "client", "resources": resources, "loader_api": 1}
         if choices:
-            manifest["options"] = [{"id": g.id, "type": "choice", "default": g.options[0].id, "label": {"en": g.name},
-                                    **({"description": {"en": g.description}} if g.description else {}),
-                                    "choices": [*({"id": o.id, "label": {"en": o.name}} for o in g.options),
-                                                {"id": OFF, "label": {"en": "Off"}}]}  # English, as mod names
-                                   for g in choices.groups]
+            def entry(g):  # English labels, as mod names; a toggle says what its one option says, if the group says nothing
+                text = g.description or (g.options[0].description if g.id in toggles else "")
+                about = {"description": {"en": text}} if text else {}
+                if g.id in toggles:
+                    return {"id": g.id, "type": "toggle", "default": True, "label": {"en": g.name}, **about}
+                return {"id": g.id, "type": "choice", "default": g.options[0].id, "label": {"en": g.name}, **about,
+                        "choices": [*({"id": o.id, "label": {"en": o.name}} for o in g.options), {"id": OFF, "label": {"en": "Off"}}]}
+            manifest["options"] = [entry(g) for g in choices.groups]
         (work / MANIFEST).write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         try:
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -412,7 +418,9 @@ def verify(zip_path: Path, game: hd1.Hd1) -> list[str]:
             if set(r) - {"when"} != {"type", "name", "clips"} or r["type"] != "timpani_bank" or not ID.fullmatch(r["name"]):
                 wrong.append(f"{r.get('name')}: a resource holds only a type, a name, clips and when")
                 continue
-            if "when" in r and not all(any(o["id"] == k and v in [c["id"] for c in o["choices"]] for o in m.get("options", []))
+            def holds(o, v):  # a value the option can have: a toggle's true or false, one of a choice's ids
+                return isinstance(v, bool) if o["type"] == "toggle" else v in [c["id"] for c in o["choices"]]
+            if "when" in r and not all(any(o["id"] == k and holds(o, v) for o in m.get("options", []))
                                        for k, v in r["when"].items()):
                 wrong.append(f"{r.get('name')}: when names an option or choice the mod doesn't have")
                 continue

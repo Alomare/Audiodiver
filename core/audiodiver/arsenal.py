@@ -12,7 +12,7 @@ Manifest rules (BSL CLAUDE.md, hd2-lua-mod skill 6.16):
   - IconPath is a 540x540 PNG, reused as the Image of every option without one of its own.
 
 An option is {name, description, folder} or {name, description, choices: [{name, description, folder}]},
-where folder is a local directory of archive files (None for a choice that deploys nothing). Choices become
+where folder is a local directory of archive files (None for an option or a choice that deploys nothing). Choices become
 SubOptions: a player ticks the option and picks one of them, or leaves it unticked and gets none. `path` on an
 option or a choice names its folder in the ZIP (else made from the name); `image` (PNG bytes) is its own image.
 """
@@ -234,9 +234,11 @@ def package(out_zip, *, name, guid, icon, options, description=''):
                 subs.append({'Name': choice['name'], 'Description': choice['description'], 'Include': include,
                              'Image': image(choice, f'{path}/image.png')})
             entry['SubOptions'] = subs
-        else:
+        elif opt.get('folder'):
             for fname, data in archive_files(opt['folder']).items():
                 files[f'{top}/{fname}'] = data
+        else:  # a tick box that changes nothing (an option the same as the base mod): "Include": [] as for a choice
+            entry['Include'] = []
         manifest_options.append(entry)
 
     manifest = {'Version': 1, 'Guid': guid, 'Name': name, 'Description': description, 'IconPath': 'icon.png',

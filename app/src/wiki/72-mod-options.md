@@ -8,6 +8,8 @@ summary: Groups players tick in the mod manager, each with options to pick from,
 
 A **group** is a part of the mod players can turn on or off in the mod manager, such as **Liberator Fire** or **Extraction**. The group has **options** to pick from, such as **1**, **2** and **3**. Players tick a group and pick one option of the group. A group left unticked installs nothing, so the slots of the group play as they would without it: the original sound, or what the rest of the mod puts there.
 
+The options of a group aren't tick boxes: players pick exactly one of them, and the radio dots beside the codes show that. The filled dot marks the first option, which a mod manager picks at first. Mod managers have no way to tick several options of one group. For parts players can combine freely, make a group for each part. A group with only one option has nothing to pick, so mod managers show it as a plain tick box.
+
 Everything outside the groups is the **base mod**, which is always installed.
 
 Groups are made on the [Project](app:project) tab, under **Options for Players**:
@@ -23,7 +25,7 @@ Under each option, a line says what it changes and about how much it adds to the
 
 ## Editing an option
 
-**Select** on an option makes the [Audio](app:editor) tab edit that option, and the option is highlighted on the Project tab. The bar over the Audio tab says what is edited, and the menu there picks another: **Base Mod**, or an option of a group. **Back to Base Mod**, on either tab, goes back to editing the mod itself. One option is edited at a time.
+{icon:pencil} **Edit** on an option makes the [Audio](app:editor) tab edit that option. The button then says **Editing**, and the option is highlighted on the Project tab. It only chooses what the Audio tab edits: players still pick the option in the mod manager. The bar over the Audio tab says what is edited, and the menu there picks another: **Base Mod**, or an option of a group. **Back to Base Mod**, on either tab, goes back to editing the mod itself. One option is edited at a time.
 
 While an option is edited, the Audio tab plays the mod with that option picked. Changes to slots go into the option:
 

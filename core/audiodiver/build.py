@@ -433,7 +433,8 @@ def build_options(project: Project, ix: AudioIndex, main_dir: Path, scratch: Pat
                   listed=None, carried=None) -> list[dict]:
     """Each group's options built as patches of what differs from the base mod (main_dir holds its patch), as
     arsenal.package takes them. choices: [(Group, [(Option, the project resolved with it picked)])]. An option that
-    changes nothing deploys nothing. Images are fitted to 540x540 PNGs (`image`: their bytes)."""
+    changes nothing deploys nothing. Images are fitted to 540x540 PNGs (`image`: their bytes). A group with one option
+    is a plain tick box (no choices: players have nothing to pick), with that option's folder at <group>/<option>."""
     out, total = [], sum(len(made) for _, made in choices)
     done = 0
 
@@ -467,7 +468,12 @@ def build_options(project: Project, ix: AudioIndex, main_dir: Path, scratch: Pat
                 log(tr("{group} ▸ {option}: the same as the base mod, so it deploys nothing").format(group=g.name, option=o.name))
             subs.append({"name": o.name, "description": o.description, "folder": part if n else None, "path": o.id,
                          "image": image(o, f"{g.name} ▸ {o.name}")})
-        out.append({"name": g.name, "description": g.description, "choices": subs, "path": g.id, "image": image(g, g.name)})
+        if len(subs) == 1:  # one option: a tick box of its own, with the option's folder, image and words where the group has none
+            o = subs[0]
+            out.append({"name": g.name, "description": g.description or o["description"], "folder": o["folder"],
+                        "path": f"{g.id}/{o['path']}", "image": image(g, g.name) or o["image"]})
+        else:
+            out.append({"name": g.name, "description": g.description, "choices": subs, "path": g.id, "image": image(g, g.name)})
     return out
 
 
@@ -516,7 +522,7 @@ def build(project: Project, ix: AudioIndex, out_dir=None, version=None, log=prin
             try:
                 arsenal.save_patch_files(patch_dir, folder)
                 for o in extra:  # each option that deploys something in <group>/<option> beside the base mod
-                    for c in o["choices"]:
+                    for c in o.get("choices") or [{**o, "path": ""}]:
                         if c["folder"]:
                             arsenal.save_patch_files(c["folder"], folder / o["path"] / c["path"])
             except OSError as e:

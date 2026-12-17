@@ -599,6 +599,32 @@ def test_groups_go_in_as_obsidian_options_with_the_clips_they_change_under_when(
     assert s.option_changes(gid, quiet)["slots"] == []
 
 
+def test_a_group_with_one_option_goes_in_as_an_obsidian_toggle(game, tmp_path, monkeypatch):
+    """A group with one option has nothing to pick: Obsidian shows it as a toggle, on at first, and the clip it changes
+    goes in under `when` true, the base mod's under false. With no words of its own, the group says the option's."""
+    import json
+    import zipfile
+    from audiodiver import hd1_build
+    s, slot = hd1_session(game, tmp_path, monkeypatch)
+    loud = tmp_path / "proj" / "loud.wav"
+    with wave.open(str(loud), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+        w.writeframes(struct.pack("<hh", 3000, 3000) * 8820)
+    s.assign(slot, str(loud))
+    gid = s.group_add("Louder Music")["added"]
+    s.option_set(gid, "option_1", name="Louder", description="3 dB up", gain_db=3)
+    job = s.build()
+    while (j := s.job(job["id"]))["state"] == "running":
+        __import__("time").sleep(0.1)
+    assert j["state"] == "done", j.get("error")
+    assert hd1_build.verify(j["result"]["zip"], s.hd1) == []
+    with zipfile.ZipFile(j["result"]["zip"]) as z:
+        m = json.loads(z.read("obsidian.json"))
+    [o] = m["options"]
+    assert (o["id"], o["type"], o["default"], o["description"]["en"]) == (gid, "toggle", True, "3 dB up") and "choices" not in o
+    assert [r.get("when") for r in m["resources"]] == [{gid: False}, {gid: True}]
+
+
 def spoil(zip_path, change):
     """The mod with its manifest and files changed: change(manifest, files)."""
     import json

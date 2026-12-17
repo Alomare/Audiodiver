@@ -6,7 +6,7 @@ import { call, fmtDecimal, fmtExact, optionImageUrl, type ChangeAudio, type ModO
 import { confirm } from "./Confirm";
 import { SILENCE_NAME } from "./CueView";
 import { useDialog } from "./dialog";
-import { AudioIcon, CheckIcon, DownIcon, PlusIcon, TrashIcon, UndoIcon, UpIcon } from "./Icons";
+import { DownIcon, PencilIcon, PlusIcon, TrashIcon, UndoIcon, UpIcon } from "./Icons";
 import { useDraft } from "./Page";
 import { useEditor } from "./store";
 import { Help } from "./WikiLinks";
@@ -93,6 +93,8 @@ function GroupBlock({ g, at, count, plan }: { g: OptionGroup; at: number; count:
           <Field className="opt-field opt-name" value={g.name} max={60} required label={t`Group name`} save={(name) => void actions.groupSet(g.id, { name })} />
           <Field className="opt-field opt-about" value={g.description} max={500} label={t`Description of ${g.name}`} placeholder={t`Description (Optional)`}
             save={(description) => void actions.groupSet(g.id, { description })} />
+          <p className="opt-how">{g.options.length > 1 ? t`In the mod manager, players tick the group and pick one option.`
+            : t`In the mod manager, players tick the group to install it.`}</p>
         </div>
         <span className="opt-tools">
           <button className="x" disabled={at === 0} onClick={() => void actions.groupMove(g.id, at - 1)} aria-label={t`Move ${g.name} up`} data-tip={t`Move up`}><UpIcon /></button>
@@ -140,7 +142,9 @@ function OptionRow({ g, o, k, cost }: { g: OptionGroup; o: ModOption; k: number;
   return (
     <li className={`opt-choice${picked ? " editing" : ""}`}>
       <span className="opt-pic">
-        <span className="opt-row-code" aria-label={t`Option ${g.letter}${o.number}`}>{g.letter}{o.number}</span>
+        <span className="opt-row-code" aria-label={t`Option ${g.letter}${o.number}`}>
+          {g.options.length > 1 && <span className={`opt-radio${k === 0 ? " first" : ""}`} aria-hidden="true"
+            data-tip={k === 0 ? t`Picked at first in the mod manager` : t`Players pick one option of the group`} />}{g.letter}{o.number}</span>
         <ImageBox group={g.id} option={o.id} image={o.image} label={o.name} />
       </span>
       <Field className="opt-field opt-choice-name" value={o.name} max={60} required label={t`Option name`} save={(name) => void actions.optionSet(g.id, o.id, { name })} />
@@ -150,7 +154,8 @@ function OptionRow({ g, o, k, cost }: { g: OptionGroup; o: ModOption; k: number;
       <span className="opt-acts">
         <button className="btn quiet small-btn opt-edit" onClick={edit} aria-pressed={picked}
           data-tip={picked ? t`Back to the base mod` : t`Changes in the Audio tab go into this option`}>
-          {picked ? <CheckIcon /> : <AudioIcon />}{picked ? t`Selected` : t`Select`}</button>
+          <PencilIcon />{picked ? t({ message: "Editing", comment: "On an option of Options for Players: the Audio tab edits this option" })
+            : t({ message: "Edit", comment: "On an option of Options for Players: makes the Audio tab edit this option" })}</button>
         <button className="btn quiet small-btn opt-changes-btn" onClick={() => setListing(true)} disabled={!o.slots && !o.cues}
           data-tip={t`What this option changes from the base mod`}><Trans>Changes</Trans>
           {o.slots + o.cues > 0 && <span className="opt-count">{o.slots + o.cues}</span>}</button>

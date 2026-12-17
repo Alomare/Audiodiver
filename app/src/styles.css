@@ -2610,6 +2610,12 @@ input.wave-ed-layer-name:focus { border-color: var(--second-fg); background: var
 .opt-row-code { flex: none; width: var(--opt-code-w); text-align: right; font-size: calc(12px * var(--fs)); font-weight: 700; letter-spacing: .03em;
   font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--muted); transition: color var(--t2); }
 .opt-choice.editing .opt-row-code { color: var(--second-fg); }
+/* players pick one option of a group (a SubOption): a radio dot over each code says so; a group of one option is a
+   plain tick box and has none */
+.opt-row-code:has(.opt-radio) { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.opt-radio { width: 10px; height: 10px; border: 1.5px solid currentColor; border-radius: 50%; opacity: .8; }
+.opt-radio.first { background: radial-gradient(circle, currentColor 0 2.5px, transparent 3px); } /* the mod manager's first pick */
+.opt-how { margin: 2px 0 0; color: var(--muted); font-size: calc(12px * var(--fs)); }
 .opt-choice > .opt-choice-name { grid-area: name; }
 .opt-choice > .opt-about { grid-area: desc; }
 .opt-choice > .opt-what { grid-area: what; }

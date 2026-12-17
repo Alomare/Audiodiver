@@ -294,6 +294,32 @@ def game_session():
 
 
 @pytest.mark.game
+def test_a_group_with_one_option_is_a_tick_box(game_session, tmp_path):
+    """A group with one option has nothing to pick: the manifest gives it as a plain Option (no SubOptions) holding
+    that option's patch, with the option's words when the group has none."""
+    from audiodiver.build import PATCH
+    s = game_session
+    s.new_project(tmp_path / "t.audi", "Tick Test")
+    cue = s.cue(716451767)
+    a = next(sl["source"] for seg in cue["segments_detail"] for st in seg["stems"] for sl in st["slots"])
+    s.assign(a, str(_wav(tmp_path / "a.wav", level=800)))
+    gid = s.group_add("Louder Music")["added"]
+    s.option_set(gid, "option_1", name="Louder", description="3 dB up", gain_db=3)
+    job = s.build(bump=False)
+    while s.job(job["id"])["state"] == "running":
+        import time
+        time.sleep(0.3)
+    done = s.job(job["id"])
+    assert done["state"] == "done", done
+    with zipfile.ZipFile(done["result"]["zip"]) as z:
+        m = json.loads(z.read("manifest.json"))
+        names = z.namelist()
+    tick = m["Options"][1]
+    assert (tick["Name"], tick["Description"]) == ("Louder Music", "3 dB up") and "SubOptions" not in tick
+    assert tick["Include"] == [f"{gid}/option_1"] and f"{gid}/option_1/{PATCH}" in names
+
+
+@pytest.mark.game
 def test_an_option_ships_only_what_differs_from_the_base_mod(game_session, tmp_path):
     """The base mod replaces two sounds. A group has Louder (+3 dB on the base mod's slots but the group's: their
     bank), Vanilla (the first sound as the game has it) and Same (nothing). Each option's folder holds only what differs from the base mod, the
