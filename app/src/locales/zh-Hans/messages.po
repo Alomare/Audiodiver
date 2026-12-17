@@ -3795,6 +3795,11 @@ msgstr "每次音乐响起时，先播放其中一个开场，然后播放各首
 msgid "Eagle-1"
 msgstr "“飞鹰”1号"
 
+#. On an option of Options for Players: makes the Audio tab edit this option
+#: src/ModOptions.tsx
+msgid "Edit"
+msgstr ""
+
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
 msgstr "编辑或切分歌曲"
@@ -3819,6 +3824,7 @@ msgstr "编辑歌曲"
 msgid "Edited"
 msgstr "已编辑"
 
+#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr "正在编辑"
@@ -4887,6 +4893,14 @@ msgstr "在索引中：<0>{homeAt}</0>"
 #: src/Tools.tsx
 msgid "In the Library"
 msgstr "在资源库中"
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group and pick one option."
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group to install it."
+msgstr ""
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -7076,6 +7090,10 @@ msgstr "暂停原版 {slot}"
 msgid "Pelican-1"
 msgstr "鹈鹕1号"
 
+#: src/ModOptions.tsx
+msgid "Picked at first in the mod manager"
+msgstr ""
+
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
 msgid "piece {n}"
@@ -7330,6 +7348,10 @@ msgstr "播放并选择该槽位"
 #: src/WaveEditor.tsx
 msgid "Playback"
 msgstr "播放"
+
+#: src/ModOptions.tsx
+msgid "Players pick one option of the group"
+msgstr ""
 
 #: src/content.ts
 msgid "playing game audio"
@@ -8391,10 +8413,6 @@ msgstr "段落 {0}"
 msgid "select"
 msgstr "选择"
 
-#: src/ModOptions.tsx
-msgid "Select"
-msgstr "选择"
-
 #: src/SliceTool.tsx
 msgid "Select a cut first"
 msgstr "请先选择一个切点"
@@ -8452,10 +8470,6 @@ msgstr "选择 {name} 的变体"
 #: src/TextTab.tsx
 msgid "Select this line"
 msgstr "选择此行"
-
-#: src/ModOptions.tsx
-msgid "Selected"
-msgstr "已选择"
 
 #: src/ExportDialog.tsx
 msgctxt "Which slots or sounds to export"

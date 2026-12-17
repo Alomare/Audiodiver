@@ -3795,6 +3795,11 @@ msgstr ""
 msgid "Eagle-1"
 msgstr ""
 
+#. On an option of Options for Players: makes the Audio tab edit this option
+#: src/ModOptions.tsx
+msgid "Edit"
+msgstr ""
+
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
 msgstr ""
@@ -3819,6 +3824,7 @@ msgstr ""
 msgid "Edited"
 msgstr ""
 
+#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr ""
@@ -4886,6 +4892,14 @@ msgstr ""
 
 #: src/Tools.tsx
 msgid "In the Library"
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group and pick one option."
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group to install it."
 msgstr ""
 
 #: src/CombinePage.tsx
@@ -7076,6 +7090,10 @@ msgstr ""
 msgid "Pelican-1"
 msgstr ""
 
+#: src/ModOptions.tsx
+msgid "Picked at first in the mod manager"
+msgstr ""
+
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
 msgid "piece {n}"
@@ -7329,6 +7347,10 @@ msgstr ""
 #: src/keys.ts
 #: src/WaveEditor.tsx
 msgid "Playback"
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "Players pick one option of the group"
 msgstr ""
 
 #: src/content.ts
@@ -8391,10 +8413,6 @@ msgstr ""
 msgid "select"
 msgstr ""
 
-#: src/ModOptions.tsx
-msgid "Select"
-msgstr ""
-
 #: src/SliceTool.tsx
 msgid "Select a cut first"
 msgstr ""
@@ -8451,10 +8469,6 @@ msgstr ""
 
 #: src/TextTab.tsx
 msgid "Select this line"
-msgstr ""
-
-#: src/ModOptions.tsx
-msgid "Selected"
 msgstr ""
 
 #: src/ExportDialog.tsx

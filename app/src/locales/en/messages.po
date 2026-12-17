@@ -3795,6 +3795,11 @@ msgstr "Each time the music comes on, one of the openings plays first, then the 
 msgid "Eagle-1"
 msgstr "Eagle-1"
 
+#. On an option of Options for Players: makes the Audio tab edit this option
+#: src/ModOptions.tsx
+msgid "Edit"
+msgstr "Edit"
+
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
 msgstr "Edit or cut the song"
@@ -3819,6 +3824,7 @@ msgstr "Edit the song"
 msgid "Edited"
 msgstr "Edited"
 
+#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr "Editing"
@@ -4887,6 +4893,14 @@ msgstr "In the Index: <0>{homeAt}</0>"
 #: src/Tools.tsx
 msgid "In the Library"
 msgstr "In the Library"
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group and pick one option."
+msgstr "In the mod manager, players tick the group and pick one option."
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group to install it."
+msgstr "In the mod manager, players tick the group to install it."
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -7076,6 +7090,10 @@ msgstr "Pause the original {slot}"
 msgid "Pelican-1"
 msgstr "Pelican-1"
 
+#: src/ModOptions.tsx
+msgid "Picked at first in the mod manager"
+msgstr "Picked at first in the mod manager"
+
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
 msgid "piece {n}"
@@ -7330,6 +7348,10 @@ msgstr "play, and select the slot"
 #: src/WaveEditor.tsx
 msgid "Playback"
 msgstr "Playback"
+
+#: src/ModOptions.tsx
+msgid "Players pick one option of the group"
+msgstr "Players pick one option of the group"
 
 #: src/content.ts
 msgid "playing game audio"
@@ -8391,10 +8413,6 @@ msgstr "Segment {0}"
 msgid "select"
 msgstr "select"
 
-#: src/ModOptions.tsx
-msgid "Select"
-msgstr "Select"
-
 #: src/SliceTool.tsx
 msgid "Select a cut first"
 msgstr "Select a cut first"
@@ -8452,10 +8470,6 @@ msgstr "Select the takes of {name}"
 #: src/TextTab.tsx
 msgid "Select this line"
 msgstr "Select this line"
-
-#: src/ModOptions.tsx
-msgid "Selected"
-msgstr "Selected"
 
 #: src/ExportDialog.tsx
 msgctxt "Which slots or sounds to export"

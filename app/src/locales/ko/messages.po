@@ -3795,6 +3795,11 @@ msgstr "음악이 나올 때마다 오프닝 중 하나가 먼저 재생된 다�
 msgid "Eagle-1"
 msgstr "이글-1"
 
+#. On an option of Options for Players: makes the Audio tab edit this option
+#: src/ModOptions.tsx
+msgid "Edit"
+msgstr ""
+
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
 msgstr "노래 편집 또는 자르기"
@@ -3819,6 +3824,7 @@ msgstr "곡 편집"
 msgid "Edited"
 msgstr "편집됨"
 
+#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr "편집 중"
@@ -4887,6 +4893,14 @@ msgstr "색인 위치: <0>{homeAt}</0>"
 #: src/Tools.tsx
 msgid "In the Library"
 msgstr "라이브러리에 있음"
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group and pick one option."
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group to install it."
+msgstr ""
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -7076,6 +7090,10 @@ msgstr "원본 {slot} 일시 정지"
 msgid "Pelican-1"
 msgstr "펠리컨-1"
 
+#: src/ModOptions.tsx
+msgid "Picked at first in the mod manager"
+msgstr ""
+
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
 msgid "piece {n}"
@@ -7330,6 +7348,10 @@ msgstr "재생하고 슬롯 선택"
 #: src/WaveEditor.tsx
 msgid "Playback"
 msgstr "재생"
+
+#: src/ModOptions.tsx
+msgid "Players pick one option of the group"
+msgstr ""
 
 #: src/content.ts
 msgid "playing game audio"
@@ -8391,10 +8413,6 @@ msgstr "세그먼트 {0}"
 msgid "select"
 msgstr "선택"
 
-#: src/ModOptions.tsx
-msgid "Select"
-msgstr "선택"
-
 #: src/SliceTool.tsx
 msgid "Select a cut first"
 msgstr "먼저 자르기 지점을 선택하세요"
@@ -8452,10 +8470,6 @@ msgstr "{name}의 테이크 선택"
 #: src/TextTab.tsx
 msgid "Select this line"
 msgstr "이 줄 선택"
-
-#: src/ModOptions.tsx
-msgid "Selected"
-msgstr "선택됨"
 
 #: src/ExportDialog.tsx
 msgctxt "Which slots or sounds to export"

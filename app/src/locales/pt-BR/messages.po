@@ -3795,6 +3795,11 @@ msgstr "Cada vez que a música entra, uma das aberturas toca primeiro, depois as
 msgid "Eagle-1"
 msgstr "Águia 1"
 
+#. On an option of Options for Players: makes the Audio tab edit this option
+#: src/ModOptions.tsx
+msgid "Edit"
+msgstr ""
+
 #: src/SliceTool.tsx
 msgid "Edit or cut the song"
 msgstr "Editar ou cortar a música"
@@ -3819,6 +3824,7 @@ msgstr "Editar a música"
 msgid "Edited"
 msgstr "Editada"
 
+#. On an option of Options for Players: the Audio tab edits this option
 #: src/ModOptions.tsx
 msgid "Editing"
 msgstr "Editando"
@@ -4887,6 +4893,14 @@ msgstr "No Índice: <0>{homeAt}</0>"
 #: src/Tools.tsx
 msgid "In the Library"
 msgstr "Na Biblioteca"
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group and pick one option."
+msgstr ""
+
+#: src/ModOptions.tsx
+msgid "In the mod manager, players tick the group to install it."
+msgstr ""
 
 #: src/CombinePage.tsx
 msgid "In the mod manager, turn off the mods it combines before deploying it."
@@ -7076,6 +7090,10 @@ msgstr "Pausar o original de {slot}"
 msgid "Pelican-1"
 msgstr "Pelicano 1"
 
+#: src/ModOptions.tsx
+msgid "Picked at first in the mod manager"
+msgstr ""
+
 #. The nth piece of the song cut into the segments (One Song)
 #: src/Soundtrack.tsx
 msgid "piece {n}"
@@ -7330,6 +7348,10 @@ msgstr "reproduzir e selecionar o slot"
 #: src/WaveEditor.tsx
 msgid "Playback"
 msgstr "Reprodução"
+
+#: src/ModOptions.tsx
+msgid "Players pick one option of the group"
+msgstr ""
 
 #: src/content.ts
 msgid "playing game audio"
@@ -8391,10 +8413,6 @@ msgstr "Segmento {0}"
 msgid "select"
 msgstr "selecionar"
 
-#: src/ModOptions.tsx
-msgid "Select"
-msgstr "Selecionar"
-
 #: src/SliceTool.tsx
 msgid "Select a cut first"
 msgstr "Selecione um corte primeiro"
@@ -8452,10 +8470,6 @@ msgstr "Selecionar os takes de {name}"
 #: src/TextTab.tsx
 msgid "Select this line"
 msgstr "Selecionar esta linha"
-
-#: src/ModOptions.tsx
-msgid "Selected"
-msgstr "Selecionada"
 
 #: src/ExportDialog.tsx
 msgctxt "Which slots or sounds to export"
