@@ -664,6 +664,10 @@ msgstr "{n, plural, one {em # outro banco} other {em # outros bancos}}"
 msgid "{n, plural, one {It goes to the Recycle Bin.} other {They go to the Recycle Bin.}}"
 msgstr "{n, plural, one {Ele vai para a Lixeira.} other {Eles vão para a Lixeira.}}"
 
+#: src/music.ts
+msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
+msgstr ""
+
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
 msgstr "{n, plural, one {Remover # arquivo sem uso?} other {Remover # arquivos sem uso?}}"
@@ -7640,6 +7644,10 @@ msgstr "Lendo o banco…"
 msgid "Reading the Index…"
 msgstr "Lendo o Índice…"
 
+#: src/TextTab.tsx
+msgid "Reading the lines…"
+msgstr ""
+
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
 msgstr "Lendo o mod…"
@@ -8716,7 +8724,6 @@ msgid "silence"
 msgstr "silêncio"
 
 #: src/Inspector.tsx
-#: src/ModOptions.tsx
 #: src/PatchContentPage.tsx
 msgid "Silence"
 msgstr "Silêncio"
@@ -9570,6 +9577,10 @@ msgstr "A lista mudou desde a última verificação."
 #: src/ExportDialog.tsx
 msgid "The list is empty. Collect slots, groups, Index entries or archives with a right-click, or with <0>Add to Export List</0> here, to export them together."
 msgstr "A lista está vazia. Reúna slots, grupos, entradas do Índice ou pacotes com um clique direito, ou com <0>Adicionar à lista de exportação</0> aqui, para exportá-los juntos."
+
+#: src/Inspector.tsx
+msgid "The longest new audio in this segment is {length} ms long."
+msgstr ""
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"

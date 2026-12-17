@@ -664,6 +664,10 @@ msgstr "{n, plural, other {他の # 個のバンク}}"
 msgid "{n, plural, one {It goes to the Recycle Bin.} other {They go to the Recycle Bin.}}"
 msgstr "{n, plural, other {ごみ箱に移動します。}}"
 
+#: src/music.ts
+msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
+msgstr ""
+
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
 msgstr "{n, plural, other {未使用のファイル # 件を削除しますか？}}"
@@ -7640,6 +7644,10 @@ msgstr "バンクを読み込み中…"
 msgid "Reading the Index…"
 msgstr "インデックスを読み込み中…"
 
+#: src/TextTab.tsx
+msgid "Reading the lines…"
+msgstr ""
+
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
 msgstr "MODを読み込み中…"
@@ -8716,7 +8724,6 @@ msgid "silence"
 msgstr "無音"
 
 #: src/Inspector.tsx
-#: src/ModOptions.tsx
 #: src/PatchContentPage.tsx
 msgid "Silence"
 msgstr "無音"
@@ -9570,6 +9577,10 @@ msgstr "前回のチェック以降にリストが変更されました。"
 #: src/ExportDialog.tsx
 msgid "The list is empty. Collect slots, groups, Index entries or archives with a right-click, or with <0>Add to Export List</0> here, to export them together."
 msgstr "リストは空です。スロット、グループ、インデックスの項目、アーカイブを右クリックするか、ここの<0>エクスポートリストに追加</0>で集めると、まとめてエクスポートできます。"
+
+#: src/Inspector.tsx
+msgid "The longest new audio in this segment is {length} ms long."
+msgstr ""
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"

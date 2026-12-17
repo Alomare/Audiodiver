@@ -664,6 +664,10 @@ msgstr "{n, plural, other {在其他 # 个音频库中}}"
 msgid "{n, plural, one {It goes to the Recycle Bin.} other {They go to the Recycle Bin.}}"
 msgstr "{n, plural, other {文件将移到回收站。}}"
 
+#: src/music.ts
+msgid "{n, plural, one {Only this slot uses these cue points} other {All # slots in this segment share these cue points}}"
+msgstr ""
+
 #: src/ProjectTab.tsx
 msgid "{n, plural, one {Remove # unused file?} other {Remove # unused files?}}"
 msgstr "{n, plural, other {移除 # 个未使用的文件？}}"
@@ -7640,6 +7644,10 @@ msgstr "正在读取音频库…"
 msgid "Reading the Index…"
 msgstr "正在读取索引…"
 
+#: src/TextTab.tsx
+msgid "Reading the lines…"
+msgstr ""
+
 #: src/ImportMod.tsx
 msgid "Reading the mod…"
 msgstr "正在读取模组…"
@@ -8716,7 +8724,6 @@ msgid "silence"
 msgstr "静音"
 
 #: src/Inspector.tsx
-#: src/ModOptions.tsx
 #: src/PatchContentPage.tsx
 msgid "Silence"
 msgstr "静音"
@@ -9570,6 +9577,10 @@ msgstr "自上次检查以来列表已更改。"
 #: src/ExportDialog.tsx
 msgid "The list is empty. Collect slots, groups, Index entries or archives with a right-click, or with <0>Add to Export List</0> here, to export them together."
 msgstr "列表为空。右键单击可收集槽位、组、索引条目或归档，也可在此处点<0>添加到导出列表</0>，把它们一起导出。"
+
+#: src/Inspector.tsx
+msgid "The longest new audio in this segment is {length} ms long."
+msgstr ""
 
 #: src/Inspector.tsx
 msgid "The Make-Up Gain that makes the new audio as loud as the original"
