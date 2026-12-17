@@ -31,7 +31,7 @@ While an option is edited, the Audio tab plays the mod with that option picked. 
 - A slot no group has yet joins the group.
 - A slot of another group can't change. The row carries that group's letter, dashed.
 
-Everything done to slots counts: dropping files, Copy and Paste, Silence, the gain, filters and fades in the details, cue points and the [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). The details panel says which option changes a slot and what plays without the group.
+Everything done to slots counts: dropping files, Copy and Paste, Skip and Mute, the gain, filters and fades in the details, cue points and the [Waveform Suite](wiki:timing-and-loops#the-waveform-suite). The details panel says which option changes a slot and what plays without the group.
 
 **Remove from Option**, in the right-click menu of a slot, takes the change away: the slot then plays as without the group. A slot no option of the group changes any more is the base mod's again.
 

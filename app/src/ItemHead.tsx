@@ -2,7 +2,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import { ph, plural, t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
 import { fmtTime, intlLocale, type Assignment, type Cue, type MusicItem, type MusicPart } from "./api";
-import { PlayButton } from "./CueView";
+import { PlayButton, SILENCE_TIP } from "./CueView";
 import { Fold } from "./Fold";
 import { FillPieceIcon, InfoIcon, LinkIcon, SkipAllIcon, TransitionIcon } from "./Icons";
 import { Mark } from "./IndexTree";
@@ -260,14 +260,13 @@ function Around({ item, a }: { item: MusicItem; a: Record<string, Assignment> })
   );
 }
 
-/** What a transition or stinger plays now: the original, a replacement, a skip (silence the game moves straight on
-    from) or silence that keeps the original timing. */
+/** What a transition or stinger plays now: the original, a replacement, Skip or Mute. */
 export function PartState({ part, a }: { part: MusicPart; a: Record<string, Assignment> }) {
   if (!part.own.length) return <span className="pstate shared" data-tip={t`The audio is part of other music and changes with it`}>{t({ message: "with the music", comment: "What a transition or stinger plays now" })}</span>;
   const mine = part.own.filter((t) => a[t]);
   if (!mine.length) return <span className="pstate game">{t({ message: "original", comment: "What a transition or stinger plays now" })}</span>;
   if (mine.length < part.own.length) return <span className="pstate part">{t({ message: "partly replaced", comment: "What a transition or stinger plays now" })}</span>;
   if (!mine.every((t) => a[t].silence)) return <span className="pstate mine">{t({ message: "replaced", comment: "What a transition or stinger plays now" })}</span>;
-  return mine.every((t) => a[t].fit_timing) ? <span className="pstate skipped" data-tip={t`Silent, and the game moves straight on`}>{t({ message: "skipped", comment: "What a transition or stinger plays now" })}</span>
-    : <span className="pstate silent" data-tip={t`Silence for the length of the original`}>{t({ message: "silent", comment: "What a transition or stinger plays now" })}</span>;
+  return mine.every((t) => a[t].fit_timing) ? <span className="pstate skipped" data-tip={SILENCE_TIP.skip}>{t({ message: "skipped", comment: "What a transition or stinger plays now" })}</span>
+    : <span className="pstate silent" data-tip={SILENCE_TIP.mute}>{t({ message: "muted", comment: "What a transition or stinger plays now" })}</span>;
 }

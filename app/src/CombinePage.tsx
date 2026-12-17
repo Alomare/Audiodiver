@@ -265,10 +265,11 @@ export function CombinePage() {
 }
 
 /** A mod's options as a mod manager has them: each can be on or off, and one with choices of its own takes one.
-    Import Mod shows them too, with its own `help`. */
-export function Options({ mod, disabled, onChange, help }: {
+    Import Mod shows them too, with its own `help`. `whole`: every choice of an option comes in (Import Mod keeping
+    the options as groups), so there is no choice to pick. */
+export function Options({ mod, disabled, onChange, help, whole = false }: {
   mod: { scan: Pick<ModScan, "options">; picks: string[] }; disabled: boolean; onChange: (picks: string[]) => void;
-  help?: { tip: string; page: string };
+  help?: { tip: string; page: string }; whole?: boolean;
 }) {
   const { scan, picks } = mod;
   const h = help ?? { tip: t`The options of this mod that go into the combined mod. They start as the mod manager has them, or all on`, page: "combining-mods#combining-mods" };
@@ -286,7 +287,7 @@ export function Options({ mod, disabled, onChange, help }: {
                 onChange={(e) => onChange(e.target.checked ? [...without, o.sub.length ? o.sub[0].id : o.id] : without)} />
               <span>{o.name}</span>
             </label>
-            {o.sub.length > 0 && (
+            {o.sub.length > 0 && !whole && (
               <select value={chosen?.id ?? o.sub[0].id} disabled={disabled || !on} aria-label={t`${ph({ option: o.name })}: choice`}
                 onChange={(e) => onChange([...without, e.target.value])}>
                 {o.sub.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}

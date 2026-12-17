@@ -10,7 +10,7 @@ Audiodiver has the most information about music, but the Library contains all of
 
 Outside the music, the Index lists **sound sets**. A sound set holds the sounds of one weapon, stratagem, enemy, voice or type of planet, under the name players see in game.
 
-The sounds in a set are shown in groups. Each group is one sound and the **takes** it plays from. The game picks one take at random each time the sound plays. To replace a sound completely, give every take new audio, or the game still mixes in the originals. Files dropped on a group's line fill the takes in order. Right-click the line to fill, silence or clear all takes.
+The sounds in a set are shown in groups. Each group is one sound and the **takes** it plays from. The game picks one take at random each time the sound plays. To replace a sound completely, give every take new audio, or the game still mixes in the originals. Files dropped on a group's line fill the takes in order. Right-click the line to fill, mute or clear all takes.
 
 Most groups have only numbers as names, like *Sequence 1* and *Take 2* ([why this happens](wiki:game-audio)), so listen to tell them apart. ▶ on a group's line plays the first take. In a large set the groups start folded, and **Search sounds** finds a sound by a word or an ID. The same page explains the **Other Audio** and **No Audio in the Game Files** groups.
 

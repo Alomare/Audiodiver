@@ -4,8 +4,8 @@ import { Trans } from "@lingui/react/macro";
 import { call, fileUrl, fmtNumber, fmtTime, type Assignment, type Block, type Cue, type MusicItem, type Piece, type PlaylistMap, type PlayNode } from "./api";
 import { confirm } from "./Confirm";
 import { useContextMenu, type MenuEntry } from "./ContextMenu";
-import { audible, cuesTag, Linked, moreTag, PlayButton, playSlot, SILENCE_TIP } from "./CueView";
-import { AudioIcon, CollapseAllIcon, ExportIcon, InOrderIcon, NextEachIcon, PauseIcon, PencilIcon, RandomIcon, RepeatIcon, ShuffleIcon, SkipIcon, ThroughIcon } from "./Icons";
+import { audible, cuesTag, Linked, moreTag, PlayButton, playSlot, SILENCE_NAME, SILENCE_TIP } from "./CueView";
+import { AudioIcon, CollapseAllIcon, ExportIcon, InOrderIcon, NextEachIcon, PauseIcon, PencilIcon, RandomIcon, RepeatIcon, ShuffleIcon, SilenceIcon, SkipIcon, ThroughIcon } from "./Icons";
 import { ResetLevel } from "./Inspector";
 import { rangeVars } from "./range";
 import { keyLabel, useCommands, useKeymap } from "./keys";
@@ -904,7 +904,7 @@ function LayerCell({ source, label, a, name, marks, onPick, at }: Omit<Pickable,
     <span role="cell" className={`st-cell${a ? " mine" : ""}${sel ? " sel" : ""}`} data-tip={label || undefined}
       data-source={source} onClick={() => onPick(source)}>
       <PlayButton kind={audible(a) ? "project" : "vanilla"} source={source} label={name} small at={at(source)} onPlay={() => onPick(source)} />
-      <span className="st-cname">{a ? (a.silence ? t`Silence` : a.name) : t`Original`}</span>
+      <span className="st-cname">{a ? (a.silence ? SILENCE_NAME[a.fit_timing ? "skip" : "mute"] : a.name) : t`Original`}</span>
     </span>
   );
 }
@@ -947,7 +947,7 @@ function NewAudio({ source, a, name, at, onPick, children }: {
 
 /** A segment left free, one line of what a song or a playlist doesn't fill. It takes files with a click or a drop
     (several fill the free lines after it too), plays them and gives them up. `a`, when it has audio. An opening can
-    also be skipped (onSkip): silence, and the game moves straight on. */
+    also be skipped (onSkip): silence, and what comes next starts at once. */
 function FreeLine({ n, seg, map, cueId, source, a, tag, about, onFill, onClear, onSkip, ...pick }: Pickable & {
   n: number; seg: string; map: PlaylistMap; cueId: string; source: string | null; a?: Assignment; tag?: React.ReactNode; about?: string;
   onFill: (seg: string, files: string[]) => void; onClear: (seg: string) => void; onSkip?: (seg: string) => void;
@@ -957,14 +957,15 @@ function FreeLine({ n, seg, map, cueId, source, a, tag, about, onFill, onClear, 
   return (
     <SegLine n={n} seg={seg} map={map} source={source} a={a} tag={tag} {...pick}
       drop={source ? JSON.stringify({ kind: "segment", cue: cueId, seg }) : undefined}>
-      {source && a ? (a.silence ? <><span className="st-none st-silent" data-tip={a.fit_timing ? SILENCE_TIP.move : SILENCE_TIP.keep}>{t`Silence`}</span><span className="st-tools">{remove}</span></> : (
+      {source && a ? (a.silence ? <><span className="st-none st-silent" data-tip={SILENCE_TIP[a.fit_timing ? "skip" : "mute"]}>
+        {a.fit_timing ? <SkipIcon /> : <SilenceIcon />}{SILENCE_NAME[a.fit_timing ? "skip" : "mute"]}</span><span className="st-tools">{remove}</span></> : (
         <NewAudio source={source} a={a} name={a.name} at={pick.at(source)} onPick={() => pick.onPick(source)}>
           <span className="st-tools">{remove}</span>
         </NewAudio>
       )) : source ? (
         <>
           <button className="drop-hint" data-tip={about} onClick={(e) => { e.stopPropagation(); pick.onPick(source); choose(); }}>{t`Drop Audio or Choose a File`}</button>
-          {onSkip && <span className="st-tools"><button className="x" aria-label={t`Skip it`} data-tip={t`Skip it`} data-tip-more={SILENCE_TIP.move}
+          {onSkip && <span className="st-tools"><button className="x" aria-label={t`Skip it`} data-tip={t`Skip it`} data-tip-more={SILENCE_TIP.skip}
             onClick={(e) => { e.stopPropagation(); onSkip(seg); }}><SkipIcon /></button></span>}
         </>
       ) : <span className="st-none" data-tip={t`This segment holds no audio that can be replaced`}>{t`No slot for audio`}</span>}

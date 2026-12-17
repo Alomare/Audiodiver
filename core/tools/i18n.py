@@ -175,6 +175,10 @@ def collect_data() -> dict:
         add(c.get("slot"), f"catalog.json: name of each segment of {c.get('name', 'a cue')} "
                            "({n} counts from 1, {n0} from 0: keep them)", True)
         add(c.get("slot_first"), f"catalog.json: name of the first segment of {c.get('name', 'a cue')}", True)
+        for x in c.get("segments", []):
+            add(x, f"catalog.json: name of a segment of {c.get('name', 'a cue')}", True)
+        for x in c.get("layers", []):
+            add(x["name"], f"catalog.json: name of a layer of {c.get('name', 'a cue')}, on each slot of it", True)
 
     for name in ("notes.json", "exertions.json"):
         for g in load(name)["groups"]:

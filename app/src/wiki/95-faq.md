@@ -52,7 +52,7 @@ Set **Make-Up Gain** on the slot, in the details on the right. Several selected 
 
 ### How do I silence a sound or a piece of music?
 
-Right-click a slot and choose **Replace with Silence**. **Keep original duration** sets whether the game waits for the original length or moves on at once ([Silence](wiki:how-the-game-plays-music#silence)). A whole piece of music goes silent with **Silent** in the [Soundtrack](wiki:soundtrack#modes).
+Right-click a slot and choose **Mute** to keep the length of the original, or **Skip** to move on at once ([Silence](wiki:how-the-game-plays-music#silence)). A whole piece of music goes silent with **Silent** in the [Soundtrack](wiki:soundtrack#modes).
 
 ### Can I change subtitles and other text?
 

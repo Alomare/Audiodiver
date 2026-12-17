@@ -8,11 +8,21 @@ summary: A mod made with any tool, as a project to keep working on: the audio, t
 
 ## Options, name and folder
 
-1. Choose the options. A mod with options, such as a choice of voices or a version with subtitles, starts with the options the mod manager has on, or all of them. **What comes in** lists the patches those options deploy.
+1. Choose the options. A mod with options, such as a choice of voices or a version with subtitles, starts with the options the mod manager has on, or all of them. **What comes in** lists the patches those options deploy. With **Keep options as groups** on, the options become groups of [Options for Players](wiki:mod-options) (see below).
 2. Name the project and choose the folder. The project goes into a new folder there.
 3. **Keep mod ID** makes the builds of the project update this mod in the mod manager. Turn it off to install the builds beside the mod as another one ([Mod ID](wiki:build-and-install#mod-id)).
 4. **Use the icon of the mod** puts the image the mod manager shows on the project. Without it, the project has the default icon.
 5. Press **Create Project**. The project opens on the Audio tab when the import is done.
+
+## Options as groups
+
+**Keep options as groups** is on for mods with options. Each option ticked becomes a group of [Options for Players](wiki:mod-options), so the project builds a mod with the same choices:
+
+- An option with choices becomes a group with one option for each choice, all of them, whichever one is picked.
+- An option without choices becomes a group with one option, which players turn on or off.
+- A mod with a single option and no choices comes in as the base mod.
+
+Each option holds the audio that differs from the base mod, with the names, descriptions and images of the mod. Where two groups change the same sound, the first group keeps it. Added sounds and other sound settings go into the base mod, and so does the text. Groups with no audio are left out. The import lists each of these. Turn **Keep options as groups** off to bring in only the choices picked, as the base mod.
 
 ## What comes in
 

@@ -190,7 +190,7 @@ def test_the_options_chosen_change_the_patches_and_the_lines_of_text(session, mo
     assert [x["id"] for x in got["texts"]] == [mod.sub1, mod.name] and got["texts"][0]["mod"] == "{0.00->1.00}Changed."
     assert got["missing"] == 1 and got["others"] == []
     assert s.mod_preview(str(mod.zip), ["0.1"]) == {"parts": [f"Subtitles / Without Text · {AUDIO}"], "audio": 1,
-                                                    "texts": [], "missing": 0, "others": []}
+                                                    "texts": [], "missing": 0, "others": [], "groups": []}
     assert s.mod_preview(str(mod.zip), ["2"])["audio"] == 1  # no patch: the import says what is wrong with it
     assert s.mod_preview(str(mod.zip), [])["parts"] == []  # every option off: no patch right in the mod's folder
     with pytest.raises(EditorError, match="list of their IDs"):
@@ -265,6 +265,66 @@ def test_a_mod_goes_into_the_open_project_as_one_edit(session, mod, tmp_path):
         s.import_mod(str(mod.zip), ["0.1"], mode="merge")
     with pytest.raises(EditorError, match="No patch"):
         s.import_mod(str(mod.zip), [])
+
+
+@pytest.mark.game
+def test_a_mods_options_come_in_as_groups_of_options_for_players(session, tmp_path, no_library):
+    """Kept as they are, a mod's options are groups: an Option with SubOptions a group of them, one without a group of
+    one option. Each option holds what differs from the base mod; a sound an earlier group has stays there, and a
+    group with no audio is left out."""
+    s, ix = session, session.ix
+    (a, a_audio), (b, b_audio) = _voices(ix)
+    sub1, = _lines(s, SUBTITLES, 1)
+    files = {}
+    for folder, streams, tables in (("swap/a", {ix.stream_file(a): b_audio}, None),
+                                    ("swap/b", {ix.stream_file(b): a_audio}, None),
+                                    ("same", {ix.stream_file(a): b_audio}, None),
+                                    ("words", {}, {SUBTITLES: _table(s, SUBTITLES, {sub1: "{0.00->1.00}Words."})})):
+        made = _patch(tmp_path / "src" / folder / (AUDIO if streams else TEXTS), streams, tables)
+        for suffix in ("", ".stream"):
+            if Path(f"{made}{suffix}").is_file():
+                files[f"{folder}/{made.name}{suffix}"] = Path(f"{made}{suffix}").read_bytes()
+    manifest = {"Version": 1, "Guid": GUID, "Name": "Swaps", "IconPath": "icon.png", "Options": [
+        {"Name": "Swap", "Description": "Two voices.", "Image": "swap.png", "SubOptions": [
+            {"Name": "A Sounds Like B", "Description": "First.", "Include": ["swap/a"]},
+            {"Name": "B Sounds Like A", "Image": "swap.png", "Include": ["swap/b"]},
+            {"Name": "Nothing", "Include": []}]},
+        {"Name": "Same", "Include": ["same"]},
+        {"Name": "Words", "Include": ["words"]}]}
+    image = _png()
+    mod = _zip(tmp_path / "Swaps.zip", {**files, "swap.png": image, "icon.png": image}, manifest)
+
+    got = s.mod_preview(str(mod), ["0.0", "1", "2"], groups=True)  # every SubOption, whichever is picked
+    assert got["groups"] == [{"name": "Swap", "options": ["A Sounds Like B", "B Sounds Like A", "Nothing"]},
+                             {"name": "Same", "options": ["Same"]}, {"name": "Words", "options": ["Words"]}]
+    assert got["audio"] == 3 and [x["id"] for x in got["texts"]] == [sub1]
+    assert s.mod_preview(str(mod), ["2"], groups=True)["groups"] == []  # one Option without SubOptions: a base mod
+
+    j = _wait(s, s.import_mod(str(mod), ["0.1", "1", "2"], folder=str(no_library), groups=True))
+    assert j["state"] == "done", j["error"]
+    r, p = j["result"], s.project
+    assert r["texts"] == 1 and not p.replacements  # the text comes in; the audio is all in the options
+    assert r["left"] == ["Same: 1 sound that an earlier group changes too, left with that group",
+                         "Same: no audio that Audiodiver can bring in", "Words: no audio that Audiodiver can bring in"]
+    (g,) = p.groups
+    assert (g.id, g.name, g.description, g.image) == ("swap", "Swap", "Two voices.", "options/swap.png")
+    assert [(o.id, o.name, o.description, o.image) for o in g.options] == [
+        ("a_sounds_like_b", "A Sounds Like B", "First.", ""), ("b_sounds_like_a", "B Sounds Like A", "", "options/swap.png"),
+        ("nothing", "Nothing", "", "")]
+    first, second, nothing = g.options
+    assert set(map(s._target, first.slots)) == {a} and set(map(s._target, second.slots)) == {b} and nothing.empty()
+    assert all(x["audio"].startswith("audio/imported/") for x in first.slots.values())
+    assert (Path(r["folder"]) / "options" / "swap.png").read_bytes() == image
+    assert s.project_state()["problems"] == []
+
+    # into the open project: the groups go after its own, as one edit
+    s.new_project(tmp_path / "open.audi", "Open")
+    s.group_add("Mine")
+    j = _wait(s, s.import_mod(str(mod), ["0.0"], groups=True))
+    assert j["state"] == "done", j["error"]
+    assert [g.name for g in s.project.groups] == ["Mine", "Swap"] and s.project_state()["undo_label"] == "import"
+    s.undo()
+    assert [g.name for g in s.project.groups] == ["Mine"]
 
 
 @pytest.mark.game

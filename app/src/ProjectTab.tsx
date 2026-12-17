@@ -3,7 +3,7 @@ import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { call, fmtBytes, fmtWhen, iconUrl, nameProblem, type Icon, type IconFrame } from "./api";
 import { confirm } from "./Confirm";
-import { CloseIcon, FolderIcon, ImportIcon } from "./Icons";
+import { CloseIcon, FolderIcon, ImportIcon, LoadingIcon } from "./Icons";
 import { ModOptions } from "./ModOptions";
 import { NoProjectCard, Page, useDraft } from "./Page";
 import { copyText, fullPath, pickFolder, reveal } from "./platform";
@@ -92,7 +92,7 @@ const fileName = (path: string) => path.split(/[\\/]/).pop()!.replace(/\.audi$/i
     file stays). A row says when its file was last changed, or that it is gone or can't be read. Nothing shows until
     a project has been made or opened. */
 function RecentProjects() {
-  const { recent, actions } = useEditor();
+  const { recent, actions, opening } = useEditor();
   const [info, setInfo] = useState<Record<string, Info>>({});
   const [leaving, setLeaving] = useState<string[]>([]); // rows folding away after their ✕
   const forget = (path: string) => {
@@ -128,7 +128,8 @@ function RecentProjects() {
                 <span className="recent-path" data-tip={path} data-tip-clip>{path}</span>
               </button>
               <span className="recent-when" data-tip={missing ? t`Moved, renamed or deleted` : unreadable ? t`Not an Audiodiver project, or damaged` : undefined}>
-                {missing ? t`Not found` : unreadable ? t`Can't be read` : fmtWhen(i?.modified)}</span>
+                {opening === path ? <span className="recent-opening"><LoadingIcon /><Trans>Opening</Trans></span>
+                  : missing ? t`Not found` : unreadable ? t`Can't be read` : fmtWhen(i?.modified)}</span>
               <span className="recent-tools">
                 <button className="x" aria-label={t`Show ${name} in folder`} disabled={missing}
                   onClick={() => reveal(path)} data-tip={t`Show in folder`}><FolderIcon /></button>

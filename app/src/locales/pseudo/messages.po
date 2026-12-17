@@ -317,6 +317,14 @@ msgid "{count, plural, one {Every # minute} other {Every # minutes}}"
 msgstr ""
 
 #: src/CueView.tsx
+msgid "{count, plural, one {Mute (# Slot)} other {Mute (# Slots)}}"
+msgstr ""
+
+#: src/CueView.tsx
+msgid "{count, plural, one {Mute the # Take} other {Mute the # Takes}}"
+msgstr ""
+
+#: src/CueView.tsx
 msgid "{count, plural, one {New audio plays in every sound again, on the # slot here} other {New audio plays in every sound again, on the # slots here}}"
 msgstr ""
 
@@ -341,15 +349,11 @@ msgid "{count, plural, one {Replace in # Line} other {Replace in # Lines}}"
 msgstr ""
 
 #: src/CueView.tsx
-msgid "{count, plural, one {Replace the # Take with Silence} other {Replace the # Takes with Silence}}"
-msgstr ""
-
-#: src/CueView.tsx
-msgid "{count, plural, one {Replace with Silence (# Slot)} other {Replace with Silence (# Slots)}}"
-msgstr ""
-
-#: src/CueView.tsx
 msgid "{count, plural, one {replaced in another sound} other {replaced in # other sounds}}"
+msgstr ""
+
+#: src/CueView.tsx
+msgid "{count, plural, one {Skip (# Slot)} other {Skip (# Slots)}}"
 msgstr ""
 
 #: src/App.tsx
@@ -602,6 +606,10 @@ msgstr ""
 #. An empty cue point box: the point it stands for, in ms, from the original
 #: src/Inspector.tsx
 msgid "{ms} (original)"
+msgstr ""
+
+#: src/Inspector.tsx
+msgid "{mutable, plural, one {Mute # Slot} other {Mute # Slots}}"
 msgstr ""
 
 #: src/store.tsx
@@ -869,11 +877,11 @@ msgid "{shared, plural, one {Also in # other bank. New audio on these takes play
 msgstr ""
 
 #: src/Inspector.tsx
-msgid "{silenceable, plural, one {Replace # Slot with Silence} other {Replace # Slots with Silence}}"
+msgid "{silenced, plural, one {Silence in # slot} other {Silence in # slots}}"
 msgstr ""
 
 #: src/Inspector.tsx
-msgid "{silenced, plural, one {Silence in # slot} other {Silence in # slots}}"
+msgid "{skippable, plural, one {Skip # Slot} other {Skip # Slots}}"
 msgstr ""
 
 #: src/TextTools.tsx
@@ -1138,11 +1146,11 @@ msgid "**{what}** added to **{name}**"
 msgstr ""
 
 #: src/store.tsx
-msgid "**{what}** removed from **{name}**"
+msgid "**{what}** muted"
 msgstr ""
 
 #: src/store.tsx
-msgid "**{what}** replaced with silence"
+msgid "**{what}** removed from **{name}**"
 msgstr ""
 
 #: src/store.tsx
@@ -1806,12 +1814,16 @@ msgstr ""
 msgid "Alpha {n}"
 msgstr ""
 
+#: src/Inspector.tsx
+msgid "Already muted"
+msgstr ""
+
 #: src/exportList.ts
 msgid "Already on the export list"
 msgstr ""
 
 #: src/Inspector.tsx
-msgid "Already silent"
+msgid "Already skipped"
 msgstr ""
 
 #: src/CombinePage.tsx
@@ -2927,6 +2939,10 @@ msgstr ""
 msgid "Click to open it"
 msgstr ""
 
+#: src/CueView.tsx
+msgid "Click to replace with a file"
+msgstr ""
+
 #: src/Inspector.tsx
 msgid "Clip Sharing Mode"
 msgstr ""
@@ -3697,6 +3713,10 @@ msgstr ""
 #. Markdown. **Sequence 6** is the name the slot list shows for this sequence. ▶ is the play button.
 #: src/tutorials.ts
 msgid "Each line under **Sequence 6** is one take. Press ▶ on a few to hear them."
+msgstr ""
+
+#: src/ImportMod.tsx
+msgid "Each option comes in as a group of Options for Players, with every choice in it. Off, the choices picked come in as the base mod."
 msgstr ""
 
 #: src/SliceTool.tsx
@@ -5039,12 +5059,8 @@ msgstr ""
 msgid "Keep mod ID"
 msgstr ""
 
-#: src/Inspector.tsx
-msgid "Keep original duration"
-msgstr ""
-
-#: src/CueView.tsx
-msgid "Keep original duration, in the details, sets this"
+#: src/ImportMod.tsx
+msgid "Keep options as groups"
 msgstr ""
 
 #: src/CueView.tsx
@@ -5070,11 +5086,6 @@ msgstr ""
 
 #: src/PatchContentPage.tsx
 msgid "Keeps everything else as the mod has it: the banks, the other sounds, the options, files and ID."
-msgstr ""
-
-#. Tag on a slot replaced with silence: it stays silent as long as the original plays
-#: src/CueView.tsx
-msgid "keeps timing"
 msgstr ""
 
 #: src/RepatchPage.tsx
@@ -5725,11 +5736,6 @@ msgstr ""
 msgid "Moved, renamed or deleted"
 msgstr ""
 
-#. Tag on a slot replaced with silence: the game moves straight on
-#: src/CueView.tsx
-msgid "moves on"
-msgstr ""
-
 #: src/WaveEditor.tsx
 msgid "Moves the blocks of the layer back against each other, from the first. With blocks selected, on their layers"
 msgstr ""
@@ -5765,6 +5771,28 @@ msgstr ""
 
 #: src/content.ts
 msgid "Music notes"
+msgstr ""
+
+#. Silence in place of a slot's audio, for the length of the original
+#: src/CueView.tsx
+msgid "Mute"
+msgstr ""
+
+#: src/Inspector.tsx
+msgid "Mute All"
+msgstr ""
+
+#: src/keys.ts
+msgid "Mute the selected slots"
+msgstr ""
+
+#: src/tutorials.ts
+msgid "Mute them"
+msgstr ""
+
+#. What a transition or stinger plays now
+#: src/ItemHead.tsx
+msgid "muted"
 msgstr ""
 
 #. The file name offered for a new project, without the extension
@@ -6505,10 +6533,6 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: src/Inspector.tsx
-msgid "On: plays nothing for the length of the original, so the timing doesn't change. Off: plays nothing, and the game moves straight on."
-msgstr ""
-
 #: src/Soundtrack.tsx
 msgid "One at random"
 msgstr ""
@@ -6715,6 +6739,14 @@ msgstr ""
 msgid "Open the subtitle in the Text tab"
 msgstr ""
 
+#: src/ProjectTab.tsx
+msgid "Opening"
+msgstr ""
+
+#: src/Home.tsx
+msgid "Opening {name}"
+msgstr ""
+
 #: src/content.ts
 msgid "opening mods packed as .7z or .rar"
 msgstr ""
@@ -6759,6 +6791,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
+#: src/ImportMod.tsx
 #: src/ModOptions.tsx
 msgid "Options for Players"
 msgstr ""
@@ -7185,14 +7218,6 @@ msgid "Play New Audio"
 msgstr ""
 
 #: src/Inspector.tsx
-msgid "Play nothing here instead of the original"
-msgstr ""
-
-#: src/Inspector.tsx
-msgid "Play nothing in these slots"
-msgstr ""
-
-#: src/Inspector.tsx
 msgid "play or pause"
 msgstr ""
 
@@ -7347,11 +7372,11 @@ msgid "Plays for"
 msgstr ""
 
 #: src/CueView.tsx
-msgid "Plays nothing for the length of the original, so the timing doesn't change"
+msgid "Plays nothing for the length of the original"
 msgstr ""
 
 #: src/CueView.tsx
-msgid "Plays nothing, and the game moves straight on"
+msgid "Plays nothing, and what comes next starts at once"
 msgstr ""
 
 #: src/Soundtrack.tsx
@@ -7426,9 +7451,9 @@ msgstr ""
 msgid "Press **Choose One File for All**, and choose **shot.wav** in the folder that opens. The tutorial made it."
 msgstr ""
 
-#. Markdown. **Replace with Silence** is a button in the details panel, and the bold words must read as the translation of the button does.
+#. Markdown. **Mute All** is a button in the details panel, and the bold words must read as the translation of the button does.
 #: src/tutorials.ts
-msgid "Press **Replace with Silence** in the details panel."
+msgid "Press **Mute All** in the details panel."
 msgstr ""
 
 #: src/CueView.tsx
@@ -8013,16 +8038,8 @@ msgstr ""
 msgid "Replace the New Audio?"
 msgstr ""
 
-#: src/keys.ts
-msgid "Replace the selected slots with silence"
-msgstr ""
-
 #: src/tutorials.ts
 msgid "Replace the shot"
-msgstr ""
-
-#: src/CueView.tsx
-msgid "Replace the silence with a file"
 msgstr ""
 
 #: src/PatchContentPage.tsx
@@ -8064,15 +8081,6 @@ msgstr ""
 
 #: src/CueView.tsx
 msgid "Replace with Another File"
-msgstr ""
-
-#: src/tutorials.ts
-msgid "Replace with silence"
-msgstr ""
-
-#: src/CueView.tsx
-#: src/Inspector.tsx
-msgid "Replace with Silence"
 msgstr ""
 
 #. What a transition or stinger plays now
@@ -8707,48 +8715,20 @@ msgstr ""
 msgid "silence"
 msgstr ""
 
-#: src/CueView.tsx
 #: src/Inspector.tsx
-#: src/Library.tsx
 #: src/ModOptions.tsx
 #: src/PatchContentPage.tsx
-#: src/Soundtrack.tsx
 msgid "Silence"
-msgstr ""
-
-#: src/ItemHead.tsx
-msgid "Silence for the length of the original"
-msgstr ""
-
-#: src/Inspector.tsx
-msgid "Silence plays nothing in place of the original."
 msgstr ""
 
 #: src/tutorials.ts
 msgid "Silence the other layers"
 msgstr ""
 
-#: src/Timeline.tsx
-msgid "Silence: plays nothing for the length of the original, so the timing doesn't change"
-msgstr ""
-
-#: src/Timeline.tsx
-msgid "Silence: plays nothing, and the game moves straight on"
-msgstr ""
-
-#. What a transition or stinger plays now
-#: src/ItemHead.tsx
-msgid "silent"
-msgstr ""
-
 #. A way a piece of music plays: nothing plays
 #: src/Soundtrack.tsx
 #: src/store.tsx
 msgid "Silent"
-msgstr ""
-
-#: src/ItemHead.tsx
-msgid "Silent, and the game moves straight on"
 msgstr ""
 
 #: src/TextTab.tsx
@@ -8767,6 +8747,15 @@ msgstr ""
 #. Edit in Undo, Redo and History: transitions or stingers skipped
 #: src/store.tsx
 msgid "skip"
+msgstr ""
+
+#. Silence in place of a slot's audio: what comes next starts at once
+#: src/CueView.tsx
+msgid "Skip"
+msgstr ""
+
+#: src/Inspector.tsx
+msgid "Skip All"
 msgstr ""
 
 #: src/ItemHead.tsx
@@ -8789,6 +8778,14 @@ msgstr ""
 
 #: src/CueView.tsx
 msgid "Skip leaves them as they are"
+msgstr ""
+
+#: src/Inspector.tsx
+msgid "Skip plays nothing, and what comes next starts at once. Mute plays nothing for the length of the original."
+msgstr ""
+
+#: src/keys.ts
+msgid "Skip the selected slots"
 msgstr ""
 
 #: src/ItemHead.tsx
@@ -9773,7 +9770,7 @@ msgstr ""
 msgid "The original, louder or quieter, without new audio or a change to the mix. Added to the {gain} dB the game gives this sound."
 msgstr ""
 
-#. Goes into the quick note “**the other layers** replaced with silence”
+#. Goes into the quick note “**the other layers** muted”
 #: src/tutorials.ts
 msgid "the other layers"
 msgstr ""
@@ -10440,10 +10437,6 @@ msgstr ""
 
 #: src/ProjectTab.tsx
 msgid "Use Default Icon"
-msgstr ""
-
-#: src/Inspector.tsx
-msgid "Use Silence"
 msgstr ""
 
 #: src/WaveEditor.tsx

@@ -3979,7 +3979,7 @@ class Session:
         out.sort(key=lambda x: x["kind"] != "subtitles")  # stable: table and ID order stay within each kind
         return out, missing, unread
 
-    def _import_read(self, job, patches: list[Path], home: Path, made: list | None = None) -> SimpleNamespace:
+    def _import_read(self, job, patches: list[Path], home: Path, made: list | None = None, texts=True) -> SimpleNamespace:
         """Patches on disk, read in the order they apply for an import into the project in the folder home: the lines
         of the game text their string tables change (_mod_lines; of two tables with one ID, the later patch's), and
         what each patch that holds audio replaces, adds and sets, its audio decoded into
@@ -3987,7 +3987,8 @@ class Session:
         have the same name, so the name of the folder carries what is in them too (the same patch imported again
         uses the same folder). Returns reads (_patch_audio's answers), dirs (their folders), failed (why a patch's
         audio can't come in), lines, missing, others (files neither audio nor text: a project can't hold them).
-        made: gets the folders of audio this reading makes."""
+        made: gets the folders of audio this reading makes. texts False: the text is left unread (no lines, nothing
+        said about it)."""
         tables, others, holds = {}, 0, []
         for path in patches:
             try:
@@ -3997,7 +3998,7 @@ class Session:
                 audio, found, rest = True, {}, 0
             tables.update(found)
             others, holds = others + rest, [*holds, audio]
-        lines, missing, unread = self._mod_lines(tables) if tables else ([], 0, 0)
+        lines, missing, unread = self._mod_lines(tables) if tables and texts else ([], 0, 0)
         if lines:
             job.say(ntr("the mod changes {n} line of text", "the mod changes {n} lines of text", len(lines)).format(
                 n=len(lines)))
@@ -4050,6 +4051,104 @@ class Session:
             p.tabs = tab_list([*shown, "text"])
         return added
 
+    # what an option can't hold: an option's patches that set these go into the base mod
+    BASE_ONLY = ("additions", "settings", "imported_banks", "curves", "radio_off", "radio_quieter")
+
+    def _put_groups(self, p: Project, plan: list[dict], reads: list[list], f, left: list, copied: list) -> int:
+        """Puts a mod's options into a project as groups of Options for Players (combine.group_plan's plan, with
+        _import_read's reading of each option's patches in `reads`, in the same order): each option is the base mod
+        with its patches over it, kept as what differs from the base mod (options.diff_slot), slots and cue points.
+        What an option adds or sets besides that goes into the base mod, as do curves and the radio filter. A slot
+        an earlier group already has stays there; a group with nothing in it, or past the limits, is left out. Each
+        of these adds a line to `left`. Images the manifest names are copied into the project's folder (`copied`
+        gets each file made). Returns how many slots of added audio the options brought in."""
+        from . import options as op
+        from .arsenal import icon_png
+        home, key = p.path.parent, self._target
+        claimed = set(op.owned(p.groups, key))
+        taken, images, added = {g.id for g in p.groups}, {}, 0
+
+        def image(src: str) -> str:
+            """The project's name for an image of the mod ("" when it can't be read)."""
+            if not src:
+                return ""
+            if src not in images:
+                images[src] = ""
+                name, n = PurePosixPath(src).name, 2
+                to = home / "options" / name
+                while to.exists():
+                    to, n = to.with_name(f"{PurePosixPath(name).stem} {n}{PurePosixPath(name).suffix}"), n + 1
+                try:
+                    to.parent.mkdir(parents=True, exist_ok=True)
+                    to.write_bytes(f.read(src) or b"")
+                    copied.append(to)
+                    icon_png(to)
+                    images[src] = to.relative_to(home).as_posix()
+                except (OSError, ValueError):
+                    to.unlink(missing_ok=True)
+            return images[src]
+        for spec, oreads in zip(plan, reads):
+            gname = spec["name"][:op.NAME_MAX].strip() or tr("Group {n}").format(n=len(p.groups) + 1)
+            if len(p.groups) >= op.MAX_GROUPS:
+                left.append(tr("{group}: a mod can have up to {n} groups").format(group=gname, n=op.MAX_GROUPS))
+                continue
+            g = op.Group(op.slug(gname, taken, "group"), gname, spec["description"][:op.DESCRIPTION_MAX],
+                         image(spec["image"]))
+            mine, shared, moved = set(), 0, False
+            for ospec, read in zip(spec["options"], oreads):
+                oname = ospec["name"][:op.NAME_MAX].strip() or tr("Option {n}").format(n=len(g.options) + 1)
+                if len(g.options) >= op.MAX_OPTIONS:
+                    left.append(tr("{group} / {option}: a group can have up to {n} options").format(
+                        group=gname, option=oname, n=op.MAX_OPTIONS))
+                    continue
+                o = op.Option(op.slug(oname, {x.id for x in g.options} | {op.OFF}, "option"), oname,
+                              ospec["description"][:op.DESCRIPTION_MAX], image(ospec["image"]))
+                q, was = op.copy(p), op.copy(p)  # was: what the base mod holds, through the same copy
+                added += self._put_import(q, read, [])
+                self._tidy_cues(q)
+                base, now = op.records(was), op.records(q)
+                for t in sorted(set(base) | set(now)):
+                    d = op.diff_slot(base.get(t, {}), now.get(t, {}))
+                    if d is op.UNCHANGED:
+                        continue
+                    if key(t) in claimed:
+                        shared += 1
+                        continue
+                    o.slots[t] = d
+                    mine.add(key(t))
+                for seg in sorted(set(p.segment_overrides) | set(q.segment_overrides)):
+                    now_pts = q.segment_overrides.get(seg)
+                    if p.segment_overrides.get(seg) != now_pts and op.owner_of_cue(p.groups, seg) is None:
+                        o.cues[seg] = dict(now_pts or {})
+                # an added sound is the base mod's, and so is the audio it plays (without it, _tidy takes it away)
+                adds = {key(a.source) for a in q.additions} - {key(a.source) for a in was.additions}
+                for t in [t for t in o.slots if key(t) in adds]:
+                    op.apply_patch(p, t, o.slots.pop(t))
+                    mine.discard(key(t))
+                    moved = True
+                for k in self.BASE_ONLY:
+                    if getattr(q, k) != getattr(was, k):
+                        setattr(p, k, getattr(q, k))
+                        moved |= k in ("additions", "settings")  # the rest says nothing a player hears
+                g.options.append(o)
+            if shared:
+                left.append(ntr("{group}: {n} sound that an earlier group changes too, left with that group",
+                                "{group}: {n} sounds that an earlier group changes too, left with that group",
+                                shared).format(group=gname, n=shared))
+            if moved:
+                left.append(tr("{group}: the sounds and settings it adds went into the base mod").format(group=gname))
+            if all(o.empty() for o in g.options):
+                left.append(tr("{group}: no audio that Audiodiver can bring in").format(group=gname))
+                continue
+            claimed |= mine
+            taken.add(g.id)
+            p.groups.append(g)
+            for o in g.options:  # what an option replaces is listed too, so the Audio tab shows it
+                v = op.resolve(p, {g.id: o.id}, key)
+                self._cover(v)
+                p.library = v.library
+        return added
+
     def _import_result(self, read, added: int, lines, project: Path, folder: Path, left=()) -> dict:
         """What an import brought in, as its job's result: {project, imported (the game's sounds given new audio),
         added (the slots of audio the mod adds), skipped (sounds that couldn't be decoded), gains (slots given the
@@ -4082,32 +4181,42 @@ class Session:
                 "picks": cb.default_picks(opts, self._manager_recorded(f.source, opts)),
                 "folder": self.projects_folder()}
 
-    def _mod_parts(self, path, picks):
-        """(repatch.Found, the keys of the patches the picks deploy, in the order they apply) of a mod to import;
-        picks None: the choice mod_scan starts with."""
+    def _mod_parts(self, path, picks, groups=False):
+        """(repatch.Found, the keys of the patches the picks deploy, in the order they apply, the groups) of a mod to
+        import; picks None: the choice mod_scan starts with. groups: the mod's options are kept as groups of Options
+        for Players (combine.group_plan): the keys are the base mod's, then each option's, and the groups are
+        group_plan's ([] when the mod comes in as a base mod alone, and always without groups)."""
         from . import combine as cb
         f = self._scan(path)
         if picks is not None and (not isinstance(picks, list) or not all(isinstance(x, str) for x in picks)):
             raise EditorError("A mod's options are a list of their IDs")
+        if not isinstance(groups, bool):
+            raise EditorError("Keeping the options is on or off")
         opts = cb.options(f.manifest)
         if picks is None:
             picks = cb.default_picks(opts, self._manager_recorded(f.source, opts))
-        return f, cb.parts(f, opts, picks)
+        if not groups:
+            return f, cb.parts(f, opts, picks), []
+        base, plan = cb.group_plan(f, opts, picks)
+        keys = list(dict.fromkeys([*base, *(k for g in plan for o in g["options"] for k in o["keys"])]))
+        return f, keys, plan
 
-    def mod_preview(self, path, picks=None):
+    def mod_preview(self, path, picks=None, groups=False):
         """What importing a mod with these options brings in, read without decoding any audio: {parts (the patches
         the options deploy, in the order they apply, as "<option> · <file>"), audio (how many of them hold audio),
         texts (the lines of the game text the mod changes, as _mod_lines has them), missing (lines the game doesn't
-        have, left out), others (what the patches hold besides audio and text, which a project can't hold)}. A mod
-        made for an older game version carries the text of that version too, and nothing in the files tells those
-        lines from the mod's own: the window lists them to choose from (import_mod's texts)."""
+        have, left out), others (what the patches hold besides audio and text, which a project can't hold), groups
+        (with groups: the groups of Options for Players the import makes, [{name, options: [names]}])}. A mod made for
+        an older game version carries the text of that version too, and nothing in the files tells those lines from
+        the mod's own: the window lists them to choose from (import_mod's texts)."""
         self.require_game()
-        f, keys = self._mod_parts(path, picks)
+        f, keys, plan = self._mod_parts(path, picks, groups)
         labels = {k: pt.label for pt in f.patches for k in pt.keys}
         audio, tables, others = self._mod_contents(f, keys)
         lines, missing, unread = self._mod_lines(tables) if tables else ([], 0, 0)
         return {"parts": [" · ".join(x for x in (labels.get(k, ""), PurePosixPath(k).name) if x) for k in keys],
-                "audio": audio, "texts": lines, "missing": missing, "others": self._file_lines(0, others + unread)}
+                "audio": audio, "texts": lines, "missing": missing, "others": self._file_lines(0, others + unread),
+                "groups": [{"name": g["name"], "options": [o["name"] for o in g["options"]]} for g in plan]}
 
     def _mod_contents(self, f, keys) -> tuple[int, dict[int, bytes], int]:
         """(how many hold audio, {string table: the table's bytes}, how many other files) of a mod's patches (keys
@@ -4127,11 +4236,13 @@ class Session:
         return audio, tables, others
 
     def import_mod(self, path, picks=None, name="", folder="", texts=None, keep_id=True, icon=True, mode="add",
-                   tabs=None):
+                   tabs=None, groups=False):
         """Imports a mod (a .patch_N, a folder or a mod's ZIP) with the options picked (None: the choice mod_scan
         starts with), as a job: the audio of every patch the options deploy, in the order they apply (as
         import_patch brings it in), and the lines of the game text it changes as text edits (texts: [{table, id}]
-        of mod_preview's lines; None: all of them).
+        of mod_preview's lines; None: all of them). groups: the options picked keep the mod's structure, as groups of
+        Options for Players after the project's own (_put_groups), with every SubOption in them, and the lines of
+        text of all of them.
 
         folder: a new project, <folder>/<name>/<name>.audi by new_project's rules, with the mod's description, the
         mod ID of the manifest (keep_id; else a new one) and the manifest's icon image copied beside it (icon). It
@@ -4142,7 +4253,7 @@ class Session:
         from .arsenal import icon_png, name_problem
         import tempfile
         self.require_game()
-        f, keys = self._mod_parts(path, picks)
+        f, keys, plan = self._mod_parts(path, picks, groups)
         try:
             chosen = None if texts is None else {(int(x["table"]), int(x["id"])) for x in texts}
         except (TypeError, ValueError, KeyError, OverflowError):
@@ -4184,10 +4295,25 @@ class Session:
                         raise EditorError(tr("Can't make the folder {folder}: {why}").format(folder=home,
                                                                                             why=os_error(e))) from None
                 with tempfile.TemporaryDirectory(prefix="audiodiver-import-", ignore_cleanup_errors=True) as tmp:
-                    placed = [f.place(key, Path(tmp) / str(n)) for n, key in enumerate(keys)]
-                    read = self._import_read(job, placed, home, made)
-                lines = picked(read.lines)
-                self._something_in(read.reads, read.lines, lines, read.failed, f.source.name)
+                    placed = {key: f.place(key, Path(tmp) / str(n)) for n, key in enumerate(keys)}
+                    read = self._import_read(job, [placed[k] for k in (keys if not plan else [])], home, made)
+                    oreads = [[self._import_read(job, [placed[k] for k in o["keys"]], home, made, texts=False)
+                               for o in g["options"]] for g in plan]
+                every = read  # what came in, for the checks and the result: the base mod's and every option's
+                if plan:
+                    tables = self._mod_contents(f, keys)[1]
+                    found_lines, missing, unread = self._mod_lines(tables) if tables else ([], 0, 0)
+                    if found_lines:
+                        job.say(ntr("the mod changes {n} line of text", "the mod changes {n} lines of text",
+                                    len(found_lines)).format(n=len(found_lines)))
+                    flat = [r for g in oreads for r in g]
+                    every = SimpleNamespace(reads=read.reads + [x for r in flat for x in r.reads],
+                                            failed=read.failed + [x for r in flat for x in r.failed],
+                                            lines=found_lines, missing=missing,
+                                            others=read.others + sum(r.others for r in flat) + unread)
+                    read.lines = found_lines
+                lines = picked(every.lines)
+                self._something_in(every.reads, every.lines, lines, every.failed, f.source.name)
                 if not new:
                     if not self.project or self.project.path != audi:
                         raise EditorError(tr("Another project was opened during the import. Open this project again "
@@ -4197,9 +4323,10 @@ class Session:
                     def apply(proj):  # as import_patch
                         if mode == "replace":
                             self._without_audio(proj)
-                        count["added"] = self._put_import(proj, read, lines, tabs)
+                        count["added"] = self._put_import(proj, read, lines, tabs) + \
+                            self._put_groups(proj, plan, oreads, f, left, copied)
                     self._edit("import", apply)
-                    return self._import_result(read, count["added"], lines, audi, home)
+                    return self._import_result(every, count["added"], lines, audi, home, left)
                 p = Project(name=name, path=audi, library=[], tabs=tabs, description=f.description,
                             **({"guid": f.guid} if keep_id and f.guid else {}))
                 if icon and f.icon:  # beside the project file, under a plain name (any image of that name stays)
@@ -4216,7 +4343,7 @@ class Session:
                         to.unlink(missing_ok=True)
                         left.append(tr("the icon ({why})").format(why=os_error(e) if isinstance(e, OSError) else e))
                 with self.lock:
-                    added = self._put_import(p, read, lines)
+                    added = self._put_import(p, read, lines) + self._put_groups(p, plan, oreads, f, left, copied)
                     self._tidy(p)
                     self._tidy_cues(p)
                     self._cover(p)
@@ -4248,7 +4375,7 @@ class Session:
                 self.revision += 1
             save_settings(projects_folder=str(home.parent))  # the next new project is offered the same place
             job.say(tr("project {path}").format(path=audi))
-            return self._import_result(read, added, lines, audi, home, left)
+            return self._import_result(every, added, lines, audi, home, left)
         return self._start("import", run, title=name if new else f.name or f.source.name)
 
     # --- repatching (repatch.py): an existing mod rebuilt on the game as it is now

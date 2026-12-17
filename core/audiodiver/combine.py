@@ -56,16 +56,24 @@ def _folders(entry) -> list[str]:
         if isinstance(inc, list) else []
 
 
+def _text(entry: dict, key: str) -> str:
+    v = entry.get(key)
+    return v.strip() if isinstance(v, str) else ""
+
+
 def options(manifest: dict) -> list[dict]:
-    """A manifest's Options: [{id, name, folders, sub: [{id, name, folders}]}]. An Option's id is its place ("0"), a
-    SubOption's its Option's and its own ("1.0")."""
+    """A manifest's Options: [{id, name, description, image, folders, sub: [{id, name, description, image,
+    folders}]}]. An Option's id is its place ("0"), a SubOption's its Option's and its own ("1.0"). An image is as the
+    manifest names it, from the manifest's folder ("" without one)."""
     out = []
     for i, opt in enumerate(o for o in (manifest or {}).get("Options") or [] if isinstance(o, dict)):
         subs = [s for s in opt.get("SubOptions") or [] if isinstance(s, dict)]
-        out.append({"id": str(i), "name": str(opt.get("Name") or "").strip() or tr("Option {n}").format(n=i + 1),
+        out.append({"id": str(i), "name": _text(opt, "Name") or tr("Option {n}").format(n=i + 1),
+                    "description": _text(opt, "Description"), "image": _text(opt, "Image"),
                     "folders": _folders(opt),
                     "sub": [{"id": f"{i}.{k}",
-                             "name": str(s.get("Name") or "").strip() or tr("Choice {n}").format(n=k + 1),
+                             "name": _text(s, "Name") or tr("Choice {n}").format(n=k + 1),
+                             "description": _text(s, "Description"), "image": _text(s, "Image"),
                              "folders": _folders(s)} for k, s in enumerate(subs)]})
     return out
 
@@ -124,9 +132,23 @@ def parts(found, opts: list[dict], picks) -> list[str]:
     manifest: all its patches in the order the game loads them."""
     if not found.manifest_key:
         return sorted((k for p in found.patches for k in p.keys), key=_load_order)
+    on = chosen(opts, picks)
+    folders = []
+    for o in opts:
+        if on[o["id"]] is not None:
+            folders += o["folders"] + next((s["folders"] for s in o["sub"] if s["id"] == on[o["id"]]), [])
+    return _keys_in(_in_folder(found), folders or [""])
+
+
+def _base(found) -> str:
+    """The folder of a mod's manifest, lowercase ("" at the top)."""
     base = str(PurePosixPath(found.manifest_key).parent)
-    base = "" if base == "." else base.lower()
-    in_folder = {}  # a folder (as the manifest's Includes name it, from the mod's folder) -> its patches
+    return "" if base == "." else base.lower()
+
+
+def _in_folder(found) -> dict[str, list[str]]:
+    """{a folder, as a manifest's Includes name it (from the manifest's folder, lowercase): the patches right in it}."""
+    base, out = _base(found), {}
     for p in found.patches:
         folder = str(PurePosixPath(p.key).parent).lower()
         if not base:
@@ -137,14 +159,48 @@ def parts(found, opts: list[dict], picks) -> list[str]:
             inner = folder[len(base) + 1:]
         else:
             continue  # outside the mod's folder: Arsenal never sees it
-        in_folder.setdefault(inner, []).extend(p.keys)
-    on = chosen(opts, picks)
-    folders = []
-    for o in opts:
-        if on[o["id"]] is not None:
-            folders += o["folders"] + next((s["folders"] for s in o["sub"] if s["id"] == on[o["id"]]), [])
-    out = [k for f in folders or [""] for k in sorted(in_folder.get(f, []), key=lambda k: PurePosixPath(k).name)]
+        out.setdefault(inner, []).extend(p.keys)
+    return out
+
+
+def _keys_in(in_folder: dict, folders: list[str]) -> list[str]:
+    """The patches of these folders in the order they apply: a folder's by name, a folder named twice at its later
+    place."""
+    out = [k for f in folders for k in sorted(in_folder.get(f, []), key=lambda k: PurePosixPath(k).name)]
     return list(reversed(dict.fromkeys(reversed(out))))
+
+
+def group_plan(found, opts: list[dict], picks) -> tuple[list[str], list[dict]]:
+    """A mod's options as groups of Options for Players, for an import that keeps them: (the patches of the base mod,
+    [{name, description, image, options: [{name, description, image, keys}]}]) for the Options the picks turn on, in
+    the manifest's order. An Option with SubOptions is a group with an option for each of them, which deploys the
+    Option's own folders, then its own. An Option without SubOptions is a group with one option. A mod whose only Option
+    on has no SubOptions is all base mod, as is a mod without a manifest. Images are keys of the mod's files ("" when
+    the manifest names none, or one that isn't there)."""
+    if not found.manifest_key:
+        return parts(found, opts, picks), []
+    on = chosen(opts, picks)
+    ticked = [o for o in opts if on[o["id"]] is not None]
+    if not ticked:
+        return parts(found, opts, picks), []
+    in_folder = _in_folder(found)
+    if len(ticked) == 1 and not ticked[0]["sub"]:
+        return _keys_in(in_folder, ticked[0]["folders"]), []
+    base = _base(found)
+    names = {n.lower(): n for n in found.names}
+
+    def image(x: dict) -> str:
+        rel = x["image"].replace("\\", "/").strip("/")
+        return names.get(f"{base}/{rel}".lower() if base else rel.lower(), "") if rel else ""
+    groups = []
+    for o in ticked:
+        if o["sub"]:
+            choices = [{"name": s["name"], "description": s["description"], "image": image(s),
+                        "keys": _keys_in(in_folder, o["folders"] + s["folders"])} for s in o["sub"]]
+        else:
+            choices = [{"name": o["name"], "description": "", "image": image(o), "keys": _keys_in(in_folder, o["folders"])}]
+        groups.append({"name": o["name"], "description": o["description"], "image": image(o), "options": choices})
+    return [], groups
 
 
 # --- what a mod manager recorded as chosen

@@ -290,6 +290,9 @@ function useEditorState() {
   // the projects opened lately, newest first: the Home tab's list. Opening one puts it back on top, also after it
   // was taken off the list by hand.
   const [recent, setRecent] = useState<string[]>(recentProjects);
+  // the project being opened, while the core reads it: Home and the Project tab show it loading, and take no other
+  const [opening, setOpening] = useState<string | null>(null);
+  const openingRef = useRef<string | null>(null);
   /** Puts a project on top of the recent list; `replacing`: the path it had before a move, which leaves the list. */
   const remember = useCallback((path: string, replacing?: string) => {
     setRecent((list) => {
@@ -793,13 +796,19 @@ function useEditorState() {
     },
     /** Opens a project (asking which, without a path) and shows it in the Editor. A .audipack unpacks first. */
     async openProject(path?: string) {
+      if (openingRef.current) return; // one at a time: a second click while one loads does nothing
       path ??= (await platform.pickProjectToOpen(project?.path ?? recentProjects()[0])) ?? undefined;
-      if (!path) return;
+      if (!path || openingRef.current) return;
       if (/\.audipack$/i.test(path)) return openPack(path);
-      const p = await run<ProjectState>("project_open", { path });
-      if (p) {
-        applyProject(p); remember(p.path); tabs.go(tabs.work());
-        if (p.repairs.length) notify("info", repairNote(p), undefined, true); // a list to read: it waits for its ✕
+      openingRef.current = path; setOpening(path);
+      try {
+        const p = await run<ProjectState>("project_open", { path });
+        if (p) {
+          applyProject(p); remember(p.path); tabs.go(tabs.work());
+          if (p.repairs.length) notify("info", repairNote(p), undefined, true); // a list to read: it waits for its ✕
+        }
+      } finally {
+        openingRef.current = null; setOpening(null);
       }
     },
     /** Writes the open project's note on a thing (Notes.tsx); "" removes it. One step of Undo. True when the core
@@ -966,17 +975,18 @@ function useEditorState() {
         sources.forEach((s) => removing.delete(s));
       }
     },
-    /** Makes transitions or stingers play a short silence, so the game moves straight on. `what` names them. */
+    /** Skips transitions or stingers: a short silence, and what comes next starts at once. `what` names them. */
     async skip(sources: string[], what: string) {
       if (!needProject() || !sources.length) return;
       if (edited(await run<ProjectState>("skip", { sources }))) quick(t`**${what}** skipped`);
     },
-    /** Replaces slots with the built-in silence. keepTiming (Keep original duration, on by default): they stay silent
-        for as long as the original would play; otherwise the game moves straight on, as Skip does. */
+    /** Replaces slots with the built-in silence. keepTiming (Mute, the default): they stay silent for as long as the
+        original would play; otherwise (Skip) what comes next starts at once. */
     async silence(sources: string[], keepTiming = true, named?: string) {
       if (!needProject() || !sources.length) return;
       const slots = sources.length, what = named ?? plural(slots, { one: "# slot", other: "# slots" });
-      if (edited(await run<ProjectState>("silence", { sources, keep_timing: keepTiming }))) quick(t`**${what}** replaced with silence`);
+      if (edited(await run<ProjectState>("silence", { sources, keep_timing: keepTiming })))
+        quick(keepTiming ? t`**${what}** muted` : t`**${what}** skipped`);
     },
     /** Remembers these slots for pasting. One with new audio gives that; one without, or any with `original` (Copy
         Original Audio, or a copy from the Library, which shows the originals), gives the original audio. `names`: what
@@ -1434,9 +1444,9 @@ function useEditorState() {
   // one object while these stay the same: selecting a slot or opening an item (each tab's contexts, below) leaves it
   // as it is, so what reads only this isn't drawn again
   const shared = useMemo(() => ({
-    status, connectError, index, archives, itemIndex, project, recent, clip, notices, dismiss, notify, announce, toast, quick, jobs, revision,
+    status, connectError, index, archives, itemIndex, project, recent, opening, clip, notices, dismiss, notify, announce, toast, quick, jobs, revision,
     actions, run, scopes, resolveItem, goTo, openFound,
-  }), [status, connectError, index, archives, itemIndex, project, recent, clip, notices, dismiss, notify, announce, toast, quick, jobs, revision,
+  }), [status, connectError, index, archives, itemIndex, project, recent, opening, clip, notices, dismiss, notify, announce, toast, quick, jobs, revision,
     actions, run, scopes, resolveItem, goTo, openFound]);
   return { shared, browse: { library: lib, editor: ed } };
 }

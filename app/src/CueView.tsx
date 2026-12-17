@@ -5,7 +5,7 @@ import { andList, audioUrl, choosesReach, fmtDecimal, fmtNumber, fmtTime, isMusi
 import { useContextMenu, type MenuEntry } from "./ContextMenu";
 import { ExportListChip, ExportPanel, useExportName, type ExportTarget } from "./ExportDialog";
 import { addedNote, exportList } from "./exportList";
-import { ClearIcon, CollapseAllIcon, ExportIcon, FillIcon, IdIcon, LinkIcon, OnlyThisIcon, OrderIcon, PlayTogetherIcon, PlusIcon, SkipIcon, SliceIcon } from "./Icons";
+import { ClearIcon, CollapseAllIcon, ExportIcon, FillIcon, IdIcon, LinkIcon, OnlyThisIcon, OrderIcon, PlayTogetherIcon, PlusIcon, SilenceIcon, SkipIcon, SliceIcon } from "./Icons";
 import { Mark } from "./IndexTree";
 import { ItemActions, ItemHead, PartHead, partsFold, PartTabs } from "./ItemHead";
 import { keyHint, keyLabel, useCommands, useKeymap } from "./keys";
@@ -66,11 +66,20 @@ function NoteTags({ slot }: { slot: Slot }) {
   return <>{(slot.notes ?? []).map((n) => n.tag && <span key={n.tag} className={`tag${n.warn ? " warn" : ""}`} data-tip={n.text}>{n.tag}</span>)}</>;
 }
 
-/** What each kind of silence does: the slot row's tooltip and the choice in the details panel. */
+/** What each kind of silence does: the slot row's tooltip and the choice in the details panel. Skip is silence with
+    fit_timing (the game goes on at once), Mute silence without it (the original's length). */
 export const SILENCE_TIP = {
-  move: t`Plays nothing, and the game moves straight on`,
-  keep: t`Plays nothing for the length of the original, so the timing doesn't change`,
+  skip: t`Plays nothing, and what comes next starts at once`,
+  mute: t`Plays nothing for the length of the original`,
 };
+/** The two kinds of silence by name, on the slot row and in the details panel. */
+export const SILENCE_NAME = {
+  skip: t({ message: "Skip", comment: "Silence in place of a slot's audio: what comes next starts at once" }),
+  mute: t({ message: "Mute", comment: "Silence in place of a slot's audio, for the length of the original" }),
+};
+/** Which kind of silence a slot has: Skip with fit_timing, else Mute (and always Mute in Helldivers 1, where a silent
+    slot has no timing to choose). */
+export const silenceKind = (a: Assignment, hd1 = false): "skip" | "mute" => !hd1 && a.fit_timing ? "skip" : "mute";
 
 /** Whether a slot has new audio to listen to: a file that is there, not silence. */
 export const audible = (a?: Assignment) => !!a?.exists && !a.silence;
@@ -133,12 +142,6 @@ function textWidth(text: string, px: number, weight = 400) {
   return w;
 }
 const DROP_HINT = t`Drop Audio or Choose a File`;
-/** The words on the line of a slot replaced with silence, shown and measured (useMineWidth) alike. */
-const SILENT = {
-  name: t`Silence`,
-  move: t({ message: "moves on", comment: "Tag on a slot replaced with silence: the game moves straight on" }),
-  keep: t({ message: "keeps timing", comment: "Tag on a slot replaced with silence: it stays silent as long as the original plays" }),
-};
 /** The name of new audio whose file isn't there any more, shown and measured alike. */
 const missing = (name: string) => t`Missing: ${name}`;
 
@@ -164,7 +167,7 @@ function useMineWidth(all: Row[], assigned: Record<string, Assignment>, on: bool
       if (!a) continue;
       const len = a.duration_ms != null ? gap + textWidth(fmtTime(a.duration_ms), 13 * fs) : 0;
       const line = a.silence
-        ? play + gap + textWidth(SILENT.name, 14 * fs) + gap + 14 + textWidth(a.fit_timing ? SILENT.move : SILENT.keep, 12 * fs) + gap + x
+        ? play + gap + textWidth(SILENCE_NAME[silenceKind(a)], 14 * fs) + gap + x
         : play + gap + textWidth(a.exists ? a.name : missing(a.name), 14 * fs) + len + gap + gain + gap + x;
       w = Math.max(w, frame + 3 + line); // + the replaced line's left border
     }
@@ -362,6 +365,11 @@ function CueBody({ cue }: { cue: Cue }) {
       const targets = picks(selected).filter(usable).map((r) => r.slot.source);
       if (!editing() || !targets.length || !project) return false;
       actions.silence(targets, true);
+    },
+    skip: () => {
+      const targets = picks(selected).filter(usable).map((r) => r.slot.source);
+      if (!editing() || !targets.length || !project || project.game === "hd1") return false;
+      actions.silence(targets, false);
     },
     chooseFile: (e) => { // Enter on a button presses that button
       const i = pos();
@@ -609,8 +617,11 @@ function CueBody({ cue }: { cue: Cue }) {
         disabled: !project, run: () => actions.pasteSlots(pasteTargets(sel).length ? pasteTargets(sel) : [s], pasteSelection(sel).length ? pasteSelection(sel) : [s]) },
       { label: t`Move New Audio Up`, keys: keyLabel("moveUp"), disabled: sel.length > 1 || !project || !a, run: () => moveAudio(-1) },
       { label: t`Move New Audio Down`, keys: keyLabel("moveDown"), disabled: sel.length > 1 || !project || !a, run: () => moveAudio(1) },
-      { label: many ? plural(count, { one: "Replace with Silence (# Slot)", other: "Replace with Silence (# Slots)" }) : t`Replace with Silence`,
-        keys: keyLabel("silence"), disabled: !project || !silenceable.length || silenceable.every((x) => assigned[x]?.silence),
+      ...(project?.game === "hd1" ? [] : [{ label: many ? plural(count, { one: "Skip (# Slot)", other: "Skip (# Slots)" }) : SILENCE_NAME.skip,
+        keys: keyLabel("skip"), disabled: !project || !silenceable.length || silenceable.every((x) => assigned[x]?.silence && assigned[x].fit_timing),
+        run: () => actions.silence(silenceable, false, sel.length > 1 ? plural(usableCount, { one: "# slot", other: "# slots" }) : rowName(r)) } as MenuEntry]),
+      { label: many ? plural(count, { one: "Mute (# Slot)", other: "Mute (# Slots)" }) : SILENCE_NAME.mute,
+        keys: keyLabel("silence"), disabled: !project || !silenceable.length || silenceable.every((x) => assigned[x]?.silence && !assigned[x].fit_timing),
         run: () => actions.silence(silenceable, true, sel.length > 1 ? plural(usableCount, { one: "# slot", other: "# slots" }) : rowName(r)) },
       { label: many ? plural(count, { one: "Remove New Audio (# Slot)", other: "Remove New Audio (# Slots)" }) : t`Remove New Audio`,
         keys: keyLabel("remove"), disabled: !withAudio.length, run: () => actions.unassign(withAudio) },
@@ -670,7 +681,7 @@ function CueBody({ cue }: { cue: Cue }) {
         ...(readOnly ? [] : ["-",
           { label: plural(count, { one: "Choose Files for the # Take", other: "Choose Files for the # Takes" }), disabled: !project || !takes.length,
             run: async () => { const f = await pickAudio(true); if (f) actions.fillSources(takes, f, t`the takes of ${name}`); } },
-          { label: plural(count, { one: "Replace the # Take with Silence", other: "Replace the # Takes with Silence" }),
+          { label: plural(count, { one: "Mute the # Take", other: "Mute the # Takes" }),
             disabled: !project || !takes.length || takes.every((s) => assigned[s]?.silence), run: () => actions.silence(takes, true, name) },
           { label: plural(count, { one: "Remove New Audio from # Take", other: "Remove New Audio from # Takes" }),
             disabled: !replaced.length, run: () => actions.unassign(replaced) },
@@ -1237,11 +1248,9 @@ const SlotRow = memo(function SlotRow({ row, a, standIns, gain, selected, now, i
         <div className="slot-mine">
           {a?.silence ? (
             <>
-              <span className="silence-mark" aria-hidden />
-              <button className="file silent" data-tip={t`Replace the silence with a file`} data-tip-more={a.fit_timing ? SILENCE_TIP.move : SILENCE_TIP.keep}
-                onClick={(e) => { e.stopPropagation(); on.choose(slot.source); }} onDoubleClick={(e) => e.stopPropagation()}>{SILENT.name}</button>
-              <span className="tag" data-tip={a.fit_timing ? SILENCE_TIP.move : SILENCE_TIP.keep}
-                data-tip-more={t`Keep original duration, in the details, sets this`}>{a.fit_timing ? SILENT.move : SILENT.keep}</span>
+              <span className="silence-mark" aria-hidden>{silenceKind(a) === "skip" ? <SkipIcon /> : <SilenceIcon />}</span>
+              <button className="file silent" data-tip={SILENCE_TIP[silenceKind(a)]} data-tip-more={t`Click to replace with a file`}
+                onClick={(e) => { e.stopPropagation(); on.choose(slot.source); }} onDoubleClick={(e) => e.stopPropagation()}>{SILENCE_NAME[silenceKind(a)]}</button>
               <button className="x" aria-label={t`Remove the silence`} data-tip={t`Remove the silence`} data-tip-cmd="remove"
                 onClick={(e) => { e.stopPropagation(); on.remove(slot.source); }}>✕</button>
             </>

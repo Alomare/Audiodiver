@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@lingui/core/macro";
 import { audioUrl, type Cue, type Curve } from "./api";
-import { audible, rowName, rowsOf } from "./CueView";
+import { audible, rowName, rowsOf, SILENCE_NAME, SILENCE_TIP, silenceKind } from "./CueView";
 import { useLiveGain } from "./gain";
 import { throughHead, throughSeek, type Through } from "./PlayThrough";
 import { player, usePlayer, type PlayedAt } from "./player";
@@ -179,8 +179,7 @@ export function Timeline({ room, through, at, cue: given, source: picked }: {
                 <span className="tl-edit-col">{(!a || (audible(a) && a.exists)) && <EditButton original={false} onClick={() => setEditing("mine")} />}</span></span>
               <div className="tl-wave">
               {a?.silence ? (
-                <div className="wave placeholder">{a.fit_timing ? t`Silence: plays nothing, and the game moves straight on`
-                  : t`Silence: plays nothing for the length of the original, so the timing doesn't change`}</div>
+                <div className="wave placeholder">{`${SILENCE_NAME[silenceKind(a)]}: ${SILENCE_TIP[silenceKind(a)]}`}</div>
               ) : a?.exists ? (
                 <Waveform peaks={mine} {...view} tone="mine" markers={myMarkers} playheadMs={head(kMine, true, mine?.duration_ms)} gainDb={mineDb} curve={mineCurve} lines={lines}
                   activeFrom={hasCues ? entry : undefined} activeTo={hasCues ? exit : undefined}

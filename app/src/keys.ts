@@ -7,7 +7,7 @@ import { t } from "@lingui/core/macro";
 export type CommandId =
   | "playPause" | "stop" | "playGame" | "playMine" | "playTogether"
   | "selectPrev" | "selectNext" | "chooseFile" | "moveUp" | "moveDown" | "copy" | "paste" | "selectAll" | "remove"
-  | "silence"
+  | "skip" | "silence"
   | "search" | "back" | "forward"
   | "save" | "undo" | "redo" | "build" | "newProject" | "openProject" | "closeProject"
   | "tabHome" | "tabProject" | "tabLibrary" | "tabEditor" | "tabSoundtrack" | "tabText" | "tabBuild" | "tabTools"
@@ -47,7 +47,9 @@ export const COMMANDS: Command[] = [
   { id: "paste", group: t`Slots`, label: t`Paste into the selection`, keys: ["Ctrl+V"] },
   { id: "selectAll", group: t`Slots`, label: t`Select every slot`, keys: ["Ctrl+A"] },
   { id: "remove", group: t`Slots`, label: t`Remove the new audio from the selected slots`, keys: ["Delete", "Backspace"] },
-  { id: "silence", group: t`Slots`, label: t`Replace the selected slots with silence`, keys: [] },
+  { id: "skip", group: t`Slots`, label: t`Skip the selected slots`, keys: [] },
+  // the id predates the words: silence mutes
+  { id: "silence", group: t`Slots`, label: t`Mute the selected slots`, keys: [] },
 
   { id: "search", group: t`Finding audio`, label: t`Search`, keys: ["/", "Ctrl+F"], inputs: true },
   { id: "back", group: t`Finding audio`, label: t({ message: "Back", comment: "Shortcut: back to the item opened before, as in a browser" }), keys: ["Alt+ArrowLeft"] },

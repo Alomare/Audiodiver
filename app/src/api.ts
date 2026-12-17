@@ -99,7 +99,7 @@ export type Assignment = {
   target: string; audio: string; label: string; gain_db: number; fit_timing: boolean; exists: boolean;
   name: string; cues: string[];
   fade_in_ms: number; fade_out_ms: number; // fades baked into the new audio
-  silence: boolean; // plays the built-in silence: with fit_timing the game moves straight on, else it keeps its timing
+  silence: boolean; // plays the built-in silence: with fit_timing it is skipped (what comes next starts at once), else muted
   duration_ms: number | null; // how long it plays: its stretch of the file, after its delay
   file_ms?: number | null; // the file's length
   start_ms?: number; end_ms?: number; delay_ms?: number; // the stretch of the file that plays (end 0: to its end), and the silence before it

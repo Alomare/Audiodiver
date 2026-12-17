@@ -58,7 +58,7 @@ Most combat music starts each fight on a short opening, one segment from a group
 **One Song** and **Playlist** keep the openings, so a fight starts on an opening and the song or the playlist follows. To change what plays there:
 
 - In **One Song** and **Playlist**, the **Openings** list under the songs takes new audio. Click a line, or drop a file on it. Several files fill the openings after it too. ✕ puts the original back. A tag such as +1 cue means the same segment plays in other music, so the new audio plays there too.
-- The skip button on a line plays silence there, so the game moves straight on to the song ([Silence](wiki:how-the-game-plays-music#silence)).
+- The skip button on a line skips that opening, so the song starts at once ([Silence](wiki:how-the-game-plays-music#silence)).
 - For music in **Original**, untick the openings in the play order to leave them out, or use the **No Openings** template for the battle music of every enemy at once.
 
 ## Listening

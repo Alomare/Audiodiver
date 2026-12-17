@@ -109,8 +109,8 @@ def test_the_notes_on_clips_land_where_they_belong(session):
     never = [int(i) for g in groups if g.get("tag") == "never plays" for i in g["ids"]]
     assert len(never) == 3 and not any(cat.cm.by_source.get(i) for i in never)
     it = items(session)
-    labels = lambda iid: {sl["label"] for p in it[iid]["parts"] for sg in cat.cue(int(p["cue"]))["segments_detail"]
-                          for st in sg["stems"] for sl in st["slots"]}
+    labels = lambda iid: {sl["label"].split(" · ")[0] for p in it[iid]["parts"]  # "Stealth · Layer 1": the layer after it
+                          for sg in cat.cue(int(p["cue"]))["segments_detail"] for st in sg["stems"] for sl in st["slots"]}
     assert {"Stealth", "Calm", "Stinger Out of Nowhere"} <= labels("illuminate-rifts/exploring")
     assert {"Stealth", "Calm", "Downtime Music"} <= labels("automatons-2/exploring")
     for g in groups:

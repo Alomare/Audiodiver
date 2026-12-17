@@ -225,3 +225,49 @@ def test_a_segment_of_mirrored_tracks_is_laid_out_by_layer():
     stems = [{"slots": [shown(s, "Terminid Combat Music", "high")]} for s in (2, 1, 3, 4)]
     got = Catalog._layered(SimpleNamespace(name=lambda v: v), seg, stems, {1, 2, 3, 4})
     assert [sl["label"] for st in got for sl in st["slots"]] == ["Layer 1"] * 2 + ["Layer 2"] * 2
+
+
+def test_layers_whose_clips_share_one_label_are_numbered():
+    """The exploring music labels every layer "Terminid Combat Music": the plain track is Layer 1, and the tracks of
+    one switch are Layer 2, as they play in turn, in the order of the intensities. Labels that differ stay, and so
+    does a label from the notes on a clip, with the layer after it."""
+    from types import SimpleNamespace
+    from audiodiver.catalog import Catalog
+    levels = ["music_intensity_ambient", "music_intensity_low", "music_intensity_idle"]
+    me = SimpleNamespace(name=lambda v: v, _levels=levels, slot_labels=lambda sid: ["Terminid Combat Music"])
+    seg = {"stems": [{"track": 10, "switch_group": 7, "slots": [{"source": 5, "variant": "music_intensity_idle"}]},
+                     {"track": 11, "switch_group": 0, "slots": [{"source": 6, "variant": 0}]},
+                     {"track": 12, "switch_group": 7, "slots": [{"source": 5, "variant": "music_intensity_ambient"}]}]}
+    stems = lambda *labels: [{"track": str(t), "slots": [{"source": str(s), "label": l}]}  # noqa: E731
+                             for (t, s), l in zip(((10, 5), (11, 6), (12, 5)), labels)]
+    got = Catalog._numbered_layers(me, seg, stems(*["Terminid Combat Music"] * 3))
+    assert [(st["track"], st["slots"][0]["label"]) for st in got] == [("11", "Layer 1"), ("12", "Layer 2"), ("10", "Layer 2")]
+    noted = SimpleNamespace(name=lambda v: v, _levels=levels, slot_labels=lambda sid: [])
+    assert [st["slots"][0]["label"] for st in Catalog._numbered_layers(noted, seg, stems(*["Stealth"] * 3))] == \
+        ["Stealth · Layer 1", "Stealth · Layer 2", "Stealth · Layer 2"]
+    assert [st["slots"][0]["label"] for st in Catalog._numbered_layers(me, seg, stems("Lead", "Backing", "Pad"))] == \
+        ["Lead", "Backing", "Pad"]
+    one = {"stems": [st for st in seg["stems"] if st["switch_group"]]}  # one switch: one layer, told apart by the tags
+    alike = [st for st in stems(*["Calm"] * 3) if st["track"] != "11"]
+    assert [st["slots"][0]["label"] for st in Catalog._numbered_layers(me, one, alike)] == ["Calm", "Calm"]
+
+
+def test_the_catalog_can_name_a_cues_layers_by_their_clips():
+    """data/catalog.json "layers": each slot takes its layer's name, the layers in that order in every segment."""
+    from audiodiver.catalog import Catalog
+    layers = [{"name": "music", "slots": ["1", "4"]}, {"name": "white noise", "slots": ["2"]}]
+    stems = [{"slots": [{"source": s, "label": "Ship Ambience"}]} for s in ("2", "9", "1")]
+    got = Catalog._curated_layers(stems, layers)
+    assert [(st["slots"][0]["source"], st["slots"][0]["label"]) for st in got] == [
+        ("1", "Music"), ("2", "White Noise"), ("9", "Ship Ambience")]
+
+
+@pytest.mark.game
+def test_the_bridge_music_is_laid_out_by_layer(session):
+    for cue, themes in ((656887865, ["Theme A", "Theme B"]), (485167785, ["Travel to New Operation", "Theme B", "Theme A"])):
+        segs = session.cue(cue)["segments_detail"]
+        assert [s["name"] for s in segs] == themes
+        for s in segs[-2:]:
+            assert [sl["label"] for st in s["stems"] for sl in st["slots"]] == ["Music", "War Map Music", "White Noise"]
+    first = _music(session)["ship/first-load"]
+    assert [p["name"] for p in first["parts"]][-1] == "Destroyer View" and "ship/destroyer" not in _music(session)

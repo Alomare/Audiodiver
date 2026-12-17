@@ -2,9 +2,9 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { ph, plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { call, choosesReach, fmtDecimal, fmtTime, intlLocale, isMusic, shownId, type Assignment, type Place, type Slot } from "./api";
-import { rowsOf, type Row } from "./CueView";
+import { rowsOf, SILENCE_NAME, SILENCE_TIP, type Row } from "./CueView";
 import { liveGain } from "./gain";
-import { ClearIcon, FillIcon, FillPieceIcon, FolderIcon, ResetIcon, SilenceIcon } from "./Icons";
+import { ClearIcon, FillIcon, FillPieceIcon, FolderIcon, ResetIcon, SilenceIcon, SkipIcon } from "./Icons";
 import { keyLabel, useKeymap, type CommandId } from "./keys";
 import { sameSoundWarning, where } from "./music";
 import { nav } from "./nav";
@@ -143,15 +143,13 @@ function hint(ids: CommandId[], what: string) {
     menu); here is what it is, and for silence what it does to the timing. */
 function Replacement({ slot, a, music, what }: { slot: Slot; a?: Assignment; music: boolean; what: string }) {
   const { project, actions } = useEditor();
+  const hd1 = project?.game === "hd1";
   if (a?.silence) {
     return (
       <section className="insp-sec">
-        <h3><Trans>Silence</Trans> <Help tip={t`Silence plays nothing in place of the original.`} page="how-the-game-plays-music#silence" /></h3>
-        {project?.game !== "hd1" && <>
-        <label className="check">
-          <input type="checkbox" checked={!a.fit_timing} onChange={(e) => actions.update(slot.source, { fit_timing: !e.target.checked })} />
-          <span><Trans>Keep original duration</Trans> <Help tip={keepTip()} page="how-the-game-plays-music#silence" /></span>
-        </label>
+        <h3><Trans>Silence</Trans> <Help tip={silenceTip()} page="how-the-game-plays-music#silence" /></h3>
+        {!hd1 && <>
+        <SilenceKind skip={a.fit_timing} pick={(skip) => actions.update(slot.source, { fit_timing: skip })} />
         {!music && <p className="muted small"><Trans>Audiodiver also removes it from the mix.</Trans> <Help tip={t`A silenced sound no longer turns down the sounds around it.`} page="volume#the-game-s-hdr-mix" /></p>}
         </>}
       </section>
@@ -178,10 +176,24 @@ function Replacement({ slot, a, music, what }: { slot: Slot; a?: Assignment; mus
       <h3><Trans>Not replaced</Trans></h3>
       {usable && <p className="muted small">{choose ? t`Drop audio on the slot, or press ${choose} to choose a file.` : t`Drop audio on the slot.`}</p>}
       <div className="row-btns">
+        {!hd1 && <button className="btn" disabled={!usable} onClick={() => actions.silence([slot.source], false, what)} data-tip-cmd="skip"
+          data-tip={SILENCE_TIP.skip}><SkipIcon />{SILENCE_NAME.skip}</button>}
         <button className="btn" disabled={!usable} onClick={() => actions.silence([slot.source], true, what)} data-tip-cmd="silence"
-          data-tip={t`Play nothing here instead of the original`}><Trans>Use Silence</Trans></button>
+          data-tip={SILENCE_TIP.mute}><SilenceIcon />{SILENCE_NAME.mute}</button>
       </div>
     </section>
+  );
+}
+
+/** Skip or Mute for silent slots, as two radio buttons. `skip` null: some of each (several slots), neither is on. */
+function SilenceKind({ skip, pick }: { skip: boolean | null; pick: (skip: boolean) => void }) {
+  return (
+    <div className="segmented" role="radiogroup" aria-label={t`Silence`}>
+      {([true, false] as const).map((s) => (
+        <button key={String(s)} role="radio" aria-checked={skip === s} className={skip === s ? "on" : ""} data-tip={SILENCE_TIP[s ? "skip" : "mute"]}
+          onClick={() => { if (skip !== s) pick(s); }}>{s ? <SkipIcon /> : <SilenceIcon />}{SILENCE_NAME[s ? "skip" : "mute"]}</button>
+      ))}
+    </div>
   );
 }
 
@@ -423,9 +435,9 @@ const exitAt = (ms: number) => {
   return t({ message: `exit at ${time}`, comment: "Where the next music segment starts: the Exit cue point" });
 };
 
-/** What Keep original duration does, on and off (SILENCE_TIP in CueView says the same of one slot). */
-const keepTip = () =>
-  t`On: plays nothing for the length of the original, so the timing doesn't change. Off: plays nothing, and the game moves straight on.`;
+/** What Skip and Mute do (SILENCE_TIP in CueView says the same of each). */
+const silenceTip = () =>
+  t`Skip plays nothing, and what comes next starts at once. Mute plays nothing for the length of the original.`;
 
 /** A voice line's subtitle, opened in the Text tab: the one it says, or, where several subtitles have its words
     and its length doesn't tell them apart, all of them (core: library.py `subtitle`, editor.py text_alike). */
@@ -701,13 +713,14 @@ function Bulk({ rows, sources, usable }: { rows: Row[]; sources: string[]; usabl
   const files = mine.filter((s) => !a[s].silence), silent = mine.filter((s) => a[s].silence);
   const plain = usable.filter((s) => !a[s]), kept = project?.gains ?? {}; // the originals: their Make-Up Gain
   const cued = rows.filter((r) => r.seg.segment && a[r.slot.source] && !a[r.slot.source].silence); // music with new audio
-  const toSilence = usable.filter((s) => !a[s]?.silence);
+  const toSkip = usable.filter((s) => !(a[s]?.silence && a[s].fit_timing)), toMute = usable.filter((s) => !(a[s]?.silence && !a[s].fit_timing));
   const hd1 = project?.game === "hd1";
   const open = new Set(usable); // a lookup: a bank's Select All gives thousands
   const curved = rows.filter((r) => r.slot.curve && open.has(r.slot.source)).map((r) => r.slot.source);
   // the counts the messages below give
-  const count = sources.length, fillable = usable.length, silenceable = toSilence.length, withNew = files.length,
+  const count = sources.length, fillable = usable.length, skippable = toSkip.length, mutable = toMute.length, withNew = files.length,
     withOriginal = plain.length, silenced = silent.length, replaced = mine.length;
+  const skipAll = silent.every((s) => a[s].fit_timing), muteAll = silent.every((s) => !a[s].fit_timing);
   return (
     <aside className="inspector" aria-label={t`Details`}>
       <div className="insp-title"><h2>{plural(count, { one: "# slot selected", other: "# slots selected" })}</h2></div>
@@ -716,10 +729,14 @@ function Bulk({ rows, sources, usable }: { rows: Row[]; sources: string[]; usabl
           onClick={async () => { const f = (await pickAudio(false))?.[0]; if (f) actions.assignAll(usable, f); }}><FillIcon /><Trans>Choose One File for All</Trans></button>
         <button className="btn" disabled={!usable.length} data-tip={t`A file for each slot, in list order and file-name order`}
           onClick={async () => { const f = await pickAudio(true); if (f) actions.fillSources(usable, f, plural(fillable, { one: "# slot", other: "# slots" })); }}><FillPieceIcon /><Trans>Choose Files</Trans></button>
-        <button className="btn" disabled={!toSilence.length} onClick={() => actions.silence(toSilence, true)} data-tip-cmd="silence"
-          data-tip={toSilence.length ? t`Play nothing in these slots` : usable.length ? t`Already silent` : t`Never played, or do not touch`}>
-          <SilenceIcon />{toSilence.length > 0 && toSilence.length < sources.length
-            ? plural(silenceable, { one: "Replace # Slot with Silence", other: "Replace # Slots with Silence" }) : t`Replace with Silence`}</button>
+        {!hd1 && <button className="btn" disabled={!toSkip.length} onClick={() => actions.silence(toSkip, false)} data-tip-cmd="skip"
+          data-tip={toSkip.length ? SILENCE_TIP.skip : usable.length ? t`Already skipped` : t`Never played, or do not touch`}>
+          <SkipIcon />{toSkip.length > 0 && toSkip.length < sources.length
+            ? plural(skippable, { one: "Skip # Slot", other: "Skip # Slots" }) : t`Skip All`}</button>}
+        <button className="btn" disabled={!toMute.length} onClick={() => actions.silence(toMute, true)} data-tip-cmd="silence"
+          data-tip={toMute.length ? SILENCE_TIP.mute : usable.length ? t`Already muted` : t`Never played, or do not touch`}>
+          <SilenceIcon />{toMute.length > 0 && toMute.length < sources.length
+            ? plural(mutable, { one: "Mute # Slot", other: "Mute # Slots" }) : t`Mute All`}</button>
       </section>
       {!hd1 && <BulkReach rows={rows.filter((r) => open.has(r.slot.source))} />}
       {files.length > 0 ? (
@@ -737,13 +754,8 @@ function Bulk({ rows, sources, usable }: { rows: Row[]; sources: string[]; usabl
       {cued.length > 0 && <BulkMarkers rows={cued} partial={cued.length < sources.length} />}
       {silent.length > 0 && !hd1 && (
         <section className="insp-sec">
-          <h3>{plural(silenced, { one: "Silence in # slot", other: "Silence in # slots" })}</h3>
-          <label className="check">
-            <input type="checkbox" checked={silent.every((s) => !a[s].fit_timing)}
-              ref={(el) => { if (el) el.indeterminate = silent.some((s) => !a[s].fit_timing) && silent.some((s) => a[s].fit_timing); }}
-              onChange={(e) => actions.updateMany(silent, { fit_timing: !e.target.checked })} />
-            <span><Trans>Keep original duration</Trans> <Help tip={keepTip()} page="how-the-game-plays-music#silence" /></span>
-          </label>
+          <h3>{plural(silenced, { one: "Silence in # slot", other: "Silence in # slots" })} <Help tip={silenceTip()} page="how-the-game-plays-music#silence" /></h3>
+          <SilenceKind skip={skipAll ? true : muteAll ? false : null} pick={(skip) => actions.updateMany(silent, { fit_timing: skip })} />
         </section>
       )}
       {mine.length > 0 ? (

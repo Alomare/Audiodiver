@@ -392,9 +392,9 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color])
 .file { flex: 1; min-width: 0; font-size: calc(14px * var(--fs)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 button.file:hover:not(:disabled) { text-decoration: underline dotted; text-underline-offset: 3px; color: var(--text); }
 .file.missing { color: var(--red); }
-/* silence: a flat line where a file's play button would be */
-.silence-mark { position: relative; flex: none; width: calc(24px + 6px * var(--sp)); height: calc(24px + 6px * var(--sp)); border-radius: 50%; background: color-mix(in srgb, var(--accent-fg) 14%, transparent); }
-.silence-mark::after { content: ""; position: absolute; left: 28%; right: 28%; top: calc(50% - 1px); height: 2px; background: var(--accent-fg); }
+/* silence: the Skip or Mute icon on a round mark, where a file's play button would be */
+.silence-mark { flex: none; display: grid; place-items: center; width: calc(24px + 6px * var(--sp)); height: calc(24px + 6px * var(--sp)); border-radius: 50%;
+  color: var(--accent-fg); background: color-mix(in srgb, var(--accent-fg) 14%, transparent); font-size: calc(12px * var(--fs)); }
 .file.silent { flex: none; }
 .file.silent ~ .x { margin-left: auto; }
 .gain { flex: none; white-space: nowrap; font-size: calc(12px * var(--fs)); color: var(--accent-fg); font-weight: 500; }
@@ -772,6 +772,7 @@ input.hue-slider:disabled::-webkit-slider-thumb { cursor: default; }
 .segmented button { padding: calc(5px * var(--sp)) 0; color: var(--muted); border-radius: 1px; }
 .segmented button:hover { color: var(--text); }
 .segmented button.on { background: var(--accent); color: var(--accent-ink); }
+.segmented button:has(> .icon) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; } /* Skip and Mute */
 .size-slider { margin: 2px 0 0; }
 .size-ticks { display: flex; justify-content: space-between; margin: 0 -8px; } /* label centres sit under the slider's stops */
 .size-ticks button { width: 32px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--faint); font-size: 12px; white-space: nowrap; overflow: visible; }
@@ -1466,7 +1467,7 @@ kbd.none { color: var(--faint); font-weight: 400; }
 .menu-open-btn { flex: none; display: flex; align-items: stretch; font: inherit; font-stretch: inherit; letter-spacing: inherit; text-transform: inherit; }
 .menu-open-btn::after { content: ""; position: absolute; inset: 0; }
 .menu-open-btn:focus-visible { outline: none; } /* the strip shows it */
-.menu-recent { position: relative; z-index: 1; display: inline-flex; align-items: center; align-self: center; gap: 9px; min-width: 0; margin-right: 8px;
+.menu-recent { position: relative; z-index: 1; display: inline-flex; align-items: center; align-self: center; gap: 9px; min-width: 0; margin: 0 8px 0 auto;
   height: calc(32px * var(--fs)); padding: 0 12px 0 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 2px;
   font: 600 calc(13.5px * var(--fs)) var(--body); letter-spacing: normal; text-transform: none; color: var(--text);
   transition: border-color var(--t1), background-color var(--t1); }
@@ -1474,6 +1475,14 @@ kbd.none { color: var(--faint); font-weight: 400; }
 .menu-open:has(> .menu-recent:hover) { background: var(--raised); } /* the block lights up, the strip stays as it rests */
 .menu-open:has(> .menu-recent:hover) .menu-mark { color: var(--muted); background: var(--bg); }
 .menu-recent-icon { flex: none; width: calc(24px * var(--fs)); height: calc(24px * var(--fs)); }
+/* a project opening: arrows going round in place of the icon, the name pulsing, and no other click taken */
+.menu-open.opening, .menu-open.opening .menu-open-btn, .menu-recent[aria-disabled="true"] { cursor: progress; }
+.menu-recent-wait { display: grid; place-items: center; color: var(--second-fg); font-size: calc(15px * var(--fs)); }
+.menu-recent-wait .icon { display: block; animation: upd-spin 1.1s linear infinite; }
+.menu-recent.opening { border-color: var(--second-fg); }
+.menu-recent.opening .menu-recent-name { animation: pulse 1.6s var(--ease) infinite; }
+.recent-opening { display: inline-flex; align-items: center; gap: 6px; color: var(--second-fg); }
+.recent-opening .icon { animation: upd-spin 1.1s linear infinite; }
 .menu-recent-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-tools { margin-top: calc(32px * var(--sp)); }
 
@@ -1894,6 +1903,12 @@ kbd.none { color: var(--faint); font-weight: 400; }
 .imp-what { gap: 8px; }
 .imp-parts { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: calc(13px * var(--fs)); }
 .imp-parts li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the options as the groups they become: the group's name, then its options */
+.imp-options { display: flex; flex-direction: column; gap: 10px; }
+.imp-groups { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: calc(13px * var(--fs)); }
+.imp-groups li { display: flex; gap: 8px; min-width: 0; }
+.imp-groups b { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.imp-groups span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .imp-sum { margin: 0; font-size: calc(14px * var(--fs)); }
 .imp-left { list-style: none; margin: 0; padding: 0; color: var(--faint); font-size: calc(13px * var(--fs)); }
 /* the lines of text: the mod's above, the game's under it struck through; a line left out swaps the two */
@@ -2339,7 +2354,7 @@ kbd.none { color: var(--faint); font-weight: 400; }
 .st-lines.dragging .st-new:not(.lifting) { transition: transform var(--t2) var(--ease); }
 .st-new.lifting { position: relative; z-index: 4; box-shadow: 0 6px 18px var(--shadow); }
 .st-none { color: var(--faint); font-size: calc(13px * var(--fs)); }
-.st-none.st-silent { flex: 1; }
+.st-none.st-silent { flex: 1; display: inline-flex; align-items: center; gap: 6px; }
 .insp-filter, .insp-fade { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: calc(13px * var(--fs)); }
 .insp-filter > span:first-child, .insp-fade > span:first-child { flex: none; min-width: 5.5em; color: var(--muted); }
 .insp-filter .r-fader { flex: 1; min-width: 0; }

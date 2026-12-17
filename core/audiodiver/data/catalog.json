@@ -1,5 +1,5 @@
 {
-  "about": "Curated names for the All cues view of the music cue map (the Music view is named by music.json). Cue ids are Wwise object ids (playlists, segments). 'slot' names the cue's slots in play order ({n} = 1-based position, {n0} = 0-based).",
+  "about": "Curated names for the All cues view of the music cue map (the Music view is named by music.json). Cue ids are Wwise object ids (playlists, segments). 'slot' names the cue's slots in play order ({n} = 1-based position, {n0} = 0-based). 'segments' names the cue's segments one by one, in play order. 'layers' names the layers of the segments by the clips in them, in the order the rows show them.",
   "factions": {
     "music_enemy_bugs": "Terminids",
     "music_enemy_bugs_hiveworld": "Hive World",
@@ -46,23 +46,36 @@
       ],
       "name": "First Load #3 (Galactic Map View)"
     },
-    "485167785": {
+    "967132321": {
       "path": [
-        "Ship"
+        "Ship",
+        "First Load"
       ],
-      "name": "Bridge Music, After Travelling to an Operation"
+      "name": "First Load #4 (Destroyer View)"
     },
     "656887865": {
       "path": [
         "Ship"
       ],
-      "name": "Bridge Music (War Map)"
+      "name": "Bridge Music (War Map)",
+      "segments": ["Theme A", "Theme B"],
+      "layers": [
+        {"name": "Music", "slots": ["550785920", "715927769"]},
+        {"name": "War Map Music", "slots": ["717228633", "707857169"]},
+        {"name": "White Noise", "slots": ["154263432", "810189370"]}
+      ]
     },
-    "967132321": {
+    "485167785": {
       "path": [
         "Ship"
       ],
-      "name": "Destroyer View"
+      "name": "Bridge Music, After Travelling to an Operation",
+      "segments": ["Travel to New Operation", "Theme B", "Theme A"],
+      "layers": [
+        {"name": "Music", "slots": ["550785920", "715927769"]},
+        {"name": "War Map Music", "slots": ["717228633", "707857169"]},
+        {"name": "White Noise", "slots": ["154263432", "810189370"]}
+      ]
     },
     "139653327": {
       "path": [

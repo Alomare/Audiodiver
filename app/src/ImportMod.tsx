@@ -20,8 +20,9 @@ type Scan = {
 };
 /** A line of the game text that the mod changes (Session.mod_preview). */
 type Line = { table: string; id: number; kind: "subtitles" | "text"; language: string; game: string; mod: string };
-/** What the options picked bring in, read without decoding any audio (Session.mod_preview). */
-type Preview = { parts: string[]; audio: number; texts: Line[]; missing: number; others: string[] };
+/** What the options picked bring in, read without decoding any audio (Session.mod_preview), with the groups of Options
+    for Players they make when the options are kept as groups. */
+type Preview = { parts: string[]; audio: number; texts: Line[]; missing: number; others: string[]; groups: { name: string; options: string[] }[] };
 
 const keyOf = (l: Line) => `${l.table}:${l.id}`;
 const fileName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
@@ -54,6 +55,8 @@ function ImportMod({ path, into }: { path: string; into: boolean }) {
   const [mode, setMode] = useState<"add" | "replace">("add");
   const [noImage, setNoImage] = useState(false);
   const [sending, setSending] = useState(false);
+  const [asGroups, setAsGroups] = useState(true); // the options come in as groups of Options for Players
+  const groups = asGroups && !!scan?.options.length;
 
   useEffect(() => {
     let live = true;
@@ -67,11 +70,11 @@ function ImportMod({ path, into }: { path: string; into: boolean }) {
     if (!scan) return;
     let live = true;
     setPreview(null);
-    call<Preview>("mod_preview", { path, picks })
+    call<Preview>("mod_preview", { path, picks, groups })
       .then((p) => { if (live) { setPreview(p); setFailed(""); } })
       .catch((e) => { if (live) setFailed(e.message ?? String(e)); });
     return () => { live = false; };
-  }, [scan, path, picked]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [scan, path, picked, groups]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const another = async () => {
     const p = await pickMod(t`Choose a mod to import`);
@@ -93,8 +96,8 @@ function ImportMod({ path, into }: { path: string; into: boolean }) {
     setSending(true);
     const texts = chosen.map((l) => ({ table: l.table, id: l.id }));
     const ok = await actions.runImport(target
-      ? { path, picks, texts, mode: empty ? "add" : mode, tabs: settings.get().tabs }
-      : { path, picks, texts, name: name.trim(), folder, keep_id: keepId && !!scan.guid, icon: useIcon && scan.icon, tabs: settings.get().tabs });
+      ? { path, picks, texts, groups, mode: empty ? "add" : mode, tabs: settings.get().tabs }
+      : { path, picks, texts, groups, name: name.trim(), folder, keep_id: keepId && !!scan.guid, icon: useIcon && scan.icon, tabs: settings.get().tabs });
     setSending(false);
     if (ok) close();
   };
@@ -124,8 +127,12 @@ function ImportMod({ path, into }: { path: string; into: boolean }) {
           <div className="imp-body">
             <div className="imp-side">
               {scan && scan.options.length > 0 && (
-                <Options mod={{ scan, picks }} disabled={sending} onChange={setPicks}
-                  help={{ tip: t`The options of the mod that come in. They start as the mod manager has them, or all on`, page: "importing-mods#options-name-and-folder" }} />
+                <div className="imp-options">
+                  <Options mod={{ scan, picks }} disabled={sending} onChange={setPicks} whole={groups}
+                    help={{ tip: t`The options of the mod that come in. They start as the mod manager has them, or all on`, page: "importing-mods#options-name-and-folder" }} />
+                  <label className="check"><input type="checkbox" checked={asGroups} disabled={sending} onChange={(e) => setAsGroups(e.target.checked)} />
+                    <span><Trans>Keep options as groups</Trans> <Help tip={t`Each option comes in as a group of Options for Players, with every choice in it. Off, the choices picked come in as the base mod.`} page="importing-mods#options-as-groups" /></span></label>
+                </div>
               )}
               {target ? (!empty && (
                 <div className="field">
@@ -171,6 +178,14 @@ function ImportMod({ path, into }: { path: string; into: boolean }) {
                   <ul className="imp-parts">
                     {preview.parts.map((x) => <li key={x}>{x}</li>)}
                   </ul>
+                  {preview.groups.length > 0 && (
+                    <ul className="imp-groups" aria-label={t`Options for Players`}>
+                      {preview.groups.map((g, i) => (
+                        <li key={i}><b>{g.name}</b>
+                          {!(g.options.length === 1 && g.options[0] === g.name) && <span>{g.options.join(" · ")}</span>}</li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="imp-sum">
                     {total > 0
                       ? <Trans><Plural value={audio} _0="No audio" one="Audio from # patch" other="Audio from # patches" />, and <b>{kept}</b> of <Plural value={total} one="# line" other="# lines" /> of text.</Trans>

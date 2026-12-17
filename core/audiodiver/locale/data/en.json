@@ -1693,10 +1693,28 @@
  "Plays while the game stays on the title screen: an intro, then a loop.": [
   "music.json: description of Title Screen"
  ],
+ "Loading Into the Ship": [
+  "music.json: piece of music"
+ ],
+ "Plays once on loading into the ship. There are four intros, one per camera.": [
+  "music.json: description of Loading Into the Ship"
+ ],
+ "Hellpod View": [
+  "music.json: part of Loading Into the Ship"
+ ],
+ "Over the Shoulder": [
+  "music.json: part of Loading Into the Ship"
+ ],
+ "Galactic Map View": [
+  "music.json: part of Loading Into the Ship"
+ ],
+ "Destroyer View": [
+  "music.json: part of Loading Into the Ship"
+ ],
  "Bridge and War Map": [
   "music.json: piece of music"
  ],
- "Music at the galactic war map, in three layers that play together (music, war-map music and a white-noise bed). The second part opens with a short piece for travelling to an operation (also called 'Travel to New Operation'). The two parts share most of the audio.": [
+ "Music at the galactic war map, in three layers: the music, the war-map music and a white-noise bed. The second part opens with a short piece for travelling to an operation (also called 'Travel to New Operation'). The two parts share most of the audio.": [
   "music.json: description of Bridge and War Map"
  ],
  "On the Bridge": [
@@ -1727,28 +1745,6 @@
  ],
  "A stinger over the bridge music, linked to picking a loadout.": [
   "music.json: description of Loadout Background Stinger"
- ],
- "Loading Into the Ship": [
-  "music.json: piece of music"
- ],
- "Plays once on loading into the ship. There are three intros, one per camera.": [
-  "music.json: description of Loading Into the Ship"
- ],
- "Hellpod View": [
-  "music.json: part of Loading Into the Ship"
- ],
- "Over the Shoulder": [
-  "music.json: part of Loading Into the Ship"
- ],
- "Galactic Map View": [
-  "music.json: part of Loading Into the Ship"
- ],
- "Destroyer View": [
-  "music.json: piece of music",
-  "catalog.json: piece of music (a cue)"
- ],
- "Also called 'view destroyer cue'.": [
-  "music.json: description of Destroyer View"
  ],
  "Stepping Into the Hellpod": [
   "music.json: piece of music"
@@ -1956,11 +1952,40 @@
  "First Load #3 (Galactic Map View)": [
   "catalog.json: piece of music (a cue)"
  ],
- "Bridge Music, After Travelling to an Operation": [
+ "First Load #4 (Destroyer View)": [
   "catalog.json: piece of music (a cue)"
  ],
  "Bridge Music (War Map)": [
   "catalog.json: piece of music (a cue)"
+ ],
+ "Theme A": [
+  "catalog.json: name of a segment of Bridge Music (War Map)",
+  "catalog.json: name of a segment of Bridge Music, After Travelling to an Operation"
+ ],
+ "Theme B": [
+  "catalog.json: name of a segment of Bridge Music (War Map)",
+  "catalog.json: name of a segment of Bridge Music, After Travelling to an Operation"
+ ],
+ "Music": [
+  "catalog.json: name of a layer of Bridge Music (War Map), on each slot of it",
+  "catalog.json: name of a layer of Bridge Music, After Travelling to an Operation, on each slot of it"
+ ],
+ "War Map Music": [
+  "catalog.json: name of a layer of Bridge Music (War Map), on each slot of it",
+  "catalog.json: name of a layer of Bridge Music, After Travelling to an Operation, on each slot of it"
+ ],
+ "White Noise": [
+  "catalog.json: name of a layer of Bridge Music (War Map), on each slot of it",
+  "catalog.json: name of a layer of Bridge Music, After Travelling to an Operation, on each slot of it"
+ ],
+ "Bridge Music, After Travelling to an Operation": [
+  "catalog.json: piece of music (a cue)"
+ ],
+ "Travel to New Operation": [
+  "catalog.json: name of a segment of Bridge Music, After Travelling to an Operation",
+  "labels.json: name of a slot",
+  "labels.json: another name of a piece ('Also called …')",
+  "labels.json: name of a piece of music nothing else names"
  ],
  "Stinger over the war map music.": [
   "catalog.json: note on FTL Jump"
@@ -2114,7 +2139,7 @@
  "Supercruise": [
   "notes.json: label of a clip"
  ],
- "Plays 6 dB louder than the ship music after it, and replacements are unreliable. To skip it, use silence with Move straight on.": [
+ "Plays 6 dB louder than the ship music after it, and replacements are unreliable. To leave it out, use Skip.": [
   "notes.json: note on Supercruise"
  ],
  "The hellpod launches 7.867 s into this clip. Time the new audio to match.": [
@@ -3628,11 +3653,6 @@
  ],
  "Picking loadout #3": [
   "labels.json: name of a slot"
- ],
- "Travel to New Operation": [
-  "labels.json: name of a slot",
-  "labels.json: another name of a piece ('Also called …')",
-  "labels.json: name of a piece of music nothing else names"
  ],
  "Orbital thruster": [
   "labels.json: name of a slot",

@@ -43,7 +43,7 @@
      "ids": ["7066344", "503349157", "620751449", "60186208", "344441147", "520178865", "377579181", "30959060", "829210890", "43477761", "204655383", "13339250", "17614128", "177921915", "11548406", "239691109", "690090324", "600572807", "121946697", "327262047", "960642417", "978587086", "443241016", "776541198", "1040134259", "787263491", "652265066", "111922134", "115756295", "101058047", "152796320", "336286646", "533971440", "316351500", "501379016", "691994821", "253854239", "389574408", "715312852", "413939505", "292697948", "146257331", "368060267", "219940775", "796868985", "363872600", "573934302", "339954425", "900279792", "419438052", "853108591", "886663823", "769745969", "981146880", "706759095", "301110267", "1532915", "350888383"]},
     {"note": "Make-Up Gain has no effect here, so set the loudness in the file. Keep Fit timing on so the track takes the length of the new clip.", "warn": true,
      "ids": ["885012710", "30237293", "623009754", "312124169", "707004033", "198898715"]},
-    {"label": "Supercruise", "note": "Plays 6 dB louder than the ship music after it, and replacements are unreliable. To skip it, use silence with Move straight on.", "warn": true,
+    {"label": "Supercruise", "note": "Plays 6 dB louder than the ship music after it, and replacements are unreliable. To leave it out, use Skip.", "warn": true,
      "ids": ["369257816"]},
     {"note": "The hellpod launches 7.867 s into this clip. Time the new audio to match.",
      "ids": ["41628611"]},

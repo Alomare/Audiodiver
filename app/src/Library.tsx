@@ -4,7 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import { RESET_LAYOUT } from "./settings";
 import { call, canAdd, type ArchiveRow, type Place } from "./api";
 import { useContextMenu, type MenuEntry } from "./ContextMenu";
-import { PlayButton, playSlot } from "./CueView";
+import { PlayButton, playSlot, SILENCE_NAME } from "./CueView";
 import { addedNote, exportList, itemEntries } from "./exportList";
 import { Fold } from "./Fold";
 import { AddToggle, IndexTree } from "./IndexTree";
@@ -391,7 +391,7 @@ function OtherSounds() {
             const a = project!.assignments[sid];
             return (
               <button key={sid} className={`lib-cue${cueId === `sfx:${sid}` ? " active" : ""}`} style={{ paddingLeft: 26 }} onClick={() => openCue(`sfx:${sid}`, sid)}>
-                <span className="lib-cue-name">{a?.label || (a?.silence ? t`Silence` : sid)}</span>
+                <span className="lib-cue-name">{a?.label || (a?.silence ? SILENCE_NAME[a.fit_timing ? "skip" : "mute"] : sid)}</span>
                 <span className="lib-cue-meta"><span className="dur">{sid}</span></span>
               </button>
             );

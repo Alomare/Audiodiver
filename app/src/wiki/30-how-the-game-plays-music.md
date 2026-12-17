@@ -22,16 +22,18 @@ A slot with a condition, such as a biome, plays only when that condition is met.
 
 ## Transitions and stingers
 
-**Transitions** (↝) play between two pieces of music, for example from the ship music into the hellpod. A transition plays the original until it is replaced, so an original transition can end up between two pieces of new music. The Audio tab warns about this above the list and marks those transitions with **!**. **Skip** adds them to the project and replaces them with silence, so the game moves straight on.
+**Transitions** (↝) play between two pieces of music, for example from the ship music into the hellpod. A transition plays the original until it is replaced, so an original transition can end up between two pieces of new music. The Audio tab warns about this above the list and marks those transitions with **!**. **Skip** adds them to the project and skips them, so what comes next starts at once.
 
 **Stingers** (✦) play over the music at certain moments, like the fanfare when you complete a main objective.
 
 ## Silence
 
-Any slot can play silence in place of the original, without a file. Right-click the slot and choose **Replace with Silence**, or select it and press **Use Silence** in the details. **Keep original duration** in the details sets how the silence affects the timing:
+Any slot can play silence in place of the original, without a file. Right-click the slot and choose **Skip** or **Mute**, or select it and press one of them in the details. The two differ in timing:
 
-- On, which is the default, the slot stays silent for as long as the original would play, so the timing doesn't change. Use this to mute one layer of a piece, or to keep a pause from the original.
-- Off, the game continues to the next segment at once. **Skip** silences transitions and stingers this way.
+- **Mute** keeps the slot silent for as long as the original would play, so the timing doesn't change. Use it to mute one layer of a piece, or to keep a pause from the original.
+- **Skip** plays nothing, and what comes next starts at once. The skip buttons for transitions and stingers work this way.
+
+The details of a silent slot switch between the two.
 
 ✕ on the row removes the silence.
 

@@ -75,7 +75,7 @@ Every clip, sound, bank and cue has a number, and the game files use only these 
 | Project | The `.audi` file, which records what the mod works on and the assignments. |
 | Replaced | A slot that plays new audio, or silence, in place of the original. |
 | Segment | A stretch of music that plays as a unit. |
-| Silence, Skip | Replacing a slot with nothing. Skip does this to a transition so that the game moves straight on. |
+| Silence, Skip, Mute | Replacing a slot with nothing. After a skipped slot, what comes next starts at once. A muted slot stays silent for the length of the original. |
 | Slot | One place where a game clip plays. |
 | Sound | Something the game triggers. It plays one take each time. |
 | Sound set | The sounds of one thing, such as a weapon, an enemy or a voice. |

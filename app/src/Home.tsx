@@ -17,7 +17,7 @@ import { DEFAULT_SIZE, motionOn, useTheme, useThemeValue } from "./theme";
     a mod, and which one is loaded; below, Repatch and Combine. With no project open, the Project tab lists all the
     recent projects. Audiodiver Utils has no Home. */
 export function Home() {
-  const { project, actions, status } = useEditor();
+  const { project, actions, status, opening } = useEditor();
   const { homeTicker } = useSettings();
   const { mode } = useNav();
   const name = project?.name;
@@ -40,7 +40,7 @@ export function Home() {
           <nav className="home-menu" aria-label={t({ message: "Start", comment: "The menu on Home with New Project, Open Project and Import Mod" })}>
             <button className="menu-item hot" onClick={actions.newProject} data-tip={t`Start a mod`} data-tip-cmd="newProject">
               <span className="menu-label"><Trans>New Project</Trans></span><LevelMeter /></button>
-            <div className="menu-item menu-open">
+            <div className={`menu-item menu-open${opening ? " opening" : ""}`}>
               <button className="menu-open-btn" onClick={() => actions.openProject()} data-tip={t`Open a .audi project or a .audipack pack`} data-tip-cmd="openProject"
                 data-tip-more={t`A pack is a project and the files it uses, in one file`}><span className="menu-mark"><FolderIcon /></span><span className="menu-label"><Trans>Open Project</Trans></span></button>
               <Recent />
@@ -149,11 +149,13 @@ function GamePick() {
 type Info = { path: string; exists: boolean; readable: boolean; name: string; game: Mode; modified: number | null };
 const RECENT_ASKED = 8; // the last projects looked at, for one of the selected game that is still there
 
-/** The last project opened for the game selected (not the loaded one), inside Open project: the mod's icon and name,
-    and a click opens it. A project that is gone, can't be read or is for the other game gives way to the one before:
-    opening it would switch the game without saying so. The Project tab lists them all. */
+/** The last project opened for the game selected (not the loaded one), at the end of Open project: the mod's icon and
+    name, and a click opens it. A project that is gone, can't be read or is for the other game gives way to the one
+    before: opening it would switch the game without saying so. The Project tab lists them all. While a project opens
+    (this one, or one chosen with Open project), the block is that project, with arrows going round in place of the
+    icon. */
 function Recent() {
-  const { recent, project, actions } = useEditor();
+  const { recent, project, actions, opening } = useEditor();
   const { mode } = useNav();
   const paths = recent.filter((p) => p !== project?.path).slice(0, RECENT_ASKED);
   const key = paths.join("\n");
@@ -165,16 +167,19 @@ function Recent() {
     call<Info[]>("projects_info", { paths }).then((list) => { if (live) setInfo(Object.fromEntries(list.map((i) => [i.path, i]))); }).catch(() => {});
     return () => { live = false; };
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  const p = paths.find((x) => info[x]?.exists && info[x].readable && (info[x].game ?? "hd2") === mode);
+  const p = opening ?? paths.find((x) => info[x]?.exists && info[x].readable && (info[x].game ?? "hd2") === mode);
   if (!p) return null;
-  const name = info[p].name;
+  const name = info[p]?.name ?? p.split(/[\\/]/).pop()!.replace(/\.audi$/i, "");
+  const busy = opening === p;
   return (
-    <button className="menu-recent" onClick={() => actions.openProject(p)} data-tip={t`Open ${name}`} data-tip-more={p}>
+    <button className={`menu-recent${busy ? " opening" : ""}`} aria-busy={busy} aria-disabled={!!opening}
+      onClick={() => actions.openProject(p)} data-tip={busy ? t`Opening ${name}` : t`Open ${name}`} data-tip-more={p}>
       {/* a project whose image is gone keeps the space, so the name doesn't move */}
-      {noIcon === p ? <span className="menu-recent-icon" /> : (
-        <img className="menu-recent-icon" src={projectIconUrl(p, String(info[p].modified ?? 0))} alt="" draggable={false} onError={() => setNoIcon(p)} />
-      )}
-      <span className="menu-recent-name">{info[p].name}</span>
+      {busy ? <span className="menu-recent-icon menu-recent-wait" aria-hidden><LoadingIcon /></span>
+        : noIcon === p || !info[p] ? <span className="menu-recent-icon" /> : (
+          <img className="menu-recent-icon" src={projectIconUrl(p, String(info[p].modified ?? 0))} alt="" draggable={false} onError={() => setNoIcon(p)} />
+        )}
+      <span className="menu-recent-name">{name}</span>
     </button>
   );
 }

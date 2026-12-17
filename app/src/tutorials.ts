@@ -224,9 +224,9 @@ const liberator: Tutorial = {
       done: () => QUIET.every(ticked) && !touched(SHOT),
     },
     {
-      id: "silence", tab: "editor", title: t`Replace with silence`,
-      text: t({ message: "Press **Replace with Silence** in the details panel.",
-        comment: "Markdown. **Replace with Silence** is a button in the details panel, and the bold words must read as the translation of the button does." }),
+      id: "silence", tab: "editor", title: t`Mute them`,
+      text: t({ message: "Press **Mute All** in the details panel.",
+        comment: "Markdown. **Mute All** is a button in the details panel, and the bold words must read as the translation of the button does." }),
       target: details, room: () => [middle(), details()].filter((x): x is HTMLElement => !!x),
       done: (s) => replaced(s, found.quiet ?? []),
     },
@@ -250,7 +250,7 @@ const liberator: Tutorial = {
           const shots = await takes(kit, rest.map((x) => x.shot)), quiet = await takes(kit, rest.flatMap((x) => x.quiet));
           const echoes = await takes(kit, rest.map((x) => x.echo));
           await kit.assignAll(shots, shot);
-          await kit.silence(quiet, true, t({ message: "the other layers", comment: "Goes into the quick note “**the other layers** replaced with silence”" }));
+          await kit.silence(quiet, true, t({ message: "the other layers", comment: "Goes into the quick note “**the other layers** muted”" }));
           if (echoes.length) await kit.assignAll(echoes, echo);
           found.others = [...shots, ...quiet, ...echoes];
         },
