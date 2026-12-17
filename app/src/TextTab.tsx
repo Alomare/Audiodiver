@@ -63,6 +63,7 @@ export function TextTab({ hidden }: { hidden?: boolean }) {
   const [mine, setMine] = useState(false);
   const [data, setData] = useState<{ groups: TextGroup[]; lines: TextLine[] } | null>(null);
   const [error, setError] = useState("");
+  const [waiting, setWaiting] = useState(false); // the lines asked for aren't back yet: the list dims, or says so while empty
   const [only, setOnly] = useState<Shown | null>(asked);
   const [pick, setPick] = useState<{ table: string; id: number } | null>(asked && { table: "", id: asked.pick });
   const [open, setOpen] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem(OPEN_KEY) ?? "{}"); } catch { return {}; } });
@@ -97,11 +98,13 @@ export function TextTab({ hidden }: { hidden?: boolean }) {
     if (hidden && !data) return;
     let live = true;
     const later = setTimeout(() => {
+      setWaiting(true);
       call<{ groups: TextGroup[]; lines: TextLine[] }>("text_lines", { language: lang, query, reference: reference && reference !== lang ? reference : null })
         .then((f) => { if (live) { setData(f); setError(""); } })
-        .catch((e) => live && setError(e.message));
+        .catch((e) => live && setError(e.message))
+        .finally(() => live && setWaiting(false));
     }, query.trim() ? 220 : 0);
-    return () => { live = false; clearTimeout(later); };
+    return () => { live = false; clearTimeout(later); setWaiting(false); };
   }, [lang, query, reference, hidden]); // eslint-disable-line react-hooks/exhaustive-deps
   const lines = useMemo(() => {
     const mineNow = new Map(yours.map((y) => [`${y.table}:${y.id}`, y]));
@@ -265,7 +268,7 @@ export function TextTab({ hidden }: { hidden?: boolean }) {
             <button className="btn quiet small-btn" onClick={() => setTicked(new Set())}><Trans comment="Button of the Text tab: unticks the selected lines">Clear</Trans></button>
           </div>
         )}
-        <div className="lib-tree tx-list" ref={box}>
+        <div className={`lib-tree tx-list${waiting && data ? " tx-waiting" : ""}`} ref={box} aria-busy={waiting || undefined}>
           {only && (
             <div className="tx-only">
               <span>{only.note}</span>
@@ -273,7 +276,8 @@ export function TextTab({ hidden }: { hidden?: boolean }) {
             </div>
           )}
           {error && <p className="empty-note">{error}</p>}
-          {data && !list.length && <p className="empty-note tx-none">{mine
+          {!data && !error && <p className="empty-note"><Trans>Reading the lines…</Trans></p>}
+          {data && !waiting && !list.length && <p className="empty-note tx-none">{mine
             ? words ? t`No changed line has “${words}”.` : t`No line changed in this language yet.`
             : t`No line has “${words}”.`}</p>}
           <div ref={win.gap.top} style={{ height: win.before }} aria-hidden />

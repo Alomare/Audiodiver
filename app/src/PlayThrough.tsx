@@ -103,9 +103,9 @@ export function PlayThrough({ onThrough, onMark }: { onThrough?: (t: Through | n
       : t`The music with the original audio, segment by segment`;
     return (
       <button className={`play ${side === "game" ? "vanilla" : "project"} through-btn${on ? " playing" : ""}`} disabled={busy !== null || (side === "mine" && !changed)}
-        aria-label={on ? pause : name} data-tip={on ? pause : name} data-tip-more={about} onClick={() => start(side)}
+        aria-label={on ? pause : name} data-tip={on ? pause : name} data-tip-more={about} onClick={() => start(side)} aria-busy={busy === side || undefined}
         style={{ ["--progress" as any]: active?.side === side ? ms / active.duration_ms : 0 }}>
-        {busy === side ? <span aria-hidden>…</span> : on ? <PauseIcon /> : <ThroughIcon />}
+        {busy === side ? <span className="through-spin" aria-hidden /> : on ? <PauseIcon /> : <ThroughIcon />}
       </button>
     );
   };

@@ -355,9 +355,15 @@ function useEditorState() {
       a time, in the order they were made. The core answers each request on a thread of its own, so of two edits on
       their way at once, the earlier one could land last and win: quick taps on a slider lost a step that way. */
   const queue = useRef<Promise<unknown>>(Promise.resolve());
+  // while calls are on their way for longer than a moment (a big selection filled, a long undo), the window shows it
+  // (html.core-busy: a progress cursor and a bar along the top); quick ones never do
+  const inFlight = useRef(0), slowTimer = useRef(0);
   const run = useCallback(<T,>(method: string, args: Record<string, unknown> = {}): Promise<T | undefined> => {
+    if (inFlight.current++ === 0) slowTimer.current = window.setTimeout(() => document.documentElement.classList.add("core-busy"), 400);
     const answer = queue.current.then(async () => {
       try { return await call<T>(method, args); } catch (e: any) { notify("bad", e.message ?? String(e)); return undefined; }
+    }).finally(() => {
+      if (--inFlight.current === 0) { clearTimeout(slowTimer.current); document.documentElement.classList.remove("core-busy"); }
     });
     queue.current = answer;
     return answer;

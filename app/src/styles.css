@@ -510,6 +510,7 @@ input.hue-slider:disabled::-webkit-slider-thumb { cursor: default; }
 .markers label { font-size: calc(13px * var(--fs)); color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 .markers input[aria-invalid="true"] { border-color: var(--red); }
 .markers-more { margin: 8px 0 0; font-size: calc(13px * var(--fs)); }
+.markers ~ .insp-note { margin: 8px 0 0; }
 .insp-sec small.bad { color: var(--red); font-size: calc(12px * var(--fs)); }
 .insp-sec .cards { margin: 8px 0 10px; }
 .facts dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: calc(14px * var(--fs)); }
@@ -784,6 +785,9 @@ input.hue-slider:disabled::-webkit-slider-thumb { cursor: default; }
 /* ---------- play through and export */
 .through-btns { display: flex; align-items: center; gap: 6px; }
 .play.through-btn { width: calc(28px + 4px * var(--sp)); height: calc(28px + 4px * var(--sp)); font-size: 17px; }
+/* while the core mixes the play-through (a few seconds for long music): a spinner in the button's colour */
+.through-spin { width: 13px; height: 13px; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor;
+  border-radius: 50%; animation: upd-spin .8s linear infinite; }
 .through { order: 3; display: flex; align-items: center; gap: 6px; flex: 1 1 200px; min-width: 160px; margin-left: 6px; }
 .through-bar { position: relative; flex: 1; min-width: 80px; height: 14px; background: var(--bg); border: 1px solid var(--line-soft); cursor: pointer; }
 .through-fill { height: 100%; background: var(--steel); opacity: .85; }
@@ -1974,7 +1978,9 @@ kbd.none { color: var(--faint); font-weight: 400; }
 
 /* ---------- the Text tab (TextTab.tsx): the game's lines on the left, the one being changed in the middle */
 .text-tab .lib-search select { flex: 0 0 auto; max-width: 42%; }
-.tx-list { padding: 0; }
+.tx-list { padding: 0; transition: opacity .12s; }
+/* other lines on the way (a language, a search): the old ones dim, after a moment so a quick answer doesn't flicker */
+.tx-list.tx-waiting { opacity: .5; transition: opacity .2s .15s; }
 .tx-list .empty-note p { margin: 0 0 8px; }
 .tx-only { display: flex; align-items: flex-start; gap: 8px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: calc(13px * var(--fs)); }
 .tx-only span { flex: 1; padding-top: 3px; }
@@ -2192,6 +2198,13 @@ kbd.none { color: var(--faint); font-weight: 400; }
 .upd-bang { font-weight: 700; font-size: calc(17px * var(--fs)); line-height: 1; }
 .upd-spin { width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent-fg); border-radius: 50%; animation: upd-spin .8s linear infinite; }
 @keyframes upd-spin { to { transform: rotate(360deg); } }
+/* an edit the core takes a while over (store.tsx run): a progress cursor, and a short bar running along the top of
+   the window; with motion off, the bar stands still across the width */
+html.core-busy, html.core-busy * { cursor: progress !important; }
+html.core-busy body::after { content: ""; position: fixed; z-index: 10000; top: 0; left: 0; width: 30%; height: 2px;
+  background: var(--accent-fg); pointer-events: none; animation: core-busy 1.1s ease-in-out infinite; }
+:root[data-motion="off"].core-busy body::after { width: 100%; opacity: .6; }
+@keyframes core-busy { from { transform: translateX(-100%); } to { transform: translateX(333%); } }
 .upd-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .upd-text b { font-size: calc(16px * var(--fs)); font-weight: 600; }
 .upd-text span { color: var(--muted); font-size: calc(13px * var(--fs)); }
