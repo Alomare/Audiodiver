@@ -472,12 +472,13 @@ REP_DEFAULTS = {"gain_db": 0.0, "fade_in_ms": 0.0, "fade_out_ms": 0.0, "start_ms
 
 
 def _audio_shown(rec: dict):
-    """What a slot plays, to show: None (the original), {"silence": True}, {"blocks": n} (edited in the Waveform
-    Editor) or {"file": its name}."""
+    """What a slot plays, to show: None (the original), {"silence": "skip"} or {"silence": "mute"} (Fit timing on: what
+    comes next starts at once; off: silent for the length of the original), {"blocks": n} (edited in the Waveform
+    Editor) or {"file": the file's name}."""
     if "audio" not in rec:
         return None
     if rec.get("silence"):
-        return {"silence": True}
+        return {"silence": "skip" if rec.get("fit_timing", True) else "mute"}
     if rec.get("blocks"):
         return {"blocks": len(rec["blocks"])}
     return {"file": re.split(r"[\\/]", rec["audio"])[-1]}
@@ -505,6 +506,8 @@ def changes(p, g: Group, o: Option, key=None) -> list[dict]:
         for k in SHOWN_KEYS:
             if k in REP_KEYS and not ("audio" in b and "audio" in m) and not (k == "gain_db" and "audio" in m):
                 continue  # only one of them plays new audio: what it plays says it (and the new audio's gain)
+            if k == "fit_timing" and (b.get("silence") or m.get("silence")):
+                continue  # for silence, Skip or Mute: the audio row says which
             if (x := _shown(b, k)) != (y := _shown(m, k)):
                 fields.append({"key": k, "base": x if "audio" in b or k not in REP_KEYS else None, "option": y})
         out.append({"slot": t, "fields": fields})

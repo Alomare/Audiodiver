@@ -266,6 +266,13 @@ def test_changes_list_what_an_option_does_and_each_can_be_undone(tmp_path):
     s.option_pick()
     by = {r["source"]: r["fields"] for r in s.option_changes(gid, "option_1")["slots"]}
     assert by["1234"] == [{"key": "audio", "base": {"file": "a.wav"}, "option": None}]
+    # silence says Skip or Mute, and Fit Timing isn't a row of its own for it
+    s.silence([1234], keep_timing=True)
+    s.option_pick(gid, "option_1")
+    s.skip([1234])
+    s.option_pick()
+    by = {r["source"]: r["fields"] for r in s.option_changes(gid, "option_1")["slots"]}
+    assert by["1234"] == [{"key": "audio", "base": {"silence": "mute"}, "option": {"silence": "skip"}}]
     p = s.project
     p.groups[0].options[0].cues[77] = {"exit_marker": 900.0}
     seg = s.option_changes(gid, "option_1")["segments"]

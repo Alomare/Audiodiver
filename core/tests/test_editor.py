@@ -805,6 +805,22 @@ def test_a_sliced_song_goes_to_the_slots_given(game_session, tmp_path):
 
 
 @pytest.mark.game
+def test_a_sliced_song_mutes_the_layers_that_play_with_it(game_session, tmp_path):
+    """The bridge music: a song cut into the Music layer mutes the war-map music and the white noise that play with
+    it (their timing kept), so it plays alone; the two of them take turns, so they are one layer."""
+    s = game_session
+    s.new_project(tmp_path / "b.audi", "B")
+    segs = s.cue(656887865)["segments_detail"]
+    assert {sl["label"]: sl.get("layer") for st in segs[0]["stems"] for sl in st["slots"]} == {
+        "Music": 0, "War Map Music": 1, "White Noise": 1}
+    music = [st["slots"][0]["source"] for seg in segs for st in seg["stems"] if st["slots"][0]["label"] == "Music"]
+    st = s.slice_fill(656887865, str(_tone(tmp_path / "song.wav", 1.0)), [0, 400, 1000], sources=music)
+    others = [sl["source"] for seg in segs for st in seg["stems"] for sl in st["slots"] if sl["label"] != "Music"]
+    assert all(st["assignments"][m]["name"].endswith("song.wav") for m in music)
+    assert all(st["assignments"][o]["silence"] and not st["assignments"][o]["fit_timing"] for o in others)
+
+
+@pytest.mark.game
 def test_cue_points_go_to_every_segment_that_plays_the_file(game_session, tmp_path):
     """One song in many slots (Lytatroan's request): a segment's cue points go to the other segments that play the
     same file, or come off them where the segment has none; a segment with another file keeps its own."""

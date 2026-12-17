@@ -37,7 +37,7 @@ Undo takes back a whole template. A template that finds nothing to change says s
 
 ## One song
 
-**Choose a Song** opens the slice tool with the segments the song fills. A song dropped on the page opens it too. Cut it into as many pieces as you like, up to one per segment. Each piece goes whole into one segment. The first layer gets the piece and the other layers play silence. In the Extraction music, the first layer at low intensity and the first at high intensity both get it.
+**Choose a Song** opens the slice tool with the segments the song fills. A song dropped on the page opens it too. Cut it into as many pieces as you like, up to one per segment. Each piece goes whole into one segment. The first layer gets the piece and the other layers are muted. In the Extraction music, the first layer at low intensity and the first at high intensity both get it.
 
 The list goes on past the last piece with the segments the song doesn't reach. A file on one of them plays after the song, and stays there if you cut the song again, unless a new piece lands on that segment.
 

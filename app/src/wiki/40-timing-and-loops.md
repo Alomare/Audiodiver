@@ -6,7 +6,7 @@ summary: How the game moves from one segment to the next, how to make new music 
 
 ## Fitting the timing to the new audio
 
-**Fit timing to the new audio** is on by default for every replaced slot. The segment takes the length of the new clip, and the *Exit* point moves to the end of the clip. The next segment starts when the clip finishes.
+**Fit timing to the new audio** is on by default for every replaced slot. The segment takes the length of the new clip, and the *Exit* point moves to the end of the clip. The next segment starts when the clip finishes. In a segment with several slots, the segment takes the length of the longest new clip.
 
 Turn the option off only when the clip has to follow the original timing, such as a short sting placed inside a longer segment.
 
@@ -18,6 +18,8 @@ The waveforms under the slots show the original above the replacement, on the sa
 - **Exit** is where the next segment starts. Audio after the Exit rings out over the next segment.
 
 Drag the Exit on the replacement to move the hand-over. To undo, drag it back: let go near the automatic position and it snaps onto it. The details show the same values in milliseconds under **Cue points**.
+
+Cue points belong to the segment, not to a slot: the game keeps one Entry and one Exit for each segment. Every slot in a segment shares them, whether the slots are layers that play together or takes that play in turn, like the four takes of the FTL Jump. Moving the Exit on one slot moves it on all of them. A shorter take is silent from the end of the clip until the Exit, and the waveforms of a segment share one time scale, so the Exit shows on every take.
 
 When one file plays in several segments, **Apply to â€¦ more segments with this file** under **Cue points** gives all of them the cue points of the selected one. To set cue points on a selection, select the slots and type the values in the details. A box that shows **Mixed** leaves each segment as it is until you type a value.
 
@@ -77,7 +79,7 @@ A segment marked **loops** repeats until the game moves on. A segment marked **Ã
 
 ## Slicing one long song
 
-{icon:slice} **Slice a song** cuts one long file into consecutive pieces at exact sample positions, so the pieces sound like the uncut song when they play back to back. Each piece goes to one segment, in play order. The layers of a segment play together, so all of the pieces go into the layer of the **From** slot. In music whose layers change with the intensity, like the Extraction music, each piece goes into that layer at low and at high intensity, and the other layers without new audio get silence, so the song plays alone.
+{icon:slice} **Slice a song** cuts one long file into consecutive pieces at exact sample positions, so the pieces sound like the uncut song when they play back to back. Each piece goes to one segment, in play order. The layers of a segment play together, so all of the pieces go into the layer of the **From** slot. Takes that play in turn count as one layer, so each of them gets the piece. The other layers without new audio are muted, so the song plays alone. In music whose layers change with the intensity, like the Extraction music, each piece goes into that layer at low and at high intensity.
 
 A cue with one slot, such as a transition, takes one piece: move **Start** and **End** to the stretch of the song it should play. A sound takes one piece too: select one slot of the sound, and **Slice a song** cuts a stretch of the song for that slot. **Original Lengths** makes the stretch as long as the original.
 

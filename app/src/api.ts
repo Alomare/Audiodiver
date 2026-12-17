@@ -242,7 +242,7 @@ export type ModOption = { id: string; number: number; name: string; description:
     letter and its options' numbers are codes that never change ("A3"). */
 export type OptionGroup = { id: string; letter: string; name: string; description: string; image: string; options: ModOption[] };
 /** What a slot plays, in a change: null for the original. */
-export type ChangeAudio = null | { file: string } | { silence: true } | { blocks: number };
+export type ChangeAudio = null | { file: string } | { silence: "skip" | "mute" } | { blocks: number };
 /** One setting an option changes: its value in the base mod and in the option. */
 export type ChangeField = { key: string; base: unknown; option: unknown };
 /** What an option changes from the base mod: each slot (where it is, to go there) and each segment's cue points. */

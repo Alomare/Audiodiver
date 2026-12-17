@@ -828,10 +828,10 @@ class Session:
         return self.fill(cue_id, [str(p) for p in pieces], start_source=start_source)
 
     def _slice_into(self, cue_id, sources, files):
-        """The slice tool's pieces into `sources`, in order, as one undo step (fill_sources). In a segment laid out by
-        layer (Catalog._layered: the Extraction music), a piece goes into its layer at every level, so the song
-        plays at low and high intensity alike, and the other layers that have no new audio yet get silence (their
-        timing kept), so it plays alone."""
+        """The slice tool's pieces into `sources`, in order, as one undo step (fill_sources). In a segment of several
+        layers (Catalog._layered for the Extraction music, Catalog._by_layer for the others), a piece goes into its
+        layer in every state, so the song plays at low and high intensity alike, and the other layers that have no
+        new audio yet are muted (their timing kept), so it plays alone. A slot the game never plays is left out."""
         from .audio import natural
         self.require_game()
         if not isinstance(sources, list):
@@ -844,7 +844,8 @@ class Session:
         except (KeyError, ValueError, EditorError):
             detail = []
         for seg in detail:
-            slots = [sl for st in seg["stems"] for sl in st["slots"] if "layer" in sl and not sl["locked"] and not sl.get("absent")]
+            slots = [sl for st in seg["stems"] for sl in st["slots"]
+                     if "layer" in sl and not sl["locked"] and not sl.get("absent") and not sl.get("unused")]
             for sl in slots:
                 layers[int(sl["source"])] = ([int(o["source"]) for o in slots if o["layer"] == sl["layer"] and o is not sl],
                                              [int(o["source"]) for o in slots if o["layer"] != sl["layer"]])

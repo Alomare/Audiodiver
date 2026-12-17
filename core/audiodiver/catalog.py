@@ -273,37 +273,41 @@ class Catalog:
         rank = lambda st: {"low": 0, "calm": 0, "medium": 1, "high": 2, "intense": 2}.get(level.get(int(st["slots"][0]["source"]), ""), 1)
         return sorted(stems, key=lambda st: (st["slots"][0]["layer"], rank(st)))
 
-    @staticmethod
-    def _curated_layers(stems: list, layers: list) -> list:
-        """A segment laid out by the layers data/catalog.json names for the cue ("layers": [{"name", "slots": [source
-        ids]}], in order): each slot named for its layer, the layers in that order in every segment, the tracks no
-        layer lists after them. The bridge music's clip labels named one white noise "Ship Ambience" and the other
-        "white noise #2"."""
-        at = {str(sid): i for i, layer in enumerate(layers) for sid in layer["slots"]}
-        for st in stems:
-            for sl in st["slots"]:
-                if sl["source"] in at:
-                    sl["label"] = named(layers[at[sl["source"]]]["name"])
-        return sorted(stems, key=lambda st: min((at.get(sl["source"], len(layers)) for sl in st["slots"]), default=len(layers)))
-
     @cached_property
     def _levels(self) -> list[str]:
         return list(_data("music.json")["intensity"])  # the intensities in the order the Music view lists them
 
-    def _numbered_layers(self, s: dict, stems: list) -> list:
-        """A segment of several layers whose clip labels can't tell them apart (each layer of the exploring music is
-        labeled "Terminid Combat Music"), laid out by layer: "Layer 1", "Layer 2", the plain tracks first. The tracks of
-        one switch play in turn, so they are one layer, in the order of the intensities. A label the notes give the
-        clip (data/notes.json) says which piece it is, so it stays, with the layer after it ("Stealth · Layer 1"); the
-        spreadsheet's labels name the whole cue. Unchanged when the labels differ, and for a single layer, whose rows
-        the condition tags tell apart."""
-        names = [sl["label"] for st in stems for sl in st["slots"] if sl["label"]]
-        if len(names) == len(set(names)):
-            return stems
+    def _by_layer(self, s: dict, stems: list, curated: list | None = None) -> list:
+        """The layers of a segment whose tracks don't mirror each other (that is `_layered`). The tracks of a segment
+        play together, so each is a layer, except the tracks of one switch: they take turns, so they are one layer.
+        Each slot of a segment of several layers gets its layer's number in "layer", so Slice a song fills the layer
+        it cuts into, in every state, and mutes the others (editor.fill_sources). Named:
+        - by data/catalog.json, where the cue has "layers" ([{"name", "slots": [source ids]}], in order): each slot
+          for its layer, the layers in that order in every segment, the slots no layer lists after them. The bridge
+          music's clip labels named one white noise "Ship Ambience" and the other "white noise #2".
+        - else, where the clip labels can't tell the layers apart (each layer of the exploring music is labeled
+          "Terminid Combat Music"): "Layer 1", "Layer 2", the plain tracks first, a switch's tracks in the order of the
+          intensities. A label the notes give the clip (data/notes.json) says which piece it is, so it stays, with the
+          layer after it ("Stealth · Layer 1"); the spreadsheet's labels name the whole cue.
+        - else as the labels are, in the game's order.
+        A single layer gets no number: its rows, told apart by the condition tags, take turns."""
         group = {str(st["track"]): st["switch_group"] for st in s["stems"] if st["switch_group"]}
         key = lambda st: ("switch", group[st["track"]]) if st["track"] in group else ("track", st["track"])
         keys = sorted(dict.fromkeys(key(st) for st in stems), key=lambda k: k[0] == "switch")  # else in the game's order
-        if len(keys) < 2:
+        if len(keys) > 1:
+            for st in stems:
+                for sl in st["slots"]:
+                    sl["layer"] = keys.index(key(st))
+        if curated:
+            at = {str(sid): i for i, layer in enumerate(curated) for sid in layer["slots"]}
+            for st in stems:
+                for sl in st["slots"]:
+                    if sl["source"] in at:
+                        sl["label"] = named(curated[at[sl["source"]]]["name"])
+            return sorted(stems, key=lambda st: min((at.get(sl["source"], len(curated)) for sl in st["slots"]),
+                                                     default=len(curated)))
+        names = [sl["label"] for st in stems for sl in st["slots"] if sl["label"]]
+        if len(keys) < 2 or len(names) == len(set(names)):
             return stems
         values = {str(st["track"]): [str(self.name(sl["variant"])) for sl in st["slots"] if sl["variant"]] for st in s["stems"]}
         level = lambda st: min((self._levels.index(v) for v in values.get(st["track"], []) if v in self._levels),
@@ -353,10 +357,8 @@ class Catalog:
                                   "slots": out_slots})
             if mirrored:
                 stems = self._layered(s, stems, heard)
-            elif cur.get("layers"):
-                stems = self._curated_layers(stems, cur["layers"])
-            elif len(stems) > 1:
-                stems = self._numbered_layers(s, stems)
+            elif len(stems) > 1 or cur.get("layers"):
+                stems = self._by_layer(s, stems, cur.get("layers"))
             numbered = False  # a name made up here, "Segment 3": the Library puts the cue's name before it
             if n < len(cur.get("segments", [])):
                 name = named(cur["segments"][n])

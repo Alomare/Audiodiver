@@ -1,12 +1,12 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ph, plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { call, choosesReach, fmtDecimal, fmtTime, intlLocale, isMusic, shownId, type Assignment, type Place, type Slot } from "./api";
+import { call, choosesReach, fmtDecimal, fmtTime, intlLocale, isMusic, shownId, type Assignment, type Place, type Segment, type Slot } from "./api";
 import { rowsOf, SILENCE_NAME, SILENCE_TIP, type Row } from "./CueView";
 import { liveGain } from "./gain";
 import { ClearIcon, FillIcon, FillPieceIcon, FolderIcon, ResetIcon, SilenceIcon, SkipIcon } from "./Icons";
 import { keyLabel, useKeymap, type CommandId } from "./keys";
-import { sameSoundWarning, where } from "./music";
+import { sameSoundWarning, segmentCues, sharedCues, where } from "./music";
 import { nav } from "./nav";
 import { OptionNote } from "./ModOptions";
 import { NoteSection } from "./Notes";
@@ -74,8 +74,7 @@ export function Inspector() {
             </label>
           </section>
         )}
-        {a && !a.silence && seg.segment && <Markers segment={seg.segment} gameEntry={seg.entry_ms} gameExit={seg.exit_ms}
-          fit={a.fit_timing} lengthMs={a.duration_ms} source={slot.source} more={(a.file_segments ?? 1) - 1} />}
+        {a && !a.silence && seg.segment && <Markers seg={seg} source={slot.source} more={(a.file_segments ?? 1) - 1} />}
       </Settle>
 
       {slot.mod_settings?.length ? <ModSettings list={slot.mod_settings} /> : null}
@@ -646,13 +645,14 @@ const entryLabel = () => t({ message: "Entry (ms)", comment: "The Entry cue poin
 const exitLabel = () => t({ message: "Exit (ms)", comment: "The Exit cue point of a music segment, in milliseconds" });
 const autoText = () => t({ message: "auto", comment: "An empty cue point box: the point is worked out" });
 
-/** A segment's cue points, and the same ones on the `more` other segments that play the slot's file. */
-function Markers({ segment, gameEntry, gameExit, fit, lengthMs, source, more }: {
-  segment: string; gameEntry: number | null; gameExit: number | null; fit: boolean; lengthMs: number | null;
-  source: string; more: number;
-}) {
+/** A segment's cue points, shared by every slot in it, and the same ones on the `more` other segments that play the
+    slot's file. */
+function Markers({ seg, source, more }: { seg: Segment; source: string; more: number }) {
   const { project, actions } = useEditor();
+  const segment = seg.segment;
   const o = project?.segment_overrides[segment] ?? {};
+  const sc = segmentCues(seg, project?.assignments ?? {});
+  const { fit, autoEntry, autoExit } = sc, lengthMs = sc.longest;
   const [open, setOpen] = useState(Object.keys(o).length > 0);
   const [entry, setEntry] = useState(o.entry_marker?.toString() ?? "");
   const [exit, setExit] = useState(o.exit_marker?.toString() ?? "");
@@ -662,13 +662,13 @@ function Markers({ segment, gameEntry, gameExit, fit, lengthMs, source, more }: 
   useEffect(() => { if (document.activeElement !== exitBox.current) setExit(o.exit_marker?.toString() ?? ""); }, [o.exit_marker]);
   const num = (t: string) => (t.trim() === "" ? null : Number(t));
   const e1 = num(entry), e2 = num(exit);
-  // the points that apply while a box is empty: the new audio's start and end with Fit timing, else the original's
-  const autoEntry = fit ? 0 : gameEntry ?? 0;
-  const autoExit = fit ? lengthMs : gameExit;
+  // the points that apply while a box is empty (music.ts segmentCues): with Fit timing, the start and the end of
+  // the segment's longest fitted new audio, else the original's
   const end = lengthMs ?? Infinity;
   const problem = [e1, e2].some((x) => x !== null && (!Number.isFinite(x) || x < 0)) ? t`Cue points are milliseconds from 0.`
     : (e1 ?? autoEntry) >= (e2 ?? autoExit ?? Infinity) ? t`Entry comes before Exit.`
-    : Math.max(e1 ?? 0, e2 ?? 0) > end ? t`The new audio is ${ph({ length: Math.round(end) })} ms long.` : null;
+    : Math.max(e1 ?? 0, e2 ?? 0) > end ? (sc.slots > 1 ? t`The longest new audio in this segment is ${ph({ length: Math.round(end) })} ms long.`
+      : t`The new audio is ${ph({ length: Math.round(end) })} ms long.`) : null;
   const save = async () => {
     if (problem) return;
     if (e1 === (o.entry_marker ?? null) && e2 === (o.exit_marker ?? null)) return; // as they were: no change
@@ -692,6 +692,7 @@ function Markers({ segment, gameEntry, gameExit, fit, lengthMs, source, more }: 
           onChange={(e) => setExit(e.target.value)} onBlur={save} aria-invalid={!!problem || undefined} /></label>
       </div>
       {problem && <small className="bad" role="alert">{problem}</small>}
+      {sc.slots > 1 && <p className="muted small insp-note">{sharedCues(sc.slots)}</p>}
       {more > 0 && !problem && (
         <p className="markers-more">
           <button className="link-text" onClick={spread} data-tip={e1 === null && e2 === null
@@ -791,7 +792,9 @@ function BulkMarkers({ rows, partial }: { rows: Row[]; partial: boolean }) {
   useEffect(() => { if (document.activeElement !== exitBox.current) setExit(text(was.exit_marker)); }, [was.exit_marker]);
   const num = (t: string) => (t.trim() === "" ? null : Number(t));
   const e1 = num(entry), e2 = num(exit);
-  const shortest = Math.min(...rows.map((r) => project?.assignments[r.slot.source]?.duration_ms ?? Infinity));
+  // a cue point goes as far as the longest new audio of each segment: the shortest of those is the limit
+  const shortest = Math.min(...[...new Map(rows.map((r) => [r.seg.segment, r.seg])).values()]
+    .map((s) => segmentCues(s, project?.assignments ?? {}).longest ?? Infinity));
   const problem = [e1, e2].some((x) => x !== null && (!Number.isFinite(x) || x < 0)) ? t`Cue points are milliseconds from 0.`
     : e1 !== null && e2 !== null && e1 >= e2 ? t`Entry comes before Exit.`
     : Math.max(e1 ?? 0, e2 ?? 0) > shortest ? t`The shortest new audio is ${ph({ length: Math.round(shortest) })} ms long.` : null;

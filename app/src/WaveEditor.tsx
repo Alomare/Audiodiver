@@ -9,6 +9,7 @@ import { AddAudioIcon, CloseGapsIcon, CloseIcon, CurveIcon, DuplicateIcon, Expor
   PauseIcon, PlayIcon, PlusIcon, RedoIcon, RemoveIcon, ResetIcon, SnapLeftIcon, SnapRightIcon, SplitIcon, StopIcon, ThroughIcon, ToEndIcon, ToStartIcon, TrashIcon,
   UndoIcon } from "./Icons";
 import { keyLabel, suiteCommand, useKeymap, type SuiteCommand } from "./keys";
+import { sharedCues } from "./music";
 import { fullPath, pickAudio, pickAudioToSave } from "./platform";
 import { player, usePlayer } from "./player";
 import { merges } from "./retime";
@@ -75,9 +76,10 @@ const EXIT = t({ message: "Exit", comment: "A music segment's Exit cue point (Ww
 /** A track the editor opens: a slot (`source`; `original`: its original audio, which becomes the new audio), or a
     file (`file`, full or as the project stores it; `blocks`: how it plays now, else whole). `name` labels it. */
 export type EditTrack = { source?: string; file?: string; name: string; full?: string; original?: boolean; blocks?: Block[] };
-/** The music segment the tracks play in: its cue id and segment, whether its timing fits the new audio, the game's
-    cue points, and the project's own (null: automatic). */
-export type EditCues = { cue: string; segment: string; fit: boolean; gameEntry: number; gameExit: number; entry: number | null; exit: number | null };
+/** The music segment the tracks play in: its cue id and segment, whether the slot's timing fits the new audio, the
+    longest fitted new audio of the segment's other slots (othersMs, 0: none) and how many slots share the cue
+    points, the game's cue points, and the project's own (null: automatic). */
+export type EditCues = { cue: string; segment: string; fit: boolean; othersMs: number; slots: number; gameEntry: number; gameExit: number; entry: number | null; exit: number | null };
 
 type EBlock = Block & { track: number };
 type Kind = "move" | "trimL" | "trimR" | "fadeIn" | "fadeOut" | "cursor" | "box" | "entry" | "exit" | "point" | "line";
@@ -381,8 +383,11 @@ export function WaveEditor({ tracks, what, cues, onFile, applyLabel, onClose, em
   const [cueOver, setCueOver] = useState<{ entry: number | null; exit: number | null }>({ entry: cues?.entry ?? null, exit: cues?.exit ?? null });
   const [cueLive, setCueLive] = useState<{ entry?: number; exit?: number } | null>(null);
   const resultMs = Math.max(0, ...shown.map(endOf));
-  const autoEntry = cues ? (cues.fit ? 0 : cues.gameEntry) : 0;
-  const autoExit = cues ? (cues.fit ? resultMs : cues.gameExit) : 0;
+  // the segment's, shared by every slot in it: with Fit timing on any new audio there (this slot's, or the others'),
+  // Entry 0 and Exit where the longest ends
+  const segFit = !!cues && (cues.fit || cues.othersMs > 0);
+  const autoEntry = cues ? (segFit ? 0 : cues.gameEntry) : 0;
+  const autoExit = cues ? (segFit ? Math.max(cues.fit ? resultMs : 0, cues.othersMs) : cues.gameExit) : 0;
   const entryAt = cueLive?.entry ?? cueOver.entry ?? autoEntry;
   const exitAt = cueLive?.exit ?? cueOver.exit ?? autoExit;
   const cuesChanged = !!cues && (cueOver.entry !== cues.entry || cueOver.exit !== cues.exit);
@@ -1419,7 +1424,8 @@ export function WaveEditor({ tracks, what, cues, onFile, applyLabel, onClose, em
           </div>
           <span className="spacer" />
           <span className="wave-ed-timing">
-          {cues && <span className="wave-ed-cues" data-tip={t`The segment's cue points`} data-tip-more={t`Drag their flags on the ruler. Let go near the automatic spot to go back to it`}>
+          {cues && <span className="wave-ed-cues" data-tip={cues.slots > 1 ? `${t`The segment's cue points`}. ${sharedCues(cues.slots)}` : t`The segment's cue points`}
+            data-tip-more={t`Drag their flags on the ruler. Let go near the automatic spot to go back to it`}>
             {ENTRY} <b>{fmtExact(entryAt)}</b> · {EXIT} <b>{fmtExact(exitAt)}</b>{cuesChanged && <span className="wave-ed-dot" aria-label={t`Changed`} />}</span>}
           <span className="wave-ed-time" data-tip={t`Where the cursor is`} data-tip-more={t`Drag the cursor, or along the ruler, to move it`}>{fmtExact(cursor)}</span>
           </span>

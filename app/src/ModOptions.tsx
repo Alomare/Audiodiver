@@ -4,6 +4,7 @@ import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { call, fmtDecimal, fmtExact, optionImageUrl, type ChangeAudio, type ModOption, type OptionChanges, type OptionGroup, type OptionsPlan } from "./api";
 import { confirm } from "./Confirm";
+import { SILENCE_NAME } from "./CueView";
 import { useDialog } from "./dialog";
 import { AudioIcon, CheckIcon, DownIcon, PlusIcon, TrashIcon, UndoIcon, UpIcon } from "./Icons";
 import { useDraft } from "./Page";
@@ -198,7 +199,7 @@ function fieldValue(key: string, v: unknown): string {
   if (key === "audio") {
     const a = v as ChangeAudio;
     if (!a) return t`Original`;
-    if ("silence" in a) return t`Silence`;
+    if ("silence" in a) return SILENCE_NAME[a.silence];
     if ("blocks" in a) return plural(a.blocks, { one: "Edited, # block", other: "Edited, # blocks" });
     return a.file;
   }

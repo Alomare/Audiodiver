@@ -6,6 +6,7 @@ import { useLiveGain } from "./gain";
 import { throughHead, throughSeek, type Through } from "./PlayThrough";
 import { player, usePlayer, type PlayedAt } from "./player";
 import { SlotFacts } from "./Inspector";
+import { segmentCues, sharedCues } from "./music";
 import { ResizeEdge, useStoredHeight } from "./Resize";
 import { useEditor } from "./store";
 import { finePeaks, usePeaks, useWaveZoom, useWheelZoom, WaveScroll, Waveform, WaveZoom, type Marker } from "./Waveform";
@@ -93,7 +94,10 @@ export function Timeline({ room, through, at, cue: given, source: picked }: {
   useEffect(() => setEditing(null), [source]);
   // both on one time scale, the longer one across the full width; one zoom for both, from the controls at the right,
   // and once zoomed in, finer peaks take over as they come
-  const span = Math.max(gameWave.peaks?.duration_ms ?? 0, mineWave.peaks?.duration_ms ?? 0, 1);
+  // the cue points belong to the segment, so its takes share one scale too: the longest new audio fits, and an
+  // Exit past the end of a shorter take still shows
+  const segCues = row?.seg.segment && project && audible(a) ? segmentCues(row.seg, project.assignments) : null;
+  const span = Math.max(gameWave.peaks?.duration_ms ?? 0, mineWave.peaks?.duration_ms ?? 0, segCues?.longest ?? 0, 1);
   const zoom = useWaveZoom(span, MIN_SPAN, source);
   const fineGame = finePeaks(zoom, gameWave.peaks?.duration_ms), fineMine = finePeaks(zoom, mineWave.peaks?.duration_ms);
   const gameFine = usePeaks("vanilla", fineGame && !none ? source : null, "", fineGame);
@@ -130,18 +134,21 @@ export function Timeline({ room, through, at, cue: given, source: picked }: {
 
   const hasCues = !!seg.segment;
   const o = project?.segment_overrides[seg.segment] ?? {};
-  const fit = a?.fit_timing ?? true;
-  // what the build writes: with "fit timing", entry 0 and exit at the clip's end, unless a cue point overrides it
-  const autoEntry = fit ? 0 : seg.entry_ms ?? 0;
-  const autoExit = fit ? heardMs ?? 0 : seg.exit_ms ?? seg.duration_ms;
+  // what the build writes, the same for every slot of the segment: with Fit timing on any of its new audio, Entry 0
+  // and Exit where the longest of that ends, unless a cue point overrides it
+  const fit = segCues?.fit ?? a?.fit_timing ?? true;
+  const autoEntry = segCues?.autoEntry ?? (fit ? 0 : seg.entry_ms ?? 0);
+  const autoExit = segCues?.autoExit ?? (fit ? heardMs ?? 0 : seg.exit_ms ?? seg.duration_ms);
   const entry = o.entry_marker ?? autoEntry;
   const exit = o.exit_marker ?? autoExit;
+  const shared = segCues && segCues.slots > 1 ? sharedCues(segCues.slots) : null;
+  const also = (about: string) => (shared ? `${about}. ${shared}` : about);
 
   const gameMarkers: Marker[] = hasCues && seg.exit_ms != null
     ? [{ id: "entry", ms: seg.entry_ms ?? 0, label: ENTRY, about: ENTRY_ABOUT }, { id: "exit", ms: seg.exit_ms, label: EXIT, about: EXIT_ABOUT }] : [];
   const myMarkers: Marker[] = hasCues && heardMs
-    ? [{ id: "entry", ms: entry, label: ENTRY, about: ENTRY_DRAG, draggable: true, min: 0, max: exit - 50 },
-       { id: "exit", ms: exit, label: EXIT, about: EXIT_DRAG, draggable: true, min: entry + 50, max: heardMs }] : [];
+    ? [{ id: "entry", ms: entry, label: ENTRY, about: also(ENTRY_DRAG), draggable: true, min: 0, max: exit - 50 },
+       { id: "exit", ms: exit, label: EXIT, about: also(EXIT_DRAG), draggable: true, min: entry + 50, max: segCues?.longest ?? heardMs }] : [];
 
   const commit = (id: string, ms: number, how: "drag" | "key") => {
     // a drag that ends near the automatic spot snaps back onto it, clearing the override; a key's 10 ms step never does
@@ -151,7 +158,9 @@ export function Timeline({ room, through, at, cue: given, source: picked }: {
     actions.segmentOverride(seg.segment, e, x);
   };
   // the Waveform Suite on this slot; in a music segment, with its cue points
-  const editCues: EditCues | undefined = hasCues && cue ? { cue: cue.id, segment: seg.segment, fit, gameEntry: seg.entry_ms ?? 0,
+  const others = project ? segmentCues(seg, project.assignments, source) : null;
+  const editCues: EditCues | undefined = hasCues && cue ? { cue: cue.id, segment: seg.segment, fit: a?.fit_timing ?? true,
+    othersMs: others?.others ?? 0, slots: others?.slots ?? 1, gameEntry: seg.entry_ms ?? 0,
     gameExit: seg.exit_ms ?? seg.duration_ms, entry: o.entry_marker ?? null, exit: o.exit_marker ?? null } : undefined;
 
   return (

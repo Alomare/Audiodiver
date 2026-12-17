@@ -1,7 +1,7 @@
 // The Index as the app looks things up in it, what a project covers of an item or a part, and the transitions and
 // stingers that would still play the original next to new music.
 import { plural, t } from "@lingui/core/macro";
-import { andList, type Assignment, type Category, type Index, type MusicItem, type MusicPart, type MusicSection, type ProjectState, type Slot } from "./api";
+import { andList, type Assignment, type Category, type Index, type MusicItem, type MusicPart, type MusicSection, type ProjectState, type Segment, type Slot } from "./api";
 
 export type Coverage = { n: number; total: number };
 export type Status = "none" | "part" | "done" | "na";
@@ -46,6 +46,29 @@ export function counted(item: MusicItem, part?: MusicPart): string[] {
   const all = parts.flatMap((p) => (item.kind === "transition" || item.kind === "stinger" ? p.own : p.targets));
   return [...new Set(all)];
 }
+
+/** A music segment's cue points as a build writes them (core patch.py). The game keeps one Entry and one Exit per
+    segment, so every slot in it shares them. With Fit timing on any of its new audio: Entry 0 and Exit where the
+    longest of that ends; else the original's. `longest`: where the segment's longest new audio ends, as far as a
+    cue point can go (null: none). `slots`: how many slots share them. `others`: the longest fitted new audio of the
+    slots other than `but` (0: none), for an editor that changes that one's length. */
+export function segmentCues(seg: Segment, a: Record<string, Assignment>, but?: string) {
+  const slots = seg.stems.flatMap((st) => st.slots).filter((s) => !s.unused && !s.absent);
+  const mine = slots.flatMap((s) => {
+    const x = a[s.source];
+    return x && !x.silence && x.duration_ms != null ? [{ source: s.source, ms: x.duration_ms, fit: x.fit_timing }] : [];
+  });
+  const fitted = mine.filter((m) => m.fit);
+  const fit = fitted.length > 0;
+  return {
+    fit, autoEntry: fit ? 0 : seg.entry_ms ?? 0, autoExit: fit ? Math.max(...fitted.map((m) => m.ms)) : seg.exit_ms ?? seg.duration_ms,
+    longest: mine.length ? Math.max(...mine.map((m) => m.ms)) : null, slots: slots.length,
+    others: Math.max(0, ...fitted.filter((m) => m.source !== but).map((m) => m.ms)),
+  };
+}
+
+/** Said where a segment's cue points are set, when more than one slot shares them. */
+export const sharedCues = (n: number) => plural(n, { one: "Only this slot uses these cue points", other: "All # slots in this segment share these cue points" });
 
 export function coverage(sources: string[], a: Record<string, Assignment>): Coverage {
   return { n: sources.filter((s) => a[s]).length, total: sources.length };
