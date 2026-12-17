@@ -302,6 +302,23 @@ def test_a_volume_curve_shapes_the_block_at_the_times_of_its_file(tmp_path):
 
 
 @pytest.mark.skipif(not audio.wem.has_ffmpeg(), reason="needs ffmpeg")
+def test_a_flac_with_a_fade_plays(tmp_path):
+    """ffprobe 9 prints the channel count of a FLAC with ReplayGain tags as "2," (the tags are side data after it):
+    the count still reads, so a trimmed and faded FLAC renders (it showed "Couldn't read this audio" and wouldn't
+    play or build)."""
+    import subprocess
+    flac = tmp_path / "x.flac"
+    subprocess.run([audio.wem.FFMPEG, "-v", "error", "-f", "lavfi", "-i", "sine=d=1", "-ac", "2", "-metadata",
+                    "REPLAYGAIN_TRACK_GAIN=-6.00 dB", "-metadata", "REPLAYGAIN_TRACK_PEAK=0.9", str(flac)], check=True)
+    assert audio.wem.channels_of(flac) == 2
+    s = Session(load=False)
+    s.new_project(tmp_path / "f.audi", "F")
+    s._edit("assign", lambda p: s._set(p, 1234, str(flac)))
+    s.edit_set(1234, [{"start_ms": 100, "end_ms": 900, "fade_in_ms": 200}])
+    assert abs(len(samples(s.project_audio(1234))) - 0.8 * 48000) < 200
+
+
+@pytest.mark.skipif(not audio.wem.has_ffmpeg(), reason="needs ffmpeg")
 def test_tempo_and_pitch_stretch_a_block_on_the_time_line(tmp_path):
     """A block at twice the tempo plays its stretch in half the time; linked to the pitch (12 semitones) it only
     resamples, so sample values keep their order; the project keeps both and leaves them out at their defaults."""

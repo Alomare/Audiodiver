@@ -201,10 +201,11 @@ def needs_ffmpeg(path) -> bool:
 
 
 def channels_of(src) -> int:
-    """How many channels ffmpeg reads in a file."""
+    """How many channels ffmpeg reads in a file. ffprobe 9 prints "2," for a file with stream side data (a FLAC with
+    ReplayGain tags), so the count is what comes before the first comma, as loudness.py and render.py read it."""
     return int(subprocess.run(
         [FFPROBE, "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=channels", "-of", "csv=p=0", str(src)],
-        capture_output=True, text=True, check=True).stdout.strip())
+        capture_output=True, text=True, check=True).stdout.strip().split(",")[0])
 
 
 # Quad and 5.1 (as Wwise lays them out, CHANNEL_MASKS) folded as a player folds them: the front at full level, the
